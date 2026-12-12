@@ -1102,7 +1102,7 @@
     .nav-link[aria-current="page"] svg { stroke:var(--orange) }
     .menu-button { color:var(--ink) }
     .page-view[hidden] { display:none!important }
-    .page-view { min-height:calc(100svh - var(--header-height)); animation:page-arrive .32s ease both }
+    .page-view { min-height:calc(100svh - var(--header-height) - 74px); animation:page-arrive .32s ease both }
     @keyframes page-arrive { from { opacity:.45; transform:translateY(6px) } to { opacity:1; transform:none } }
     .page-view .reveal { opacity:1; transform:none }
     .hero.container { width:min(var(--max),calc(100% - 72px)); min-height:min(690px,calc(100svh - var(--header-height))); padding-block:50px 36px }
@@ -1257,14 +1257,17 @@
       .nav-row { width:100%; min-height:var(--header-height); height:var(--header-height); padding-inline:20px }
       .brand { font-size:27px }
       .brand-note { margin-left:10px; font-size:7px }
-      .menu-button { display:inline-flex; align-items:center; gap:8px; padding:9px 11px; border-color:#d3d3c9; border-radius:2px; background:#fffefa; font-size:10px }
-      .menu-icon { display:grid; gap:4px }
-      .menu-icon i { width:14px; height:1px; background:currentColor }
-      .nav-links { display:grid; position:fixed; z-index:120; top:calc(var(--header-height) + 8px); right:14px; bottom:auto; left:auto; width:min(330px,calc(100vw - 28px)); height:auto; min-height:0; max-height:calc(100dvh - var(--header-height) - 24px); align-content:start; gap:0; margin:0; padding:12px 18px 18px; overflow-y:auto; border:1px solid #d9d8cf; border-radius:3px; background:#fbfaf6; box-shadow:0 20px 50px rgb(24 35 32 / 16%); opacity:0; pointer-events:none; transform:translateY(-6px); visibility:hidden; transition:opacity .2s ease,transform .2s ease,visibility .2s ease }
+      .menu-button { display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; padding:0; border:1px solid #d3d3c9; border-radius:4px; background:#fffefa; color:var(--ink) }
+      .menu-icon { display:grid; gap:5px }
+      .menu-icon i { display:block; width:16px; height:1.5px; background:currentColor; transition:transform .2s ease }
+      .menu-button[aria-expanded="true"] .menu-icon i:first-child { transform:translateY(3.25px) rotate(45deg) }
+      .menu-button[aria-expanded="true"] .menu-icon i:last-child { transform:translateY(-3.25px) rotate(-45deg) }
+      .nav-links { display:grid; grid-template-columns:1fr; justify-content:stretch; justify-items:stretch; position:fixed; z-index:120; top:calc(var(--header-height) + 8px); right:16px; bottom:auto; left:auto; width:min(250px,calc(100vw - 32px)); height:auto; min-height:0; max-height:calc(100dvh - var(--header-height) - 24px); align-content:start; gap:0; margin:0; padding:6px 14px 8px; overflow-y:auto; border:1px solid #d9d8cf; border-radius:6px; background:#fbfaf6; box-shadow:0 20px 50px rgb(24 35 32 / 16%); opacity:0; pointer-events:none; transform:translateY(-6px); visibility:hidden; transition:opacity .2s ease,transform .2s ease,visibility .2s ease }
       .nav-links.open { display:grid; opacity:1; pointer-events:auto; transform:none; visibility:visible }
-      .nav-link { justify-content:flex-start; gap:12px; padding:13px 5px!important; border-bottom:1px solid #e4e2d9!important; box-shadow:none!important; font-size:12px!important }
+      .nav-link { width:100%; justify-content:flex-start; gap:12px; padding:12px 4px!important; border-bottom:1px solid #e4e2d9!important; box-shadow:none!important; font-size:13px!important }
+      .nav-link:last-child { border-bottom:0!important }
       .nav-link svg { width:17px; height:17px }
-      .nav-link[aria-current="page"] { color:var(--green)!important }
+      .nav-link[aria-current="page"] { color:var(--green)!important; box-shadow:inset 2px 0 0 var(--orange)!important }
       .hero.container { width:calc(100% - 44px); min-height:0; padding-block:38px 27px }
       .hero-grid { grid-template-columns:minmax(0,1fr); gap:16px }
       .hero-visual.profile-identity { grid-column:1; grid-row:auto; width:clamp(205px,48vw,280px); margin:0 auto 3px; order:0 }
@@ -1293,11 +1296,12 @@
       .more-work { grid-template-columns:repeat(2,minmax(0,1fr)) }
       .about { grid-template-columns:1fr; gap:20px; padding-block:65px 48px }
       .about-title h2 { max-width:570px }
-      .skills-layout { grid-template-columns:1fr; gap:24px; padding-block:66px }
+      .skills { padding-block:24px 36px }
+      .skills-layout { grid-template-columns:1fr; gap:18px; padding-block:0 }
       .skills-intro h2 { max-width:580px }
       .skill-row { grid-template-columns:minmax(130px,.55fr) minmax(0,1.45fr) }
-      .contact-section { min-height:calc(100svh - var(--header-height)); padding-block:42px }
-      .contact-panel { grid-template-columns:1fr; gap:19px }
+      .contact-section { min-height:0; align-items:flex-start; padding-block:24px 36px }
+      .contact-panel { grid-template-columns:1fr; gap:18px }
     }
     @media (max-width:560px) {
       .nav-row { padding-inline:16px }
@@ -1319,8 +1323,9 @@
       .home-facts article,.home-facts article:first-child { min-height:47px; padding:8px 0; border-right:0; border-bottom:1px solid var(--line) }
       .home-facts article:last-child { border-bottom:0 }
       .home-fact-value { width:39px; font-size:20px }
-      .section { padding-block:48px 52px }
-      .section-heading h2,.about-title h2,.skills-intro h2 { font-size:clamp(30px,8.5vw,40px) }
+      .section { padding-block:28px 36px }
+      .section-heading h2,.about-title h2 { font-size:clamp(28px,7.8vw,38px) }
+      .skills-intro h2 { font-size:clamp(24px,6.8vw,32px); letter-spacing:-.04em; white-space:nowrap }
       .visual { min-height:230px }
       .project-copy { padding:20px 18px }
       .project-copy h3 { margin-top:16px; font-size:25px }
@@ -1345,13 +1350,13 @@
       .resume-side-column { grid-template-columns:1fr }
       .resume-project { grid-template-columns:1fr; gap:5px }
       .resume-entry-heading { flex-direction:column; gap:3px }
-      .contact-panel { padding:23px 19px }
-      .contact-content h2 { font-size:36px }
-      .footer-row { justify-content:space-between; gap:10px }
+      .contact-panel { padding:22px 18px }
+      .contact-content h2 { font-size:clamp(25px,7.2vw,34px); letter-spacing:-.045em; white-space:nowrap }
+      .footer-row { justify-content:space-between; gap:8px; font-size:9px }
     }
     @media (max-width:360px) {
       .brand-note { max-width:111px; font-size:6px }
-      .menu-button { padding:8px 9px; font-size:9px }
+      .menu-button { width:36px; height:36px; padding:0 }
       .hero h1 { font-size:clamp(23px,7.4vw,27px) }
       .hero-actions .button { padding-inline:8px; font-size:9px }
       .hero-socials { gap:11px }
@@ -1455,7 +1460,7 @@
       .hero-socials { font-size: 11px }
       .home-facts b { font-size: 12px }
       .home-facts small { font-size: 10px }
-      .section { padding-block: 54px 60px }
+      .section { padding-block: 30px 38px }
       .section-aside { font-size: 14px }
       .project-copy p { font-size: 14px }
       .about-copy > p,.timeline-content p { font-size: 15px }
@@ -1480,8 +1485,8 @@
       .hero-socials { margin-top: 12px; font-size: 10px }
       .home-facts b { font-size: 12px }
       .home-facts small { font-size: 10px }
-      .section { padding-block: 44px 48px }
-      .section-index { font-size: 10px }
+      .section { padding-block:26px 34px }
+      .section-index { font-size:10px }
       .section-aside { font-size: 14px }
       .project-copy p,.mini-project p,.timeline-content p,.skill-row p { font-size: 14px }
       .timeline-date { font-size: 10px }
@@ -1498,7 +1503,7 @@
   <header class="site-header">
   <div class="container nav-row">
     <a class="brand" href="#top" aria-label="AY - back to top">AY<span class="brand-mark">.</span><span class="brand-note">Abdelrahman Yasser<br>Mid-Senior Software Engineer</span></a>
-    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-icon" aria-hidden="true"><i></i><i></i></span> Menu</button>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu"><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
     <nav class="nav-links" id="site-nav" aria-label="Portfolio pages">
       <a class="nav-link" href="#home" data-page-link="home"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m2.5 9 7.5-6 7.5 6M4.5 8v9h11V8M8 17v-5h4v5"/></svg><span>Home</span></a>
       <a class="nav-link" href="#skills" data-page-link="skills"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14M7 3v4m6 1v4m-3 1v4"/></svg><span>Skills</span></a>
@@ -1652,7 +1657,7 @@
   <div class="page-view" data-page="skills" id="skills-page">
     <section class="section skills" id="skills">
       <div class="container skills-layout">
-        <div class="skills-intro reveal"><p class="section-index">05 / Toolkit</p><h2>Tools and technologies</h2><p>I use these tools to build Flutter apps, manage local data, connect to APIs, and work with devices.</p></div>
+        <div class="skills-intro reveal"><p class="section-index">05 / Toolkit</p><h2>Tools &amp; Technologies</h2><p>I use these tools to build Flutter apps, manage local data, connect to APIs, and work with devices.</p></div>
         <div class="skills-list reveal">
           <div class="skill-row"><h3>Core</h3><p>Dart · Flutter · Android · iOS · Windows</p></div>
           <div class="skill-row"><h3>Architecture &amp; state</h3><p>Clean Architecture · Repository Pattern · BLoC / Cubit · Provider · GetX · Dependency Injection</p></div>
@@ -1666,13 +1671,13 @@
   <div class="page-view" data-page="contact" id="contact-page">
     <section class="contact-section container" id="contact">
       <div class="contact-panel reveal">
-        <div class="contact-content"><p class="section-index">06 / Contact</p><h2>Have a role in mind?</h2><p>I’m open to software engineering roles focused on mobile and desktop products. Feel free to email me or connect on LinkedIn.</p></div>
+        <div class="contact-content"><p class="section-index">06 / Contact</p><h2>Let’s work together.</h2><p>I’m open to software engineering roles and building mobile or desktop products. Feel free to email me or connect on LinkedIn.</p></div>
         <div class="contact-links"><a href="mailto:abdo.yasser.dev@gmail.com">Email me <span>↗</span></a><a href="https://www.linkedin.com/in/abdelrahman-yasser-749ab5222/" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a><a href="Abdelrahman-Yasser-CV.pdf" download>Download My CV <span>↓</span></a></div>
       </div>
     </section>
   </div>
   </main>
-  <footer class="footer"><div class="container footer-row"><a class="footer-brand" href="#home" data-page-link="home">AY<span>.</span></a><span>Abdelrahman Yasser · Software Engineer</span><span>© <span id="year">2026</span></span></div></footer>
+  <footer class="footer"><div class="container footer-row"><a class="footer-brand" href="#home" data-page-link="home">AY<span>.</span></a><span>Abdelrahman Yasser</span><span>© <span id="year">2026</span></span></div></footer>
   <script>
     document.documentElement.classList.add("has-js");
     const pagePanels=[...document.querySelectorAll(".page-view")];
