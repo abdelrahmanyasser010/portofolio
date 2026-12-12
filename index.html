@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f0e8">
-  <meta name="description" content="Abdelrahman Yasser is a mid-senior software engineer building mobile and desktop applications with Flutter.">
+  <meta name="description" content="Abdelrahman Yasser — Software Engineer building production Flutter apps for Android, iOS, and Windows.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta property="og:title" content="Abdelrahman Yasser - Mid-Senior Software Engineer">
-  <meta property="og:description" content="Mid-Senior Software Engineer focused on Flutter, mobile, desktop, and offline-first products.">
+  <meta property="og:title" content="Abdelrahman Yasser — Software Engineer">
+  <meta property="og:description" content="Software Engineer focused on Flutter, offline-first POS/ERP systems, and real-time mobile & desktop products.">
   <title>Abdelrahman Yasser | Software Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1409,10 +1409,8 @@
     .hero h1 { font-size: clamp(46px,5.1vw,82px); letter-spacing: -.07em }
     .hero-role { font-size: 18px }
     .hero-role span { color: #53645a; font-size: 12px }
-    .home-about-inline { margin-top: 18px; padding-left: 13px }
-    .home-about-inline .section-index { margin-bottom: 5px; color: #285f50; font-size: 10px }
-    .home-about-inline > p:last-child { color: #3f5046; font-size: 16px; line-height: 1.65 }
-    .hero-actions { margin-top: 20px }
+    .hero-lead { max-width: 540px; margin: 16px 0 0; color: #3f5046; font: 400 16px/1.68 var(--sans) }
+    .hero-actions { margin-top: 22px }
     .button { min-height: 50px; padding-inline: 20px; font-size: 14px }
     .hero-socials { color: #4d5c52; font-size: 12px }
     .portrait-frame { background: radial-gradient(circle at 50% 26%,#f1eee6,#ddd8cc); }
@@ -1438,6 +1436,8 @@
     .timeline-content .meta { color: #536157; font-size: 10px }
     .timeline-content p { color: #46544b; font-size: 15px; line-height: 1.65 }
     .engineering .section-aside { color: #e0e8e2 }
+    .engineering-grid { border: 0; gap: 14px }
+    .engineering-card, .engineering-card + .engineering-card { min-height: 230px; padding: 26px 26px 28px; border: 1px solid rgb(247 245 239 / 22%); border-radius: 3px }
     .engineering-card .num { font-size: 11px }
     .engineering-card p { color: #edf2ee; font-size: 15px; line-height: 1.65 }
     .engineering-note { color: #edf2ee; font-size: 11px }
@@ -1446,6 +1446,7 @@
     .skill-row p { color: #3f5046; font-size: 14px; line-height: 1.65 }
     .resume-kicker,.resume-label { color: #40594d; font-size: 10px }
     .resume-contact { color: #46544b; font-size: 12px }
+    .resume-entry + .resume-entry { margin-top: 14px; padding-top: 14px; border-top: 1px solid #e7e4da }
     .resume-entry h4,.resume-project h4,.resume-skill h4,.resume-education h4 { font-size: 15px }
     .resume-entry > p,.resume-project > p,.resume-skill p,.resume-education > p { color: #46544b; font-size: 13px; line-height: 1.6 }
     .contact-content p { color: #405046; font-size: 16px; line-height: 1.7 }
@@ -1456,7 +1457,7 @@
       .hero.container { min-height: 0; padding-block: 25px 20px }
       .hero-grid { gap: 12px }
       .hero-role { font-size: 17px }
-      .home-about-inline > p:last-child { font-size: 15px }
+      .hero-lead { max-width: 520px; margin-top: 14px; font-size: 15px; line-height: 1.65 }
       .hero-socials { font-size: 11px }
       .home-facts b { font-size: 12px }
       .home-facts small { font-size: 10px }
@@ -1464,6 +1465,8 @@
       .section-aside { font-size: 14px }
       .project-copy p { font-size: 14px }
       .about-copy > p,.timeline-content p { font-size: 15px }
+      .engineering-grid { grid-template-columns: 1fr; gap: 12px }
+      .engineering-card, .engineering-card + .engineering-card { min-height: 0; padding: 22px; border: 1px solid rgb(247 245 239 / 22%) }
       .skill-row h3 { font-size: 11px }
       .skill-row p { font-size: 14px }
       .contact-content p { font-size: 15px }
@@ -1478,8 +1481,7 @@
       .hero h1 { font-size: clamp(28px,7.5vw,40px); letter-spacing: -.065em }
       .hero-role { font-size: 16px }
       .hero-role span { font-size: 11px }
-      .home-about-inline { margin-top: 12px }
-      .home-about-inline > p:last-child { font-size: 14px; line-height: 1.6 }
+      .hero-lead { margin-top: 12px; font-size: 14px; line-height: 1.6 }
       .hero-actions { margin-top: 16px }
       .hero-actions .button { min-height: 47px; font-size: 11px }
       .hero-socials { margin-top: 12px; font-size: 10px }
@@ -1491,6 +1493,7 @@
       .project-copy p,.mini-project p,.timeline-content p,.skill-row p { font-size: 14px }
       .timeline-date { font-size: 10px }
       .timeline-content .meta { font-size: 9px }
+      .engineering-card, .engineering-card + .engineering-card { padding: 20px 18px }
       .engineering-card p { font-size: 14px }
       .resume-entry > p,.resume-project > p,.resume-skill p,.resume-education > p { font-size: 12px }
       .contact-content p { font-size: 14px }
@@ -1502,13 +1505,13 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
   <div class="container nav-row">
-    <a class="brand" href="#top" aria-label="AY - back to top">AY<span class="brand-mark">.</span><span class="brand-note">Abdelrahman Yasser<br>Mid-Senior Software Engineer</span></a>
+    <a class="brand" href="#top" aria-label="AY - back to top">AY<span class="brand-mark">.</span><span class="brand-note">Abdelrahman Yasser<br>Software Engineer</span></a>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu"><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
     <nav class="nav-links" id="site-nav" aria-label="Portfolio pages">
       <a class="nav-link" href="#home" data-page-link="home"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m2.5 9 7.5-6 7.5 6M4.5 8v9h11V8M8 17v-5h4v5"/></svg><span>Home</span></a>
-      <a class="nav-link" href="#skills" data-page-link="skills"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14M7 3v4m6 1v4m-3 1v4"/></svg><span>Skills</span></a>
       <a class="nav-link" href="#projects" data-page-link="projects"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="11" y="3" width="6" height="6" rx="1"/><rect x="3" y="11" width="6" height="6" rx="1"/><rect x="11" y="11" width="6" height="6" rx="1"/></svg><span>Projects</span></a>
       <a class="nav-link" href="#experience" data-page-link="experience"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="6" width="15" height="11" rx="1.5"/><path d="M7 6V3.5h6V6M2.5 10h15M8 10v2h4v-2"/></svg><span>Experience</span></a>
+      <a class="nav-link" href="#skills" data-page-link="skills"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14M7 3v4m6 1v4m-3 1v4"/></svg><span>Skills</span></a>
       <a class="nav-link" href="#resume" data-page-link="resume"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h7l3 3V17.5H5zM12 2.5v3h3M7.5 9h5M7.5 12h5M7.5 15h3"/></svg><span>Resume</span></a>
       <a class="nav-link" href="#contact" data-page-link="contact"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14v10H9l-4.5 3v-3H3zM6.5 8h7M6.5 11h4"/></svg><span>Contact</span></a>
     </nav>
@@ -1528,17 +1531,17 @@
         <div class="hero-copy">
           <p class="hero-greeting">Hello, I'm</p>
           <h1 id="hero-title">Abdelrahman <em>Yasser<span class="name-dot">.</span></em></h1>
-          <p class="hero-role">Mid-Senior Software Engineer <span>Flutter &middot; Mobile &amp; Desktop</span></p>
-          <div class="home-about-inline"><p class="section-index">About Me</p><p>I build Flutter apps for Android, iOS, and Windows, including offline business tools and apps with live updates.</p></div>
-          <div class="hero-actions"><a class="button primary" href="#projects" data-page-link="projects">View Projects <span class="arrow" aria-hidden="true">&#8599;</span></a><a class="button secondary" href="Abdelrahman-Yasser-CV.pdf" download>Download CV <span class="arrow" aria-hidden="true">&#8595;</span></a></div>
-          <div class="hero-socials"><a href="https://www.linkedin.com/in/abdelrahman-yasser-749ab5222/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a><a href="mailto:abdo.yasser.dev@gmail.com">Email <span aria-hidden="true">&#8599;</span></a></div>
+          <p class="hero-role">Software Engineer <span>Flutter &middot; Android, iOS &amp; Windows</span></p>
+          <p class="hero-lead">Building production mobile and desktop software for real businesses — from offline-first POS &amp; ZATCA e-invoicing systems to real-time booking and ride-hailing platforms.</p>
+          <div class="hero-actions"><a class="button primary" href="#projects" data-page-link="projects">View Projects <span class="arrow" aria-hidden="true">&#8599;</span></a><a class="button secondary" href="Abdelrahman-Yasser-CV.pdf?v=20261212" download="Abdelrahman-Yasser-CV.pdf">Download CV <span class="arrow" aria-hidden="true">&#8595;</span></a></div>
+          <div class="hero-socials"><a href="https://www.linkedin.com/in/abdelrahman-yasser-749ab5222/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/AbdelrahmanYasserDev" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a><a href="mailto:aboud.yasser901@gmail.com">Email <span aria-hidden="true">&#8599;</span></a></div>
         </div>
       </div>
     </section>
     <div class="home-facts container" aria-label="Profile highlights">
-      <article><span class="home-fact-value">3+</span><div><b>Years in software</b><small>Apps in production</small></div></article>
-      <article><span class="home-fact-value">02</span><div><b>Mobile &amp; desktop</b><small>Android, iOS, Windows</small></div></article>
-      <article><span class="home-fact-value">27</span><div><b>SQLite tables</b><small>Offline POS data layer</small></div></article>
+      <article><span class="home-fact-value">3+</span><div><b>Years of experience</b><small>Production Flutter apps</small></div></article>
+      <article><span class="home-fact-value">9+</span><div><b>Shipped apps</b><small>Play, App &amp; Microsoft Store</small></div></article>
+      <article><span class="home-fact-value">3</span><div><b>Platforms</b><small>Android, iOS &amp; Windows</small></div></article>
     </div>
   </div>
   <div class="page-view" data-page="projects" id="projects">
@@ -1561,7 +1564,7 @@
               <a class="store-shot-link" href="assets/work/medskai-play-2.webp" target="_blank" rel="noreferrer" aria-label="Open MedSkAi Google Play screenshot 2 at full size"><img src="assets/work/medskai-play-2.webp" alt="MedSkAi course discovery home screen" loading="lazy" decoding="async"></a>
               <a class="store-shot-link" href="assets/work/medskai-play-3.webp" target="_blank" rel="noreferrer" aria-label="Open MedSkAi Google Play screenshot 3 at full size"><img src="assets/work/medskai-play-3.webp" alt="MedSkAi learning and career platform screen" loading="lazy" decoding="async"></a>
             </div>
-            <div class="project-copy"><div class="project-top"><span>MedSkAi &middot; Learning platform</span><span>Android</span></div><h3>A learning app for healthcare students and professionals.</h3><p>A mobile learning and career app for students, graduates, and professionals in medical and health sciences.</p><div class="fact"><b>Courses and career tools</b><span>Expert-led courses, quizzes, certificates, specialty communities, and career profiles.</span></div><div class="tags"><span class="tag">Flutter</span><span class="tag">Education</span><span class="tag">Communities</span><span class="tag">Career tools</span></div><div class="project-links"><a class="text-link" href="https://play.google.com/store/apps/details?id=com.medskai.app&amp;hl=en" target="_blank" rel="noreferrer">Google Play <span>&#8599;</span></a></div></div>
+            <div class="project-copy"><div class="project-top"><span>MedSkAi &middot; Learning platform</span><span>Android</span></div><h3>A learning app for healthcare students and professionals.</h3><p>A mobile learning and career app for students, graduates, and professionals in medical and health sciences.</p><div class="fact"><b>Courses and career tools</b><span>Expert-led courses, quizzes, certificates, specialty communities, and career profiles.</span></div><div class="tags"><span class="tag">Flutter</span><span class="tag">GetX</span><span class="tag">In-App Purchases</span><span class="tag">DRM Protection</span></div><div class="project-links"><a class="text-link" href="https://play.google.com/store/apps/details?id=com.medskai.app&amp;hl=en" target="_blank" rel="noreferrer">Google Play <span>&#8599;</span></a></div></div>
           </article>
           <article class="project reveal">
             <div class="visual visual-gear" role="group" aria-label="Gear rider and captain product screens">
@@ -1569,7 +1572,7 @@
               <img class="visual-gear-main" src="assets/work/gear-rider-screen.webp" alt="Gear rider map screen" loading="lazy" decoding="async">
               <img class="visual-gear-detail" src="assets/work/gear-captain-screen.webp" alt="Gear captain screen during a live trip" loading="lazy" decoding="async">
             </div>
-            <div class="project-copy"><div class="project-top"><span>Gear · ZippyGo</span><span>Ride-hailing</span></div><h3>Rider and captain apps for live trips.</h3><p>The apps share location and trip updates, with background tracking, route guidance, and payment flows.</p><div class="fact"><b>Live location and trip updates</b><span>Added background location tracking and Socket.IO updates for trips and maps.</span></div><div class="tags"><span class="tag">Flutter</span><span class="tag">Socket.IO</span><span class="tag">Background GPS</span><span class="tag">Maps</span></div><div class="project-links"><a class="text-link" href="https://play.google.com/store/search?q=gear%20captain&amp;c=apps&amp;hl=ar" target="_blank" rel="noreferrer">Rider app search <span>↗</span></a><a class="text-link" href="https://play.google.com/store/apps/details?id=com.gear.app.captain" target="_blank" rel="noreferrer">Captain app <span>↗</span></a></div></div>
+            <div class="project-copy"><div class="project-top"><span>Gear · ZippyGo</span><span>Ride-hailing</span></div><h3>Rider and captain apps for live trips.</h3><p>The apps share location and trip updates, with background tracking, route guidance, and payment flows.</p><div class="fact"><b>Live location and trip updates</b><span>Added background location tracking and Socket.IO updates for trips and maps.</span></div><div class="tags"><span class="tag">Flutter</span><span class="tag">Socket.IO</span><span class="tag">Background GPS</span><span class="tag">Maps</span></div><div class="project-links"><a class="text-link" href="https://play.google.com/store/apps/details?id=com.gear.app.captain" target="_blank" rel="noreferrer">Captain app · Google Play <span>↗</span></a></div></div>
           </article>
         </div>
         <div class="more-work">
@@ -1601,11 +1604,12 @@
     <section class="section about container" id="about">
       <div class="about-title reveal"><p class="section-index">02 / Experience &amp; education</p><h2>Experience</h2></div>
       <div class="about-copy reveal">
-        <p>I’m a <strong>software engineer</strong> building mobile and desktop apps with Flutter. I’ve worked on customer-facing apps and Windows tools, including offline business systems and apps with real-time updates.</p>
+        <p>I’m a <strong>Software Engineer</strong> focused on cross-platform mobile and Windows desktop systems with Flutter — shipping offline-first POS &amp; ERP tools alongside real-time consumer apps.</p>
         <p>I like solving the details that show up in real use: dropped connections, receipt printers, stock changes, and live updates.</p>
         <div class="timeline">
-          <article class="timeline-item"><div class="timeline-date">Nov 2025 — Aug 2026</div><div class="timeline-content"><h3>Flutter Software Engineer · Believe Agency</h3><p class="meta">Back-office products · Oman market</p><p>Built admin tools and connected mobile apps to dashboards and APIs for booking, legal consultations, and reporting.</p></div></article>
-          <article class="timeline-item"><div class="timeline-date">2020 — 2024</div><div class="timeline-content"><h3>B.Sc. Computer Science</h3><p class="meta">Delta University for Science and Technology</p></div></article>
+          <article class="timeline-item"><div class="timeline-date">Oct 2023 — Present</div><div class="timeline-content"><h3>Flutter Developer · Manarat Elasr</h3><p class="meta">Full Time · Remote · Tog POS &amp; Merchant Ecosystem</p><p>Provided remote technical support and product development for the Tog POS and merchant ecosystem. Connected stores, sales, inventory, orders, and accounting with offline POS synchronization, tamper-resistant local sales, thermal printing, web subscriptions and payments, and the Windows desktop edition.</p></div></article>
+          <article class="timeline-item"><div class="timeline-date">Nov 2025 — Aug 2026</div><div class="timeline-content"><h3>Flutter Software Engineer · Believe Agency</h3><p class="meta">Part Time · Back-office products · Oman market</p><p>Worked on back-office systems for the Omani market, implementing admin features for BÜB and Hogga and connecting mobile apps to dashboards and APIs for users, services, bookings, consultations, and reports.</p></div></article>
+          <article class="timeline-item"><div class="timeline-date">2023</div><div class="timeline-content"><h3>Bachelor’s Degree in Computer Science</h3><p class="meta">Faculty of Computers and Information · Beni-Suef University</p></div></article>
         </div>
       </div>
     </section>
@@ -1617,7 +1621,7 @@
           <article class="engineering-card reveal"><span class="num">02 · INTEGRATION</span><h3>Desktop and device integrations</h3><p>Windows apps, barcode scanners, thermal printers, and Arabic receipt output.</p></article>
           <article class="engineering-card reveal"><span class="num">03 · LIVE SYSTEMS</span><h3>Updates in real time</h3><p>Live location and updates for orders, consultations, and trips, shared between customer apps and operations tools.</p></article>
         </div>
-        <div class="engineering-note">27 SQLite tables · atomic sales transactions · Android + Windows POS</div>
+        <div class="engineering-note">Offline-first local storage · ESC/POS &amp; ZATCA compliance · Real-time Socket.IO &amp; live tracking</div>
       </div>
     </section>
   </div>
@@ -1625,31 +1629,31 @@
     <section class="section resume-section" id="resume">
       <div class="container">
         <div class="resume-heading reveal">
-          <div><p class="section-index">04 / Resume</p><h2>Experience, projects, and skills.</h2></div>
-          <a class="button primary" href="Abdelrahman-Yasser-CV.pdf" download>Download PDF <span class="arrow" aria-hidden="true">↓</span></a>
+          <div><p class="section-index">05 / Resume</p><h2>Experience, projects, and skills.</h2></div>
+          <a class="button primary" href="Abdelrahman-Yasser-CV.pdf?v=20261212" download="Abdelrahman-Yasser-CV.pdf">Download PDF <span class="arrow" aria-hidden="true">↓</span></a>
         </div>
         <article class="resume-sheet reveal">
           <header class="resume-profile">
             <div><p class="resume-kicker">ABDELRAHMAN YASSER / SOFTWARE ENGINEER</p><h3>Abdelrahman Yasser</h3><p class="resume-specialty">Flutter · Mobile + Desktop</p></div>
-            <div class="resume-contact"><span>Mansoura, Egypt</span><a href="tel:+201015694732">+20 101 569 4732</a><a href="mailto:abdo.yasser.dev@gmail.com">abdo.yasser.dev@gmail.com</a><a href="https://www.linkedin.com/in/abdelrahman-yasser-749ab5222/" target="_blank" rel="noreferrer">LinkedIn profile ↗</a></div>
+            <div class="resume-contact"><span>Egypt</span><a href="tel:+201023817658">+20 102 381 7658</a><a href="mailto:aboud.yasser901@gmail.com">aboud.yasser901@gmail.com</a><a href="https://www.linkedin.com/in/abdelrahman-yasser-749ab5222/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/AbdelrahmanYasserDev" target="_blank" rel="noreferrer">GitHub ↗</a></div>
           </header>
           <section class="resume-summary"><p class="resume-label">PROFILE</p><p>Software engineer with 3+ years of experience building Flutter apps for Android, iOS, and Windows. Recent work includes an offline POS and ERP system, device integrations, and real-time features.</p></section>
           <div class="resume-columns">
             <div class="resume-main-column">
-              <section class="resume-block"><p class="resume-label">EXPERIENCE</p><article class="resume-entry"><div class="resume-entry-heading"><h4>Flutter Software Engineer <span>/ Believe Agency</span></h4><time>Nov 2025 — Aug 2026</time></div><p>Built back-office features for products serving the Omani market. Connected mobile apps to dashboards and APIs for booking, legal consultations, and reporting.</p></article></section>
+              <section class="resume-block"><p class="resume-label">EXPERIENCE</p><article class="resume-entry"><div class="resume-entry-heading"><h4>Flutter Developer <span>/ Manarat Elasr (Full Time · Remote)</span></h4><time>Oct 2023 — Present</time></div><p>Product development and remote technical support for the Tog POS and merchant ecosystem. Connected stores, sales, inventory, orders, and accounting in one end-to-end workflow with offline POS synchronization, tamper-resistant local sales, thermal printing, web subscriptions/payments, and the Windows desktop edition.</p></article><article class="resume-entry"><div class="resume-entry-heading"><h4>Flutter Software Engineer <span>/ Believe Agency (Part Time)</span></h4><time>Nov 2025 — Aug 2026</time></div><p>Worked on back-office systems for products targeting the Omani market. Implemented admin features for BÜB and Hogga, connecting mobile apps with dashboards and APIs for users, services, bookings, consultations, and reports.</p></article></section>
               <section class="resume-block"><p class="resume-label">PROJECTS</p>
-                <article class="resume-project"><div><h4>Tog POS &amp; ERP</h4><span>Lead Flutter Engineer</span></div><p>Built an Android and Windows POS and e-invoicing system. Reworked its offline data layer across 27 SQLite tables, with atomic sales, inventory updates, Arabic thermal receipts, and ZATCA workflows.</p></article>
-                <article class="resume-project"><div><h4>MedSkAi Learning Platform</h4><span>Flutter Developer</span></div><p>Mobile courses and career tools for medical and health sciences students and professionals.</p></article>
-                <article class="resume-project"><div><h4>Gear / ZippyGo</h4><span>Lead Mobile Architect</span></div><p>Rider and captain apps for live trips, with background location, Socket.IO updates, route rendering, notifications, and payment flows.</p></article>
-                <article class="resume-project"><div><h4>Hogga · MedSkAi · Diafa Al-Arab</h4><span>Flutter Developer</span></div><p>Legal consultations with live calls, a medical learning platform, and an Arabic-language restaurant app for Android and iOS.</p></article>
+                <article class="resume-project"><div><h4>Tog POS &amp; ERP</h4><span>Flutter Developer · Android &amp; Windows</span></div><p>Built an Android and Windows POS and e-invoicing system. Reworked its offline data layer across 27 SQLite tables, with atomic sales, inventory updates, Arabic thermal receipts, and ZATCA workflows.</p></article>
+                <article class="resume-project"><div><h4>MedSkAi Learning Platform</h4><span>Flutter Developer · Mobile</span></div><p>Mobile courses, DRM lecture protection, PDF certificates, and in-app purchases for medical and health sciences learners.</p></article>
+                <article class="resume-project"><div><h4>Gear / ZippyGo</h4><span>Flutter Developer · Rider &amp; Captain</span></div><p>Rider and captain apps for live trips, with background location, Socket.IO updates, route rendering, notifications, and payment flows.</p></article>
+                <article class="resume-project"><div><h4>Hogga · BÜB · Diafa Al-Arab</h4><span>Flutter Developer · Android &amp; iOS</span></div><p>Legal consultations with live audio/video calls, a beauty salon booking platform, and an Arabic-language restaurant ordering app for Android and iOS.</p></article>
               </section>
             </div>
             <aside class="resume-side-column">
-              <section class="resume-block"><p class="resume-label">TECHNICAL TOOLKIT</p><div class="resume-skill"><h4>Core</h4><p>Dart, Flutter, Android, iOS, Windows</p></div><div class="resume-skill"><h4>Architecture</h4><p>Clean Architecture, Repository Pattern, MVVM, BLoC/Cubit, Provider, GetX</p></div><div class="resume-skill"><h4>Data &amp; APIs</h4><p>SQLite, Drift, Hive, REST, Dio, WebSockets, Socket.IO</p></div><div class="resume-skill"><h4>Product integrations</h4><p>ESC/POS printers, barcode workflows, background location, maps, payments</p></div></section>
-              <section class="resume-block resume-education"><p class="resume-label">EDUCATION</p><h4>B.Sc. Computer Science</h4><p>Delta University for Science and Technology</p><time>2020 — 2024</time></section>
+              <section class="resume-block"><p class="resume-label">TECHNICAL TOOLKIT</p><div class="resume-skill"><h4>Core</h4><p>Dart, Flutter (Android, iOS, Windows, Web)</p></div><div class="resume-skill"><h4>Architecture &amp; state</h4><p>Clean Architecture, MVVM, BLoC/Cubit, Provider, GetX, GetIt</p></div><div class="resume-skill"><h4>Data &amp; APIs</h4><p>SQLite, Hive, REST APIs, Dio, Firebase, Supabase, Socket.IO</p></div><div class="resume-skill"><h4>Product &amp; delivery</h4><p>ESC/POS printers, ZATCA QR, Google Maps, CI/CD, Fastlane, Testing</p></div></section>
+              <section class="resume-block resume-education"><p class="resume-label">EDUCATION</p><h4>Bachelor’s Degree in Computer Science</h4><p>Faculty of Computers and Information, Beni-Suef University</p><time>2023</time></section>
             </aside>
           </div>
-          <footer class="resume-footer"><span>Available for software engineering roles</span><a href="Abdelrahman-Yasser-CV.pdf" download>Download the full CV ↗</a></footer>
+          <footer class="resume-footer"><span>Available for software engineering roles</span><a href="Abdelrahman-Yasser-CV.pdf?v=20261212" download="Abdelrahman-Yasser-CV.pdf">Download the full CV ↗</a></footer>
         </article>
       </div>
     </section>
@@ -1657,13 +1661,13 @@
   <div class="page-view" data-page="skills" id="skills-page">
     <section class="section skills" id="skills">
       <div class="container skills-layout">
-        <div class="skills-intro reveal"><p class="section-index">05 / Toolkit</p><h2>Tools &amp; Technologies</h2><p>I use these tools to build Flutter apps, manage local data, connect to APIs, and work with devices.</p></div>
+        <div class="skills-intro reveal"><p class="section-index">04 / Toolkit</p><h2>Tools &amp; Technologies</h2><p>The core stack I use to build Flutter products, manage offline data, integrate APIs, and ship reliably to production.</p></div>
         <div class="skills-list reveal">
-          <div class="skill-row"><h3>Core</h3><p>Dart · Flutter · Android · iOS · Windows</p></div>
-          <div class="skill-row"><h3>Architecture &amp; state</h3><p>Clean Architecture · Repository Pattern · BLoC / Cubit · Provider · GetX · Dependency Injection</p></div>
-          <div class="skill-row"><h3>Data &amp; sync</h3><p>SQLite · Drift · Hive · REST APIs · Dio · WebSockets · Socket.IO</p></div>
-          <div class="skill-row"><h3>Devices &amp; product</h3><p>ESC/POS printing · Barcode workflows · Background location · Google Maps · In-app purchases</p></div>
-          <div class="skill-row"><h3>Supporting tools</h3><p>Git · GitHub · Firebase · SQL · JavaScript · Node.js</p></div>
+          <div class="skill-row"><h3>Core</h3><p>Dart · Flutter · Android · iOS · Windows · Web</p></div>
+          <div class="skill-row"><h3>Architecture &amp; state</h3><p>Clean Architecture · MVVM · BLoC / Cubit · Provider · GetX · GetIt</p></div>
+          <div class="skill-row"><h3>Data &amp; backend</h3><p>SQLite · Hive · REST APIs · Dio · Firebase · Supabase · Socket.IO</p></div>
+          <div class="skill-row"><h3>Devices &amp; product</h3><p>ESC/POS printing · ZATCA QR · Barcode · Google Maps · Mapbox · In-app purchases</p></div>
+          <div class="skill-row"><h3>Delivery &amp; quality</h3><p>Git · GitHub Actions · Fastlane · SSL Pinning · Unit &amp; Widget Testing</p></div>
         </div>
       </div>
     </section>
@@ -1671,8 +1675,8 @@
   <div class="page-view" data-page="contact" id="contact-page">
     <section class="contact-section container" id="contact">
       <div class="contact-panel reveal">
-        <div class="contact-content"><p class="section-index">06 / Contact</p><h2>Let’s work together.</h2><p>I’m open to software engineering roles and building mobile or desktop products. Feel free to email me or connect on LinkedIn.</p></div>
-        <div class="contact-links"><a href="mailto:abdo.yasser.dev@gmail.com">Email me <span>↗</span></a><a href="https://www.linkedin.com/in/abdelrahman-yasser-749ab5222/" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a><a href="Abdelrahman-Yasser-CV.pdf" download>Download My CV <span>↓</span></a></div>
+        <div class="contact-content"><p class="section-index">06 / Contact</p><h2>Let’s work together.</h2><p>Open to software engineering roles and cross-platform mobile or desktop products. Reach out by email, LinkedIn, or GitHub.</p></div>
+        <div class="contact-links"><a href="mailto:aboud.yasser901@gmail.com">Email me <span>↗</span></a><a href="https://www.linkedin.com/in/abdelrahman-yasser-749ab5222/" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a><a href="https://github.com/AbdelrahmanYasserDev" target="_blank" rel="noreferrer">GitHub <span>↗</span></a><a href="Abdelrahman-Yasser-CV.pdf?v=20261212" download="Abdelrahman-Yasser-CV.pdf">Download My CV <span>↓</span></a></div>
       </div>
     </section>
   </div>
