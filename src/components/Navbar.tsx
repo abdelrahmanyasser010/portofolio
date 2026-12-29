@@ -115,26 +115,30 @@ export function Navbar({ accentColor }: NavbarProps) {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
-            {/* Bilingual Language Toggle */}
+            {/* Bilingual Language Toggle (Compact Globe + AR/EN on mobile) */}
             <button
               type="button"
               onClick={toggleLang}
               aria-label={t.nav.switchLangAria}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.05] px-3 py-1.5 text-xs font-semibold text-slate-100 transition-all hover:border-white/30 hover:bg-white/[0.1] sm:min-h-[36px] sm:text-[13px]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.05] px-2.5 py-1.5 text-xs font-bold text-slate-100 transition-all hover:border-white/30 hover:bg-white/[0.1] sm:min-h-[36px] sm:px-3 sm:text-[13px]"
             >
-              <Globe className="h-3.5 w-3.5 shrink-0 text-slate-300" aria-hidden="true" />
-              <span>{t.nav.switchLang}</span>
+              <Globe className="h-4 w-4 shrink-0 text-slate-200 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+              <span dir="ltr" className="font-mono text-[11px] sm:hidden">
+                {lang === 'en' ? 'AR' : 'EN'}
+              </span>
+              <span className="hidden sm:inline">{t.nav.switchLang}</span>
             </button>
 
-            {/* Quick WhatsApp CTA (avoids duplicating Hero Download CV) */}
+            {/* Quick WhatsApp CTA (Icon-only on mobile, full pill on sm+) */}
             <a
               href={PROFILE.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-emerald-400/25 bg-emerald-500/15 px-3.5 py-1.5 text-xs font-semibold text-emerald-200 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-400/45 hover:bg-emerald-500/25 sm:min-h-[36px] sm:text-[13px]"
+              aria-label={t.nav.whatsapp}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-400/25 bg-emerald-500/15 text-emerald-200 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-400/45 hover:bg-emerald-500/25 sm:h-auto sm:min-h-[36px] sm:w-auto sm:gap-1.5 sm:px-3.5 sm:py-1.5 sm:text-[13px] sm:font-semibold"
             >
-              <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>{t.nav.whatsapp}</span>
+              <MessageCircle className="h-5 w-5 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">{t.nav.whatsapp}</span>
             </a>
           </div>
         </div>
