@@ -2025,6 +2025,21 @@
       color: #fffefa;
       transform: scale(1.1);
     }
+    .story-rail-btn--more {
+      width: auto;
+      min-width: 28px;
+      padding: 0 7px;
+      border-radius: 999px;
+      border-color: #d9b6a9;
+      background: #fdf3ef;
+      color: var(--orange);
+      font-weight: 700;
+    }
+    .story-rail-btn--more:hover {
+      border-color: var(--orange);
+      background: var(--orange);
+      color: #fffefa;
+    }
 
     /* Desktop (>= 960px): Full Left <-> Right Editorial Glide */
     @media (min-width: 960px) {
@@ -2209,9 +2224,10 @@
       .story-rail-btn { width: 28px; height: 28px; font-size: 9px }
 
       /* Compact editorial cards so Live Sticky Phone + Full Card + Read Case Study ALL fit inside one mobile screen */
-      .story-stage .work-list { position: relative; z-index: 2; gap: 18px }
+      .story-stage .work-list { position: relative; z-index: 2; gap: 22px }
       .story-stage .project {
-        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
         border: 1px solid #ddddd4;
         border-radius: 10px;
         background: #fffefa;
@@ -2224,17 +2240,37 @@
         box-shadow: 0 16px 34px rgba(24, 35, 32, 0.11);
       }
       .story-stage .project .visual { display: none !important }
-      .story-stage .project .project-copy { padding: 14px 15px 16px }
+      .story-stage .project .project-copy {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        min-height: clamp(310px, calc(100dvh - 356px), 470px);
+        padding: 16px 16px 18px;
+      }
       .story-stage .project .project-top { font-size: 8.5px; gap: 8px; flex-wrap: wrap }
-      .story-stage .project .project-copy h3 { margin: 8px 0 6px; font-size: 20px; line-height: 1.15; letter-spacing: -.035em }
-      .story-stage .project .impact-badge { margin-bottom: 7px; padding: 3px 8px; font-size: 9px }
-      .story-stage .project .project-copy p { margin-bottom: 10px; font-size: 12px; line-height: 1.55 }
+      .story-stage .project .project-copy h3 { margin: 10px 0 8px; font-size: 20.5px; line-height: 1.18; letter-spacing: -.035em }
+      .story-stage .project .impact-badge { margin-bottom: 8px; padding: 3.5px 9px; font-size: 9px; width: fit-content }
+      .story-stage .project .project-copy p { margin-bottom: 12px; font-size: 12.5px; line-height: 1.6 }
       .story-stage .project .fact { display: none }
-      .story-stage .project .tags { gap: 4px; margin-bottom: 11px }
-      .story-stage .project .tag { padding: 3px 7px; font-size: 8px }
-      .story-stage .project .project-links { gap: 8px 14px }
-      .story-stage .project .btn-case-study { min-height: 36px; font-size: 11.5px }
+      .story-stage .project .tags { gap: 5px; margin-bottom: 14px }
+      .story-stage .project .tag { padding: 3.5px 8px; font-size: 8.5px }
+      .story-stage .project .project-links { margin-top: auto; padding-top: 8px; gap: 8px 14px }
+      .story-stage .project .btn-case-study { min-height: 38px; font-size: 11.5px }
       .page-view[data-page="projects"] .container { width: calc(100% - 28px) }
+    }
+    /* Adaptive compact sizing for shorter mobile screens (e.g. iPhone SE / <= 740px tall) */
+    @media (max-width: 959px) and (max-height: 740px) {
+      .story-stage { padding-top: 230px }
+      .story-sticky-layer { padding: 7px 14px 8px }
+      .story-phone-rig { grid-template-columns: 84px minmax(0, 1fr); row-gap: 6px }
+      .story-phone-shell { width: 78px; border-radius: 15px; padding: 3px }
+      .story-phone-viewport { border-radius: 12px }
+      .story-halo { left: 44px; width: 132px; height: 132px }
+      .story-rail { margin-top: 6px; gap: 5px }
+      .story-rail-btn { width: 25px; height: 25px; font-size: 8.5px }
+      .story-stage .project .project-copy { min-height: clamp(270px, calc(100dvh - 314px), 370px); padding: 13px 14px 14px }
+      .story-stage .project .project-copy h3 { margin: 7px 0 5px; font-size: 18.5px }
+      .story-stage .project .project-copy p { margin-bottom: 9px; font-size: 11.5px; line-height: 1.5 }
     }
     @media (max-width: 370px) {
       .story-phone-rig { grid-template-columns: 86px minmax(0, 1fr); column-gap: 9px }
@@ -2357,6 +2393,7 @@
               <button type="button" class="story-rail-btn" data-jump="4" title="05 BÜB">05</button>
               <button type="button" class="story-rail-btn" data-jump="5" title="06 My Fanni">06</button>
               <button type="button" class="story-rail-btn" data-jump="6" title="07 Gear">07</button>
+              <button type="button" class="story-rail-btn story-rail-btn--more" id="story-jump-more" title="More Shipped Products (+3)" aria-label="Jump to 3 more shipped products">+3</button>
             </nav>
           </div>
           </div>
@@ -2424,7 +2461,7 @@
           </article>
         </div>
         </div>
-        <div class="projects-subhead projects-subhead--more"><h3>More Shipped Products</h3><span>Enterprise, App Store, Google Play &amp; Web</span></div>
+        <div class="projects-subhead projects-subhead--more" id="more-projects"><h3>More Shipped Products</h3><span>Enterprise, App Store, Google Play &amp; Web</span></div>
         <div class="more-work">
           <article class="mini-project mini-project-deliver reveal">
             <div class="mini-project-art mini-project-art-deliver" role="group" aria-label="Deliver It logistics platform overview">
@@ -3005,7 +3042,7 @@
       const chipB=document.getElementById("story-chip-b");
       const hudLabel=document.getElementById("story-hud-label");
       const hudDots=[...document.querySelectorAll("#story-hud-dots .story-hud-dot")];
-      const railBtns=[...document.querySelectorAll("#story-rail .story-rail-btn")];
+      const railBtns=[...document.querySelectorAll("#story-rail .story-rail-btn[data-jump]")];
       const slides=[...document.querySelectorAll("#story-phone-viewport .story-slide")];
       const chapters=stage?[...stage.querySelectorAll(".work-list > .project")]:[];
       if(!stage||!rig||!chapters.length)return;
@@ -3249,6 +3286,14 @@
           window.scrollTo({top:Math.max(0,targetY),behavior:"smooth"});
         }
       }));
+
+      document.getElementById("story-jump-more")?.addEventListener("click",()=>{
+        const moreEl=document.getElementById("more-projects");
+        if(!moreEl)return;
+        const headerOffset=window.innerWidth>=960?94:82;
+        const targetY=window.scrollY+moreEl.getBoundingClientRect().top-headerOffset;
+        window.scrollTo({top:Math.max(0,targetY),behavior:"smooth"});
+      });
 
       setActiveChapter(0);
       renderPose(0);
