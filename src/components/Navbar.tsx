@@ -120,7 +120,7 @@ export function Navbar({ accentColor }: NavbarProps) {
               type="button"
               onClick={toggleLang}
               aria-label={t.nav.switchLangAria}
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.05] px-2.5 py-1.5 text-xs font-bold text-slate-100 transition-all hover:border-white/30 hover:bg-white/[0.1] sm:min-h-[36px] sm:px-3 sm:text-[13px]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-100 transition-colors hover:bg-white/[0.08] focus:outline-none focus-visible:bg-white/[0.12] sm:min-h-[36px] sm:px-3 sm:text-[13px]"
             >
               <Globe className="h-4 w-4 shrink-0 text-slate-200 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
               <span dir="ltr" className="font-mono text-[11px] sm:hidden">

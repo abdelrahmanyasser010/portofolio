@@ -90,10 +90,10 @@ export function PhoneStatusBar({
             type="button"
             onClick={toggleLang}
             aria-label={t.aria.switchLang}
-            className="inline-flex h-9 items-center justify-center gap-1 rounded-xl border border-white/12 bg-white/[0.05] px-2 text-slate-100 transition-colors hover:border-amber-400/40 hover:bg-white/[0.1] focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            className="inline-flex h-9 items-center justify-center gap-1 rounded-xl px-2 text-slate-100 transition-colors hover:bg-white/[0.08] focus:outline-none focus-visible:bg-white/[0.12]"
           >
-            <Globe className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
-            <span dir="ltr" className="font-mono text-[10px] font-bold">
+            <Globe className="h-4 w-4 text-amber-400" aria-hidden="true" />
+            <span dir="ltr" className="font-mono text-[11px] font-bold">
               {lang === 'en' ? 'AR' : 'EN'}
             </span>
           </button>
