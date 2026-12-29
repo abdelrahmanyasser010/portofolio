@@ -149,10 +149,10 @@ export function MobileInlinePreview({
           aria-hidden="true"
         />
 
-        {/* Inline TOG / Multi-Edition Switcher */}
+        {/* Inline TOG / Multi-Edition Switcher (3-column segmented control fits cleanly on 360px+) */}
         {hasStageViews && (
           <div
-            className="no-scrollbar mb-3 flex items-center gap-1.5 overflow-x-auto"
+            className="mb-3 grid grid-cols-3 gap-1 rounded-2xl border border-white/10 bg-[#080B10]/70 p-1"
             role="tablist"
             aria-label="Product Edition Switch"
           >
@@ -173,10 +173,10 @@ export function MobileInlinePreview({
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => onSelectView?.(view.id)}
-                  className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-all ${
+                  className={`inline-flex min-h-[38px] min-w-0 items-center justify-center gap-1 rounded-xl px-1.5 py-1.5 text-[10px] font-semibold transition-all ${
                     isSelected
-                      ? 'border-transparent shadow'
-                      : 'border-white/15 bg-white/[0.04] text-slate-200'
+                      ? 'shadow'
+                      : 'text-slate-300 hover:text-white'
                   }`}
                   style={
                     isSelected
@@ -184,8 +184,8 @@ export function MobileInlinePreview({
                       : undefined
                   }
                 >
-                  <ViewIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span className="whitespace-nowrap">{view.label}</span>
+                  <ViewIcon className="h-3 w-3 shrink-0" aria-hidden="true" />
+                  <span className="truncate">{view.label}</span>
                 </button>
               );
             })}

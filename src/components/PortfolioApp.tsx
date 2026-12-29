@@ -8,7 +8,6 @@ import {
   Linkedin,
   Mail,
   MapPin,
-  MessageCircle,
 } from 'lucide-react';
 import {
   HERO_STATS,
@@ -330,15 +329,6 @@ export function PortfolioApp() {
                 >
                   <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{t.hero.downloadCv}</span>
-                </a>
-                <a
-                  href={PROFILE.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-emerald-400/30 bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold text-emerald-200 transition-all hover:-translate-y-0.5 hover:border-emerald-400/50 hover:bg-emerald-500/25 sm:hidden"
-                >
-                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{t.hero.whatsapp}</span>
                 </a>
               </div>
 
