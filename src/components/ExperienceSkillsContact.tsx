@@ -274,7 +274,7 @@ export function ExperienceSkillsContact({
                 },
                 {
                   label: t.contact.githubLabel,
-                  value: '@AbdelrahmanYasserDev',
+                  value: '@abdelrahmanyasser010',
                   href: PROFILE.github,
                   icon: Github,
                   ltrValue: true,

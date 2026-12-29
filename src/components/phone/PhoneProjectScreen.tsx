@@ -10,8 +10,8 @@ import {
   ChevronRight,
   Database,
   Globe,
-  Link2,
   Monitor,
+  Share2,
   Smartphone,
 } from 'lucide-react';
 import type { Project } from '@/data/projects';
@@ -127,12 +127,18 @@ export function PhoneProjectScreen({
           onClick={handleCopyShareLink}
           aria-label={copied ? t.project.copied : t.project.copyLink}
           title={copied ? t.project.copied : t.project.copyLink}
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-white/[0.05] text-slate-200 transition-colors hover:border-amber-400/40 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.05] px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 transition-colors hover:border-amber-400/40 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
         >
           {copied ? (
-            <Check className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+            <>
+              <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+              <span className="text-emerald-300">{t.project.copied}</span>
+            </>
           ) : (
-            <Link2 className="h-4 w-4" aria-hidden="true" />
+            <>
+              <Share2 className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+              <span>{lang === 'ar' ? 'مشاركة' : 'Share'}</span>
+            </>
           )}
         </button>
       </div>

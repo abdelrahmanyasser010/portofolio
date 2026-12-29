@@ -88,7 +88,7 @@ export const PROFILE = {
   whatsappUrl: 'https://wa.me/201023817658',
   cvUrl: '/Abdelrahman-Yasser-CV.pdf',
   linkedin: 'https://www.linkedin.com/in/abdelrahman-yasser-749ab5222/',
-  github: 'https://github.com/AbdelrahmanYasserDev',
+  github: 'https://github.com/abdelrahmanyasser010',
   avatar: '/assets/abdelrahman-yasser-studio-2x.webp',
   pitch:
     'I build POS & ERP systems and mobile apps that keep working offline — and sync when the connection returns.',
