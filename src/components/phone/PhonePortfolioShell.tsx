@@ -79,7 +79,16 @@ export function PhonePortfolioShell() {
   const t = PHONE_TEXT[lang];
 
   const [route, setRoute] = useState<PhoneRoute>({ view: 'home' });
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const mobileScrollRef = useRef<HTMLDivElement>(null);
+  const desktopScrollRef = useRef<HTMLDivElement>(null);
+
+  const resetScrollTop = useCallback(() => {
+    if (mobileScrollRef.current) mobileScrollRef.current.scrollTop = 0;
+    if (desktopScrollRef.current) desktopScrollRef.current.scrollTop = 0;
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, []);
 
   const localizedProjects = useMemo(
     () => PROJECTS.map((p) => getLocalizedProject(p, lang)),
@@ -109,10 +118,19 @@ export function PhonePortfolioShell() {
         }
       }
     }
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollTo({ top: 0, behavior: 'auto' });
-    }
-  }, []);
+    resetScrollTop();
+  }, [resetScrollTop]);
+
+  // Ensure every route change lands cleanly at top of the new screen (both mobile & desktop containers)
+  useEffect(() => {
+    resetScrollTop();
+    const raf = window.requestAnimationFrame(() => resetScrollTop());
+    const afterTransition = window.setTimeout(() => resetScrollTop(), 230);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(afterTransition);
+    };
+  }, [route, resetScrollTop]);
 
   // Keyboard Escape -> Home when inside a project app
   useEffect(() => {
@@ -155,8 +173,10 @@ export function PhonePortfolioShell() {
       ? `profile-${route.focusContact ? 'contact' : 'main'}`
       : route.view;
 
-  // Shared Phone OS Screen UI (Full-screen on Mobile, inside Titanium Frame on Desktop)
-  const phoneViewportContent = (
+  // Factory function so mobile & desktop viewports each get their OWN dedicated scroll container ref
+  const renderPhoneViewport = (
+    scrollRef: React.RefObject<HTMLDivElement>
+  ) => (
     <div className="flex h-full w-full flex-col overflow-hidden bg-[#080B10] text-slate-100">
       <PhoneStatusBar
         mode={route.view}
@@ -169,26 +189,31 @@ export function PhonePortfolioShell() {
         onOpenProfile={() => navigate({ view: 'profile', focusContact: false })}
       />
 
-      {/* Scrollable Screen Body with crisp 220ms app-launch animations */}
+      {/* Scrollable Screen Body with crisp 200ms transitions */}
       <div
-        ref={scrollContainerRef}
+        ref={scrollRef}
         className="no-scrollbar relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden"
       >
-        <AnimatePresence mode="wait">
+        <AnimatePresence
+          mode="wait"
+          onExitComplete={() => {
+            if (scrollRef.current) scrollRef.current.scrollTop = 0;
+          }}
+        >
           <motion.div
             key={screenKey}
             initial={
               route.view === 'project'
-                ? { opacity: 0, scale: 0.94 }
-                : { opacity: 0, y: 8 }
+                ? { opacity: 0, scale: 0.95 }
+                : { opacity: 0, y: 6 }
             }
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={
               route.view === 'project'
-                ? { opacity: 0, scale: 0.96 }
-                : { opacity: 0, y: -6 }
+                ? { opacity: 0, scale: 0.97 }
+                : { opacity: 0, y: -4 }
             }
-            transition={{ duration: 0.22, ease: 'easeOut' }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
             className="min-h-full"
           >
             {route.view === 'home' && (
@@ -233,8 +258,8 @@ export function PhonePortfolioShell() {
       {/* Fixed 4-Tab Bottom Phone Navigation Bar */}
       <nav
         aria-label="Phone Navigation"
-        className="shrink-0 border-t border-white/10 bg-[#0A0E16]/95 px-2 pb-2 pt-1.5 backdrop-blur-xl"
-        style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))' }}
+        className="shrink-0 border-t border-white/10 bg-[#0A0E16]/95 px-2 pb-1.5 pt-1 backdrop-blur-xl"
+        style={{ paddingBottom: 'max(0.375rem, env(safe-area-inset-bottom))' }}
       >
         <div className="grid grid-cols-4 gap-1">
           {navTabs.map((tab) => {
@@ -254,7 +279,7 @@ export function PhonePortfolioShell() {
                   }
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1 text-[10.5px] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
+                className={`flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1 text-[10.5px] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
                   isActive
                     ? 'bg-amber-500/18 text-amber-400'
                     : 'text-slate-400 hover:bg-white/[0.04] hover:text-slate-200'
@@ -269,7 +294,7 @@ export function PhonePortfolioShell() {
 
         {/* Subtle Android Home Gesture Pill inside desktop frame */}
         <div
-          className="mx-auto mt-1.5 hidden h-[3.5px] w-24 rounded-full bg-white/20 md:block"
+          className="mx-auto mt-1 hidden h-[3px] w-24 rounded-full bg-white/20 md:block"
           aria-hidden="true"
         />
       </nav>
@@ -289,7 +314,9 @@ export function PhonePortfolioShell() {
       />
 
       {/* MOBILE (< 768px): Pure Full-Screen App Experience (ZERO phone bezel) */}
-      <div className="h-[100dvh] w-full md:hidden">{phoneViewportContent}</div>
+      <div className="h-[100dvh] w-full md:hidden">
+        {renderPhoneViewport(mobileScrollRef)}
+      </div>
 
       {/* DESKTOP (>= 768px): Centered Realistic Phone + Calm Executive Quick-Access Panel */}
       <div className="mx-auto hidden min-h-[100dvh] max-w-6xl items-center justify-center gap-10 px-6 py-5 md:flex lg:gap-16 lg:px-10">
@@ -493,7 +520,7 @@ export function PhonePortfolioShell() {
 
               {/* Screen Viewport */}
               <div className="relative h-full w-full overflow-hidden rounded-[36px] bg-[#080B10]">
-                {phoneViewportContent}
+                {renderPhoneViewport(desktopScrollRef)}
               </div>
             </div>
           </div>
