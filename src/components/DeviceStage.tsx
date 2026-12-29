@@ -10,12 +10,12 @@ import {
   Database,
   Eye,
   Globe,
-  Link2,
   Lock,
   Maximize2,
   Minus,
   Monitor,
   RotateCw,
+  Share2,
   ShieldCheck,
   Smartphone,
   Square,
@@ -175,7 +175,7 @@ export function DeviceStage({
 
   const handleCopyProjectLink = () => {
     if (typeof window === 'undefined') return;
-    const shareUrl = `${window.location.origin}${window.location.pathname}#project=${project.id}`;
+    const shareUrl = `${window.location.origin}${window.location.pathname}#app/${project.id}`;
     navigator.clipboard?.writeText(shareUrl).catch(() => {});
     setCopiedLink(true);
     window.setTimeout(() => setCopiedLink(false), 1800);
@@ -843,12 +843,18 @@ export function DeviceStage({
               onClick={handleCopyProjectLink}
               title={copiedLink ? t.stage.copied : t.stage.copyLink}
               aria-label={copiedLink ? t.stage.copied : t.stage.copyLink}
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] text-slate-300 transition-all hover:border-white/30 hover:bg-white/[0.1] hover:text-white"
+              className="inline-flex h-9 shrink-0 items-center gap-1 rounded-xl border border-white/15 bg-white/[0.04] px-2.5 text-[11px] font-semibold text-slate-200 transition-all hover:border-white/30 hover:bg-white/[0.1] hover:text-white"
             >
               {copiedLink ? (
-                <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                <>
+                  <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                  <span className="text-emerald-300">{t.stage.copied}</span>
+                </>
               ) : (
-                <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <>
+                  <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{lang === 'ar' ? 'مشاركة' : 'Share'}</span>
+                </>
               )}
             </button>
 

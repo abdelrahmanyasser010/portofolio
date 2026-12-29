@@ -1,5 +1,5 @@
-import { PhonePortfolioShell } from '@/components/phone/PhonePortfolioShell';
+import { HybridPortfolio } from '@/components/HybridPortfolio';
 
 export default function Page() {
-  return <PhonePortfolioShell />;
+  return <HybridPortfolio />;
 }

@@ -61,10 +61,12 @@ export function PortfolioApp() {
       : undefined;
   const activeScreens = activeStageView ? activeStageView.screens : project.screens;
 
-  // Read shareable project link (#project=roadik or ?project=roadik) on mount
+  // Read shareable project link (#app/roadik, #project=roadik, or ?project=roadik) on mount
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const hashMatch = window.location.hash.match(/^#project=([a-z0-9-]+)$/i);
+    const hashMatch = window.location.hash.match(
+      /^#(?:app\/|project=)([a-z0-9-]+)$/i
+    );
     const paramId = new URLSearchParams(window.location.search).get('project');
     const targetId = hashMatch?.[1] ?? paramId;
     if (!targetId) return;
@@ -79,7 +81,7 @@ export function PortfolioApp() {
   const syncProjectHash = useCallback((projectId: string) => {
     if (typeof window === 'undefined') return;
     try {
-      window.history.replaceState(null, '', `#project=${projectId}`);
+      window.history.replaceState(null, '', `#app/${projectId}`);
     } catch {
       // ignore history errors
     }
