@@ -1880,25 +1880,32 @@
       inset: 0;
       opacity: 0;
       transform: translateY(14px) scale(1.03);
-      transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
       background: #0e1412;
+      pointer-events: none;
     }
     .story-slide.is-active {
       opacity: 1;
       transform: translateY(0) scale(1);
       z-index: 2;
+      pointer-events: auto;
     }
-    .story-slide img {
+    .story-sub-img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: top center;
       display: block;
+      opacity: 0;
+      transform: translateX(14px) scale(1.015);
+      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .story-slide[data-fit="contain"] img {
-      object-fit: contain;
-      object-position: center;
-      padding: 20px 6px 14px;
+    .story-sub-img.is-current {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      z-index: 2;
     }
     .story-chips-bar {
       display: flex;
@@ -2112,19 +2119,109 @@
       }
     }
 
-    /* Mobile & Narrow Windows (< 960px): Per-Card Embedded Titanium Phone + 3D Scroll Parallax + Touch Swipe! */
-    .m-phone-stage { display: none }
+    /* Mobile & Narrow Windows (< 960px): Live Sticky 3D Titanium Phone + Compact Cards (Both Visible in ONE Screen!) */
     @media (max-width: 959px) {
-      .story-sticky-track { display: none !important }
-      .story-stage { padding-top: 4px; padding-bottom: 12px }
-      .story-stage .work-list { position: relative; z-index: 2; gap: 22px }
+      .story-stage { padding-top: 266px; padding-bottom: 18px }
+      .story-sticky-layer {
+        top: 66px;
+        height: auto;
+        width: calc(100% + 28px);
+        margin-inline: -14px;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 10px 14px 10px;
+        background: #fbfaf6;
+        border-bottom: 1px solid #e2dfd5;
+        box-shadow: 0 12px 26px rgba(24, 35, 32, 0.08);
+        overflow: hidden;
+      }
+      .story-phone-rig {
+        width: min(100%, 420px);
+        grid-template-columns: 100px minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        grid-template-areas:
+          "phone chips"
+          "phone hud";
+        column-gap: 12px;
+        row-gap: 9px;
+        align-items: center;
+        justify-items: start;
+        padding: 2px 2px 0;
+      }
+      .story-halo {
+        left: 54px;
+        top: 50%;
+        width: 162px;
+        height: 162px;
+        transform: translate(-50%, -50%);
+      }
+      .story-phone-shadow {
+        left: 54px;
+        bottom: -4px;
+        width: 84px;
+        height: 12px;
+        transform: translateX(-50%);
+      }
+      .story-phone-shell {
+        grid-area: phone;
+        width: 94px;
+        padding: 4px;
+        border-radius: 18px;
+        justify-self: center;
+        touch-action: pan-y;
+      }
+      .story-phone-viewport { border-radius: 14px }
+      .story-phone-notch { top: 4px; width: 28px; height: 7px }
+      .story-phone-bar { bottom: 4px; width: 32px; height: 2px }
+      .story-chips-bar {
+        grid-area: chips;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        min-width: 0;
+      }
+      .story-chip {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        padding: 5px 9px;
+        font-size: 9px;
+      }
+      .story-phone-hud {
+        grid-area: hud;
+        padding: 4px 7px;
+        gap: 6px;
+        max-width: 100%;
+      }
+      .story-hud-label { font-size: 8.5px; letter-spacing: 0.03em }
+      .story-hud-arrow { width: 30px; height: 30px; font-size: 15px }
+      .story-hud-dots { gap: 5px }
+      .story-hud-dot { width: 6px; height: 6px }
+      .story-hud-dot.is-active { width: 14px }
+      .story-rail {
+        margin-top: 9px;
+        flex-direction: row;
+        justify-content: center;
+        gap: 7px;
+      }
+      .story-rail-btn { width: 28px; height: 28px; font-size: 9px }
+
+      /* Compact editorial cards so Live Sticky Phone + Full Card + Read Case Study ALL fit inside one mobile screen */
+      .story-stage .work-list { position: relative; z-index: 2; gap: 18px }
       .story-stage .project {
         grid-template-columns: 1fr;
         border: 1px solid #ddddd4;
-        border-radius: 12px;
+        border-radius: 10px;
         background: #fffefa;
-        box-shadow: 0 14px 32px rgba(24, 35, 32, 0.06);
-        overflow: hidden;
+        box-shadow: 0 12px 28px rgba(24, 35, 32, 0.06);
+        transition: border-color 0.35s ease, box-shadow 0.35s ease;
+        scroll-margin-top: 334px;
+      }
+      .story-stage .project.is-story-active {
+        border-color: var(--story-accent, #285f50);
+        box-shadow: 0 16px 34px rgba(24, 35, 32, 0.11);
       }
       .story-stage .project .visual { display: none !important }
       .story-stage .project .project-copy { padding: 14px 15px 16px }
@@ -2132,167 +2229,17 @@
       .story-stage .project .project-copy h3 { margin: 8px 0 6px; font-size: 20px; line-height: 1.15; letter-spacing: -.035em }
       .story-stage .project .impact-badge { margin-bottom: 7px; padding: 3px 8px; font-size: 9px }
       .story-stage .project .project-copy p { margin-bottom: 10px; font-size: 12px; line-height: 1.55 }
-      /* Keep card compact so Phone + Summary + Case Study CTA fit in ONE mobile screen; full architecture lives inside Read Case Study */
       .story-stage .project .fact { display: none }
       .story-stage .project .tags { gap: 4px; margin-bottom: 11px }
       .story-stage .project .tag { padding: 3px 7px; font-size: 8px }
       .story-stage .project .project-links { gap: 8px 14px }
       .story-stage .project .btn-case-study { min-height: 36px; font-size: 11.5px }
       .page-view[data-page="projects"] .container { width: calc(100% - 28px) }
-
-      .m-phone-stage {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 13px 12px 11px;
-        background: radial-gradient(circle at 50% 48%, var(--m-halo-a, rgba(40,95,80,0.20)), var(--m-halo-b, rgba(223,109,77,0.06)) 60%, #f4f1e8 100%);
-        border-bottom: 1px solid #e6e3d9;
-        overflow: hidden;
-        perspective: 1100px;
-      }
-      .m-phone-stage::before {
-        content: "";
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        width: 224px;
-        height: 224px;
-        transform: translate(-50%, -50%);
-        border-radius: 50%;
-        border: 1px solid var(--m-ring, rgba(40,95,80,0.18));
-        box-shadow: 0 0 0 18px rgba(40,95,80,0.03);
-        pointer-events: none;
-      }
-      .m-chips-row {
-        position: relative;
-        z-index: 2;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 6px;
-        margin-bottom: 10px;
-      }
-      .m-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        padding: 4px 9px;
-        border: 1px solid #d7d5cb;
-        border-radius: 999px;
-        background: rgba(255, 254, 250, 0.95);
-        color: var(--ink);
-        font: 600 8.5px/1.2 var(--mono);
-        box-shadow: 0 5px 14px rgba(24, 35, 32, 0.08);
-      }
-      .m-chip i {
-        width: 5.5px;
-        height: 5.5px;
-        border-radius: 50%;
-        background: var(--m-accent, var(--orange));
-        display: inline-block;
-      }
-      .m-phone-row {
-        position: relative;
-        z-index: 2;
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 14px;
-      }
-      .m-phone-btn {
-        width: 36px;
-        height: 36px;
-        flex: none;
-        border: 1px solid #d5d3c9;
-        border-radius: 50%;
-        background: rgba(255, 254, 250, 0.94);
-        color: var(--ink);
-        font-size: 17px;
-        line-height: 1;
-        display: grid;
-        place-items: center;
-        cursor: pointer;
-        box-shadow: 0 8px 18px rgba(24, 35, 32, 0.09);
-        transition: transform .15s, background .15s, color .15s;
-      }
-      .m-phone-btn:active { transform: scale(0.93); background: var(--ink); color: #fffefa }
-      .m-phone-shell {
-        position: relative;
-        width: 142px;
-        aspect-ratio: 9 / 19.1;
-        padding: 4px;
-        border-radius: 23px;
-        background: linear-gradient(145deg, #3c4743 0%, #161d1b 45%, #2a3430 100%);
-        box-shadow: 0 18px 36px rgba(20, 31, 27, 0.26), 0 5px 12px rgba(20, 31, 27, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.26);
-        will-change: transform;
-        touch-action: pan-y;
-      }
-      .m-phone-viewport {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        border-radius: 19px;
-        overflow: hidden;
-        background: #101614;
-      }
-      .m-phone-notch {
-        position: absolute;
-        left: 50%;
-        top: 6px;
-        transform: translateX(-50%);
-        width: 38px;
-        height: 10px;
-        border-radius: 999px;
-        background: #0a0e0d;
-        z-index: 4;
-      }
-      .m-phone-bar {
-        position: absolute;
-        left: 50%;
-        bottom: 5px;
-        transform: translateX(-50%);
-        width: 44px;
-        height: 2.5px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.55);
-        z-index: 4;
-      }
-      .m-phone-img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: top center;
-        display: block;
-        transition: opacity .22s ease;
-      }
-      .m-phone-foot {
-        position: relative;
-        z-index: 2;
-        margin-top: 9px;
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        padding: 4px 10px;
-        border: 1px solid #d7d5cb;
-        border-radius: 999px;
-        background: rgba(255, 254, 250, 0.94);
-        font: 600 8.5px/1 var(--mono);
-        color: var(--ink);
-      }
-      .m-dots { display: inline-flex; gap: 6px; align-items: center }
-      .m-dot {
-        width: 7px;
-        height: 7px;
-        padding: 0;
-        border: 0;
-        border-radius: 999px;
-        background: #c7cdc5;
-        cursor: pointer;
-        transition: width .2s, background .2s;
-      }
-      .m-dot.is-active { width: 18px; background: var(--m-accent, var(--green)) }
+    }
+    @media (max-width: 370px) {
+      .story-phone-rig { grid-template-columns: 86px minmax(0, 1fr); column-gap: 9px }
+      .story-phone-shell { width: 82px }
+      .story-hud-arrow { width: 26px; height: 26px; font-size: 13px }
     }
     /* Mobile & contrast polish for v1 Projects */
     .project .visual.visual-roadik {
@@ -2487,7 +2434,7 @@
             <h3>Deliver It</h3>
             <span class="dist-pill">Private / Direct APK Distribution</span>
             <p>End-to-end parcel logistics platform built across <strong>Driver &amp; Merchant</strong> Flutter apps, a Laravel Backend, and a React Dashboard — featuring Hive offline queues, Anti-Mock-GPS validation, barcode shipment scanning, COD custody updates, and FCM dispatch alerts (not published on public stores per client policy).</p>
-            <div class="project-links"><a class="text-link" href="https://trustdashapp.com/landing/" target="_blank" rel="noreferrer">Product Page <span>&#8599;</span></a></div>
+            <div class="project-links"><button class="btn-case-study" type="button" data-case-study="deliverit">Read Case Study <span aria-hidden="true">&#8599;</span></button><a class="text-link" href="https://trustdashapp.com/landing/" target="_blank" rel="noreferrer">Product Page <span>&#8599;</span></a></div>
           </article>
           <article class="mini-project mini-project-diafa reveal">
             <div class="mini-project-art mini-project-art-diafa" role="group" aria-label="Diafa Al-Arab cover and app screenshots from the App Store">
@@ -2497,14 +2444,14 @@
               <a class="store-shot-link" href="assets/work/diafa-ui-3.webp" target="_blank" rel="noreferrer" aria-label="Open Diafa Al-Arab checkout screen at full size"><img src="assets/work/diafa-ui-3.webp" alt="Diafa Al-Arab cart and checkout screen" loading="lazy" decoding="async"></a>
             </div>
             <span class="mini-kicker">Restaurant ordering &middot; TOG ERP &amp; POS</span><h3>Diafa Al-Arab</h3><p>Arabic-language restaurant ordering app complementing the Manarat Elasr ecosystem and integrated directly with <strong>TOG ERP &amp; POS</strong> for menus, pickup/delivery orders, and live status tracking.</p>
-            <div class="project-links"><a class="text-link" href="https://apps.apple.com/app/id6840745663" target="_blank" rel="noreferrer">App Store <span>&#8599;</span></a><a class="text-link" href="https://play.google.com/store/apps/details?id=com.manaratalasr.diafa&amp;hl=ar" target="_blank" rel="noreferrer">Google Play <span>&#8599;</span></a></div>
+            <div class="project-links"><button class="btn-case-study" type="button" data-case-study="diafa">Read Case Study <span aria-hidden="true">&#8599;</span></button><a class="text-link" href="https://apps.apple.com/app/id6840745663" target="_blank" rel="noreferrer">App Store <span>&#8599;</span></a><a class="text-link" href="https://play.google.com/store/apps/details?id=com.manaratalasr.diafa&amp;hl=ar" target="_blank" rel="noreferrer">Google Play <span>&#8599;</span></a></div>
           </article>
           <article class="mini-project mini-project-zdraft reveal">
             <div class="mini-project-art mini-project-art-zdraft" role="group" aria-label="Z DRAFT legal contract drafting web platform preview">
               <a class="full-shot-link" href="assets/work/zdraft-1.webp" target="_blank" rel="noreferrer" aria-label="Open Z DRAFT platform screenshot at full size"><img src="assets/work/zdraft-1.webp" alt="Z DRAFT smart legal contract drafting platform" loading="lazy" decoding="async"></a>
             </div>
             <span class="mini-kicker">Legal-Tech &middot; Web Platform</span><h3>Z DRAFT</h3><p>Smart Arabic &amp; bilingual contract drafting platform with guided templates, lawyer review requests, and PDF export.</p>
-            <div class="project-links"><a class="text-link" href="https://zdraft.tech/" target="_blank" rel="noreferrer">Live Platform <span>&#8599;</span></a></div>
+            <div class="project-links"><button class="btn-case-study" type="button" data-case-study="zdraft">Read Case Study <span aria-hidden="true">&#8599;</span></button><a class="text-link" href="https://zdraft.tech/" target="_blank" rel="noreferrer">Live Platform <span>&#8599;</span></a></div>
           </article>
         </div>
       </div>
@@ -2858,6 +2805,86 @@
           {label:"Rider App · Google Play",href:"https://play.google.com/store/apps/details?id=com.gear.app"},
           {label:"Captain App · Google Play",href:"https://play.google.com/store/apps/details?id=com.gearcaptain.app"}
         ]
+      },
+      deliverit:{
+        kicker:"SHIPPED PRODUCT · LOGISTICS & FLEET",
+        title:"Deliver It — Parcel Logistics & Courier Suite",
+        role:"Software Engineer (Dual Flutter Apps & Integration)",
+        platforms:"Android (Private / Direct APK Distribution) · Laravel · React",
+        stack:["Flutter","Hive Offline Queues","Anti-Mock-GPS","Barcode Scanning","FCM Dispatch","Laravel REST APIs","COD Custody"],
+        problem:"Courier and parcel logistics teams operating on mobile networks needed uninterrupted field operations for drivers and merchants — scanning shipments, tracking cash-on-delivery (COD) custody, preventing GPS spoofing, and syncing status updates reliably even in low-connectivity zones.",
+        decisions:[
+          "Built dual Driver and Merchant Flutter applications connected to a Laravel backend and React operations dashboard.",
+          "Implemented Hive-backed offline action queues so drivers can record deliveries, scans, and COD updates without losing state when signal drops.",
+          "Added Anti-Mock-GPS verification, fast barcode shipment scanning, and FCM dispatch alerts for instant route updates.",
+          "Distributed via private enterprise APK channels per client operational policy."
+        ],
+        outcomes:[
+          "Unified courier dispatch, merchant order tracking, and COD custody accountability across mobile and web operations.",
+          "Eliminated dropped field updates during cellular dead zones through local offline queueing and idempotent sync."
+        ],
+        gallery:[
+          {src:"assets/work/deliver-it-cover.webp",cap:"Platform Overview",alt:"Deliver It logistics platform overview",wide:true},
+          {src:"assets/work/deliver-it-ui-1.webp",cap:"Courier Home & Queue",alt:"Deliver It courier dashboard screen"},
+          {src:"assets/work/deliver-it-ui-2.webp",cap:"Shipment Scanning",alt:"Deliver It barcode shipment scan screen"},
+          {src:"assets/work/deliver-it-ui-3.webp",cap:"Order & COD Custody",alt:"Deliver It order status and COD custody screen"},
+          {src:"assets/work/deliver-it-ui-4.webp",cap:"Merchant Operations",alt:"Deliver It merchant shipments screen"}
+        ],
+        links:[
+          {label:"Product Page",href:"https://trustdashapp.com/landing/"}
+        ]
+      },
+      diafa:{
+        kicker:"SHIPPED PRODUCT · RESTAURANT ORDERING",
+        title:"Diafa Al-Arab — Restaurant Ordering & TOG Sync",
+        role:"Software Engineer (iOS & Android)",
+        platforms:"iOS (App Store) · Android (Google Play)",
+        stack:["Flutter","REST APIs","TOG ERP & POS Sync","Firebase Push","Arabic RTL","Cart & Checkout"],
+        problem:"Restaurants running on the TOG ERP & POS ecosystem needed a dedicated customer-facing mobile ordering app where guests can browse live Arabic menus, choose pickup or delivery, and send orders straight into the restaurant POS counter without manual re-entry.",
+        decisions:[
+          "Built an Arabic-first Flutter ordering app for iOS and Android tightly integrated with the Manarat Elasr TOG ERP & POS backend.",
+          "Synced menu items, modifiers, pricing, and live order statuses directly with branch POS terminals.",
+          "Streamlined cart management, pickup vs. delivery flows, and push order status updates for fast checkout."
+        ],
+        outcomes:[
+          "Published live on both Apple App Store (id6840745663) and Google Play (com.manaratalasr.diafa).",
+          "Connected customer mobile ordering directly into existing TOG POS operations with zero double-entry."
+        ],
+        gallery:[
+          {src:"assets/work/diafa-ui-1.webp",cap:"Arabic Menu Discovery",alt:"Diafa Al-Arab Arabic restaurant menu screen"},
+          {src:"assets/work/diafa-ui-2.webp",cap:"Pickup & Delivery",alt:"Diafa Al-Arab pickup and delivery selection screen"},
+          {src:"assets/work/diafa-ui-3.webp",cap:"Cart & Checkout",alt:"Diafa Al-Arab cart and checkout flow"},
+          {src:"assets/work/diafa-ui-4.webp",cap:"Live Order Tracking",alt:"Diafa Al-Arab order tracking screen"}
+        ],
+        links:[
+          {label:"App Store",href:"https://apps.apple.com/app/id6840745663"},
+          {label:"Google Play",href:"https://play.google.com/store/apps/details?id=com.manaratalasr.diafa&hl=ar"}
+        ]
+      },
+      zdraft:{
+        kicker:"SHIPPED PRODUCT · LEGAL-TECH WEB PLATFORM",
+        title:"Z DRAFT — Smart Bilingual Contract Drafting",
+        role:"Software Engineer (Web Platform)",
+        platforms:"Web Platform (Live · zdraft.tech)",
+        stack:["Web Architecture","Arabic RTL & Bilingual UI","Guided Templates","Lawyer Review Flow","PDF Export"],
+        problem:"Businesses and individuals drafting legal agreements in Arabic and English often rely on error-prone Word files and slow manual back-and-forth with lawyers. Z DRAFT needed a structured web platform for guided contract creation, review requests, and clean PDF generation.",
+        decisions:[
+          "Engineered guided contract drafting workflows supporting both Arabic RTL and bilingual legal clauses with structured form inputs.",
+          "Built document preview, lawyer review request pipelines, and formatted PDF export ready for signing.",
+          "Designed a clean, high-trust web interface tailored for legal teams and business owners."
+        ],
+        outcomes:[
+          "Shipped live at zdraft.tech serving Arabic and bilingual contract drafting workflows.",
+          "Reduced manual formatting errors by replacing raw text editing with guided legal templates and instant PDF export."
+        ],
+        gallery:[
+          {src:"assets/work/zdraft-1.webp",cap:"Landing & Platform Hero",alt:"Z DRAFT smart legal contract drafting landing page",wide:true},
+          {src:"assets/work/zdraft-3.webp",cap:"Contract Templates",alt:"Z DRAFT guided legal contract templates",wide:true},
+          {src:"assets/work/zdraft-5.webp",cap:"Drafting & Review Flow",alt:"Z DRAFT document drafting and review screen",wide:true}
+        ],
+        links:[
+          {label:"Live Platform (zdraft.tech)",href:"https://zdraft.tech/"}
+        ]
       }
     };
 
@@ -3063,19 +3090,33 @@
       let rafId=null;
       const reducedMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+      // Preload all 3 layered sub-screens inside each chapter slide for ZERO-flicker switching on Desktop & Mobile
+      slides.forEach((slide,idx)=>{
+        const meta=storyMeta[idx];
+        if(!meta)return;
+        slide.innerHTML=meta.screens.map((scr,si)=>`<img class="story-sub-img${si===0?' is-current':''}" src="${escapeHtml(scr.src)}" alt="${escapeHtml(meta.short)} screen ${si+1}" loading="${idx<2?'eager':'lazy'}" decoding="async">`).join("");
+      });
+
       function applySubScreen(chapIdx,sIdx){
         const meta=storyMeta[chapIdx];
         if(!meta)return;
         subScreenIdx=((sIdx%meta.screens.length)+meta.screens.length)%meta.screens.length;
         const slide=slides[chapIdx];
-        const scr=meta.screens[subScreenIdx];
-        if(slide&&scr){
-          const img=slide.querySelector("img");
-          if(img&&img.getAttribute("src")!==scr.src)img.setAttribute("src",scr.src);
-          if(scr.fit==="contain")slide.setAttribute("data-fit","contain");
-          else slide.removeAttribute("data-fit");
+        if(slide){
+          const imgs=[...slide.querySelectorAll(".story-sub-img")];
+          imgs.forEach((im,i)=>im.classList.toggle("is-current",i===subScreenIdx));
         }
         hudDots.forEach((d,i)=>d.classList.toggle("is-active",i===subScreenIdx));
+      }
+
+      // Direct touch swipe on the live sticky titanium phone (works seamlessly on Mobile!)
+      if(phoneShell){
+        let pTouchX=0;
+        phoneShell.addEventListener("touchstart",e=>{pTouchX=e.touches[0].clientX;},{passive:true});
+        phoneShell.addEventListener("touchend",e=>{
+          const dx=e.changedTouches[0].clientX-pTouchX;
+          if(Math.abs(dx)>28)applySubScreen(activeIdx,subScreenIdx+(dx<0?1:-1));
+        },{passive:true});
       }
 
       function setActiveChapter(idx){
@@ -3099,8 +3140,8 @@
       function computeTargetProgress(){
         const vh=window.innerHeight;
         const isDesktop=window.innerWidth>=960;
-        const mid=isDesktop?(vh*0.52):(320+(vh-320)*0.34);
-        const centers=chapters.map(el=>{const r=el.getBoundingClientRect();return r.top+r.height*(isDesktop?0.5:0.35);});
+        const mid=isDesktop?(vh*0.52):(326+(vh-326)*0.26);
+        const centers=chapters.map(el=>{const r=el.getBoundingClientRect();return r.top+r.height*(isDesktop?0.5:0.55);});
         if(centers[0]>=mid)return 0;
         const last=centers.length-1;
         if(centers[last]<=mid)return last;
@@ -3117,7 +3158,8 @@
         const isDesktop=window.innerWidth>=960;
         const seg=Math.min(chapters.length-2,Math.max(0,Math.floor(p)));
         const frac=Math.max(0,Math.min(1,p-seg));
-        const clamped=Math.max(0,Math.min(1,(frac-0.18)/0.64));
+        // Wide, silky S-curve easing across 80% of inter-chapter scroll for calm, fluid motion
+        const clamped=Math.max(0,Math.min(1,(frac-0.10)/0.80));
         const eased=clamped*clamped*(3-2*clamped);
         const startSide=(seg%2===0)?-1:1;
         const endSide=((seg+1)%2===0)?-1:1;
@@ -3128,107 +3170,35 @@
           const stageWidth=stage.clientWidth||1100;
           const maxShift=Math.min(285,Math.max(185,stageWidth*0.245));
           const tx=side*maxShift;
-          const ty=reducedMotion?0:(-14*midFlight);
-          const rz=reducedMotion?0:(side*-3.2+(endSide-startSide)*2.4*midFlight);
-          const sc=reducedMotion?1:(1-0.055*midFlight);
-          // Full 360-degree 3D flip on the phone shell mid-transition so the titanium AY. backplate flashes briefly while the screen swaps seamlessly behind it!
-          const flipDeg=reducedMotion?0:((endSide-startSide)*180*eased);
+          const ty=reducedMotion?0:(-10*midFlight);
+          const rz=reducedMotion?0:(side*-3.0+(endSide-startSide)*2.0*midFlight);
+          const ry=reducedMotion?0:((endSide-startSide)*13*midFlight);
+          const sc=reducedMotion?1:(1-0.04*midFlight);
 
-          rig.style.transform=`translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotateZ(${rz.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-          if(phoneShell){
-            phoneShell.style.transform=`rotateY(${flipDeg.toFixed(1)}deg)`;
-          }
+          if(phoneShell)phoneShell.style.transform="";
+          rig.style.transform=`translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotateZ(${rz.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
           if(!reducedMotion){
             chipA.style.transform=`translate3d(0, ${(-7*midFlight).toFixed(1)}px, 16px)`;
             chipB.style.transform=`translate3d(0, ${(7*midFlight).toFixed(1)}px, 16px)`;
           }
         }else{
-          // Mobile & narrow window: keep rig centered, animate the titanium phone with crisp 3D tilt & micro-sway
+          // Mobile & narrow window: silky 3D tilt, float & subtle sway on the sticky titanium phone
           rig.style.transform="none";
           if(phoneShell){
-            const mx=reducedMotion?0:(side*6);
+            const mx=reducedMotion?0:(side*5.5);
             const my=reducedMotion?0:(-5*midFlight);
-            const mrz=reducedMotion?0:(side*-3.5);
-            const mry=reducedMotion?0:((endSide-startSide)*15*midFlight);
+            const mrz=reducedMotion?0:(side*-3.6);
+            const mry=reducedMotion?0:((endSide-startSide)*16*midFlight);
             const msc=reducedMotion?1:(1-0.04*midFlight);
             phoneShell.style.transform=`translate3d(${mx.toFixed(1)}px, ${my.toFixed(1)}px, 0) rotateZ(${mrz.toFixed(2)}deg) rotateY(${mry.toFixed(2)}deg) scale(${msc.toFixed(3)})`;
           }
           if(!reducedMotion){
-            chipA.style.transform=`translate3d(${(4*midFlight).toFixed(1)}px, ${(-4*midFlight).toFixed(1)}px, 0)`;
-            chipB.style.transform=`translate3d(${(-4*midFlight).toFixed(1)}px, ${(4*midFlight).toFixed(1)}px, 0)`;
+            chipA.style.transform=`translate3d(${(4*midFlight).toFixed(1)}px, ${(-3*midFlight).toFixed(1)}px, 0)`;
+            chipB.style.transform=`translate3d(${(-4*midFlight).toFixed(1)}px, ${(3*midFlight).toFixed(1)}px, 0)`;
           }
         }
         const nearest=Math.max(0,Math.min(chapters.length-1,Math.round(p)));
         setActiveChapter(nearest);
-      }
-
-      // Build per-card embedded titanium phone stages for Mobile (< 960px) with touch swipe & scroll 3D parallax
-      const mobilePhones=[];
-      chapters.forEach((ch,idx)=>{
-        const meta=storyMeta[idx];
-        if(!meta)return;
-        let cur=0;
-        const wrap=document.createElement("div");
-        wrap.className="m-phone-stage";
-        wrap.style.setProperty("--m-accent",meta.accent);
-        wrap.style.setProperty("--m-halo-a",meta.haloA);
-        wrap.style.setProperty("--m-halo-b",meta.haloB);
-        wrap.style.setProperty("--m-ring",meta.ring);
-        wrap.innerHTML=`
-          <div class="m-chips-row">
-            <span class="m-chip"><i aria-hidden="true"></i>${escapeHtml(meta.chipA)}</span>
-            <span class="m-chip"><i aria-hidden="true"></i>${escapeHtml(meta.chipB)}</span>
-          </div>
-          <div class="m-phone-row">
-            <button type="button" class="m-phone-btn" data-dir="-1" aria-label="Previous screen">&#8249;</button>
-            <div class="m-phone-shell">
-              <div class="m-phone-viewport">
-                <div class="m-phone-notch" aria-hidden="true"></div>
-                <img class="m-phone-img" src="${escapeHtml(meta.screens[0].src)}" alt="${escapeHtml(meta.short)} screen preview" loading="lazy" decoding="async">
-                <div class="m-phone-bar" aria-hidden="true"></div>
-              </div>
-            </div>
-            <button type="button" class="m-phone-btn" data-dir="1" aria-label="Next screen">&#8250;</button>
-          </div>
-          <div class="m-phone-foot">
-            <span>${String(idx+1).padStart(2,"0")} / 07 · ${escapeHtml(meta.short)}</span>
-            <div class="m-dots">${meta.screens.map((_,si)=>`<button type="button" class="m-dot${si===0?' is-active':''}" data-si="${si}" aria-label="Screen ${si+1}"></button>`).join("")}</div>
-          </div>
-        `;
-        ch.prepend(wrap);
-        const imgEl=wrap.querySelector(".m-phone-img");
-        const shellEl=wrap.querySelector(".m-phone-shell");
-        const dots=[...wrap.querySelectorAll(".m-dot")];
-        const setSlide=n=>{
-          cur=((n%meta.screens.length)+meta.screens.length)%meta.screens.length;
-          imgEl.style.opacity="0.35";
-          setTimeout(()=>{imgEl.src=meta.screens[cur].src;imgEl.style.opacity="1";},90);
-          dots.forEach((d,di)=>d.classList.toggle("is-active",di===cur));
-        };
-        wrap.querySelectorAll(".m-phone-btn").forEach(b=>b.addEventListener("click",()=>setSlide(cur+Number(b.dataset.dir))));
-        dots.forEach(d=>d.addEventListener("click",()=>setSlide(Number(d.dataset.si)||0)));
-        let tx0=0;
-        shellEl.addEventListener("touchstart",e=>{tx0=e.touches[0].clientX;},{passive:true});
-        shellEl.addEventListener("touchend",e=>{
-          const dx=e.changedTouches[0].clientX-tx0;
-          if(Math.abs(dx)>32)setSlide(cur+(dx<0?1:-1));
-        },{passive:true});
-        mobilePhones.push({wrap,shell:shellEl,idx});
-      });
-
-      function updateMobileParallax(){
-        if(reducedMotion)return;
-        const vh=window.innerHeight||800;
-        mobilePhones.forEach(({wrap,shell,idx})=>{
-          const r=wrap.getBoundingClientRect();
-          if(r.bottom<-60||r.top>vh+60)return;
-          const norm=Math.max(-1,Math.min(1,((r.top+r.height*0.5)-(vh*0.5))/(vh*0.65)));
-          const dir=(idx%2===0)?1:-1;
-          const rz=(norm*3.5*dir).toFixed(2);
-          const ry=(norm*10*dir).toFixed(2);
-          const ty=(norm*-8).toFixed(1);
-          shell.style.transform=`translate3d(0, ${ty}px, 0) rotateZ(${rz}deg) rotateY(${ry}deg)`;
-        });
       }
 
       function tick(){
@@ -3236,14 +3206,11 @@
         if(!projectsPage||projectsPage.hidden){
           rafId=null;return;
         }
-        if(window.innerWidth<960){
-          updateMobileParallax();
-          rafId=null;return;
-        }
         targetProgress=computeTargetProgress();
-        currProgress=reducedMotion?targetProgress:(currProgress+(targetProgress-currProgress)*0.16);
+        // Silky lerp (0.085) for smooth, unhurried editorial motion on both Desktop and Mobile
+        currProgress=reducedMotion?targetProgress:(currProgress+(targetProgress-currProgress)*0.085);
         renderPose(currProgress);
-        if(Math.abs(targetProgress-currProgress)>0.0015){
+        if(Math.abs(targetProgress-currProgress)>0.001){
           rafId=requestAnimationFrame(tick);
         }else{
           currProgress=targetProgress;
