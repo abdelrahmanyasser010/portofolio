@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import { Cairo, Inter, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import { LanguageProvider } from '@/context/LanguageContext';
 import './globals.css';
 
 const inter = Inter({
@@ -12,6 +13,13 @@ const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
   variable: '--font-plus-jakarta',
   weight: ['500', '600', '700', '800'],
+  display: 'swap',
+});
+
+const cairo = Cairo({
+  subsets: ['arabic', 'latin'],
+  variable: '--font-cairo',
+  weight: ['400', '500', '600', '700', '800'],
   display: 'swap',
 });
 
@@ -29,17 +37,36 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Abdelrahman Yasser | Software Engineer — Interactive Portfolio',
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ??
+      'https://abdelrahmanyasserportfolio-git-v2-tog3.vercel.app'
+  ),
+  title: 'Abdelrahman Yasser | Flutter Software Engineer — Cairo',
   description:
-    'Software Engineer with 3+ years shipping production Android, iOS, Windows desktop POS, and web applications. Explore apps interactively with Dev X-Ray architecture overlays.',
+    'Software Engineer in Cairo building POS & ERP systems and Flutter mobile apps that keep working offline and sync automatically. 13 shipped products across Android, iOS, Windows, and Web.',
   icons: {
     icon: '/favicon.svg',
   },
   openGraph: {
-    title: 'Abdelrahman Yasser — Software Engineer',
+    title: 'Abdelrahman Yasser | Flutter Software Engineer — Cairo',
     description:
-      'Interactive morphing portfolio showcasing 10+ shipped apps across mobile, Windows POS desktop, and web platforms.',
+      'POS & ERP systems and mobile apps that keep working offline — 13 shipped products across Android, iOS, Windows & Web.',
     type: 'website',
+    images: [
+      {
+        url: '/assets/og-preview.png',
+        width: 1200,
+        height: 630,
+        alt: 'Abdelrahman Yasser — Flutter Software Engineer Portfolio',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Abdelrahman Yasser | Flutter Software Engineer — Cairo',
+    description:
+      'POS & ERP systems and mobile apps that keep working offline — 13 shipped products across Android, iOS, Windows & Web.',
+    images: ['/assets/og-preview.png'],
   },
 };
 
@@ -51,10 +78,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} dark`}
+      dir="ltr"
+      className={`${inter.variable} ${plusJakarta.variable} ${cairo.variable} ${jetbrainsMono.variable} dark`}
     >
       <body className="min-h-screen bg-[#080B10] font-sans text-slate-100 antialiased">
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

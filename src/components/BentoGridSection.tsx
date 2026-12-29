@@ -2,8 +2,19 @@
 
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Globe, Monitor, Smartphone, X } from 'lucide-react';
+import {
+  ArrowUpLeft,
+  ArrowUpRight,
+  ChevronDown,
+  ChevronUp,
+  Globe,
+  Monitor,
+  Smartphone,
+  X,
+} from 'lucide-react';
 import type { Project, ProjectType } from '@/data/projects';
+import { UI_TEXT } from '@/data/ar';
+import { useLanguage } from '@/context/LanguageContext';
 
 type FilterType = 'all' | ProjectType;
 
@@ -80,7 +91,7 @@ function TogEcosystemPreview({ project }: { project: Project }) {
   const offlineView = project.stageViews?.find((v) => v.id === 'offline-sqlite');
   const winView = project.stageViews?.find((v) => v.id === 'windows-pos');
 
-  const cloudSrc = cloudView?.screens[0]?.src ?? '/assets/work/tog-online-ui-2.webp';
+  const cloudSrc = cloudView?.screens[0]?.src ?? '/assets/work/tog-online-ui-1.webp';
   const offlineSrc = offlineView?.screens[0]?.src ?? '/assets/work/tog-local-ui-1.webp';
   const winSrc = winView?.screens[0]?.src ?? '/assets/work/tog-win-1.webp';
 
@@ -335,6 +346,8 @@ function FlagshipCard({
       : Smartphone;
 
   const isWeb = project.type === 'web';
+  const { isRtl } = useLanguage();
+  const CardArrow = isRtl ? ArrowUpLeft : ArrowUpRight;
 
   return (
     <motion.button
@@ -342,7 +355,7 @@ function FlagshipCard({
       type="button"
       layout
       onClick={() => onSelectProject(project.id)}
-      className={`group relative flex flex-col overflow-hidden rounded-3xl border bg-[#0F141D]/85 p-4 text-left transition-all duration-300 hover:-translate-y-1 hover:bg-[#131A26] focus:outline-none ${gridSpanClass} ${
+      className={`group relative flex flex-col overflow-hidden rounded-3xl border bg-[#0F141D]/85 p-4 text-start transition-all duration-300 hover:-translate-y-1 hover:bg-[#131A26] focus:outline-none ${gridSpanClass} ${
         isCurrent
           ? 'border-white/35 shadow-[0_18px_50px_rgba(0,0,0,0.55)]'
           : 'border-white/10 hover:border-white/25'
@@ -406,26 +419,27 @@ function FlagshipCard({
               </p>
             </div>
           </div>
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-slate-300 transition-all group-hover:border-white/30 group-hover:text-white">
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-slate-300 transition-all group-hover:border-white/30 group-hover:text-white">
+            <CardArrow className="h-4 w-4" aria-hidden="true" />
           </span>
         </div>
 
-        <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-slate-400">
+        <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-slate-300">
           {project.tagline}
         </p>
 
         <div className="mt-auto flex flex-wrap gap-1.5 pt-3">
-          {project.tech.slice(0, isFeaturedSpan ? 5 : 3).map((t) => (
+          {project.tech.slice(0, isFeaturedSpan ? 5 : 3).map((techItem) => (
             <span
-              key={t}
-              className="rounded-lg border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-slate-300"
+              key={techItem}
+              dir="ltr"
+              className="rounded-lg border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-slate-200"
             >
-              {t}
+              {techItem}
             </span>
           ))}
           {project.tech.length > (isFeaturedSpan ? 5 : 3) && (
-            <span className="rounded-lg px-1.5 py-0.5 font-mono text-[10px] text-slate-500">
+            <span className="rounded-lg px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
               +{project.tech.length - (isFeaturedSpan ? 5 : 3)}
             </span>
           )}
@@ -444,6 +458,10 @@ function CompactProductRow({
   isCurrent: boolean;
   onSelectProject: (id: string) => void;
 }) {
+  const { lang, isRtl } = useLanguage();
+  const t = UI_TEXT[lang];
+  const RowArrow = isRtl ? ArrowUpLeft : ArrowUpRight;
+
   const badgeText =
     project.compactBadge ??
     project.metrics[0]?.value ??
@@ -455,7 +473,7 @@ function CompactProductRow({
       type="button"
       layout
       onClick={() => onSelectProject(project.id)}
-      className={`group flex w-full items-center gap-3.5 rounded-2xl border bg-[#0F141D]/75 p-3.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#131A26] focus:outline-none sm:p-4 ${
+      className={`group flex w-full items-center gap-3.5 rounded-2xl border bg-[#0F141D]/75 p-3.5 text-start transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#131A26] focus:outline-none sm:p-4 ${
         isCurrent
           ? 'border-white/35 shadow-[0_12px_32px_rgba(0,0,0,0.45)]'
           : 'border-white/10 hover:border-white/25'
@@ -471,6 +489,7 @@ function CompactProductRow({
         />
       ) : (
         <span
+          dir="ltr"
           className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/12 font-display text-sm font-extrabold"
           style={{
             background: `linear-gradient(135deg, ${project.brandColor}33, ${project.brandColor}12)`,
@@ -488,7 +507,7 @@ function CompactProductRow({
             {project.name}
           </h4>
           <span
-            className="rounded-full border px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wider"
+            className="rounded-full border px-2 py-0.5 font-mono text-[9.5px] font-semibold"
             style={{
               borderColor: `${project.brandColor}40`,
               backgroundColor: `${project.brandColor}14`,
@@ -499,26 +518,27 @@ function CompactProductRow({
           </span>
         </div>
 
-        <p className="mt-0.5 line-clamp-1 text-xs text-slate-400">
+        <p className="mt-0.5 line-clamp-1 text-xs text-slate-300">
           {project.tagline}
         </p>
 
         <div className="mt-2 flex flex-wrap gap-1">
-          {project.tech.slice(0, 3).map((t) => (
+          {project.tech.slice(0, 3).map((techItem) => (
             <span
-              key={t}
-              className="rounded-md border border-white/10 bg-white/[0.03] px-1.5 py-0.5 font-mono text-[9.5px] text-slate-300"
+              key={techItem}
+              dir="ltr"
+              className="rounded-md border border-white/10 bg-white/[0.03] px-1.5 py-0.5 font-mono text-[9.5px] text-slate-200"
             >
-              {t}
+              {techItem}
             </span>
           ))}
         </div>
       </div>
 
       {/* Preview CTA */}
-      <span className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-white/12 bg-white/[0.05] px-2.5 py-1.5 font-mono text-[10px] font-semibold text-slate-200 transition-all group-hover:border-white/30 group-hover:bg-white/[0.1] group-hover:text-white">
-        <span className="hidden sm:inline">Preview</span>
-        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+      <span className="inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-xl border border-white/12 bg-white/[0.05] px-2.5 py-1.5 font-mono text-[10.5px] font-semibold text-slate-200 transition-all group-hover:border-white/30 group-hover:bg-white/[0.1] group-hover:text-white">
+        <span className="hidden sm:inline">{t.bento.preview}</span>
+        <RowArrow className="h-3.5 w-3.5" aria-hidden="true" />
       </span>
     </motion.button>
   );
@@ -547,6 +567,10 @@ function BentoCards({
   filter: FilterType;
   setFilter: (f: FilterType) => void;
 }) {
+  const { lang } = useLanguage();
+  const t = UI_TEXT[lang];
+  const [showMoreMobile, setShowMoreMobile] = useState(false);
+
   const isAllView = filter === 'all';
   const filtered = isAllView
     ? projects
@@ -555,41 +579,43 @@ function BentoCards({
   const flagships = projects.filter((p) => p.featured);
   const moreShipped = projects.filter((p) => !p.featured);
 
+  const filterLabels: Record<FilterType, string> = {
+    all: `${t.bento.all} (${projects.length})`,
+    mobile: t.bento.mobile,
+    desktop: t.bento.desktop,
+    web: t.bento.web,
+  };
+
   return (
     <div>
-      {/* Filter Pills */}
+      {/* Clean Filter Pills (44px tap targets on mobile; no confusing overlapping sums) */}
       <div className="mb-7 flex flex-wrap items-center gap-2">
         {FILTER_DEFS.map((f) => {
           const active = filter === f.id;
-          const count =
-            f.id === 'all'
-              ? projects.length
-              : projects.filter((p) => p.platforms.includes(f.id as ProjectType))
-                  .length;
           return (
             <button
               key={f.id}
               type="button"
               onClick={() => setFilter(f.id)}
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all ${
+              className={`min-h-[44px] rounded-full border px-4 py-2 text-xs font-semibold transition-all sm:min-h-[36px] sm:py-1.5 ${
                 active
                   ? 'border-white bg-white text-[#080B10]'
-                  : 'border-white/10 bg-white/[0.04] text-slate-300 hover:border-white/25 hover:text-white'
+                  : 'border-white/12 bg-white/[0.04] text-slate-200 hover:border-white/25 hover:text-white'
               }`}
             >
-              {f.label} ({count})
+              {filterLabels[f.id]}
             </button>
           );
         })}
       </div>
 
       {isAllView ? (
-        <div className="space-y-12">
+        <div className="space-y-10 sm:space-y-12">
           {/* Tier 1: Flagship Systems (7 Bento Cards) */}
           <div>
             <div className="mb-4 flex items-center justify-between gap-2">
               <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300">
-                Flagship Systems ({flagships.length})
+                {t.bento.flagships} ({flagships.length})
               </h3>
               <span className="h-px flex-1 bg-white/10" aria-hidden="true" />
             </div>
@@ -609,16 +635,38 @@ function BentoCards({
             </div>
           </div>
 
-          {/* Tier 2: More Shipped Products (6 Compact Rows, 2 Columns on Desktop) */}
+          {/* Tier 2: More Shipped Products (Collapsible on mobile to keep page scannable; always open on sm+) */}
           <div>
             <div className="mb-4 flex items-center justify-between gap-3">
               <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300">
-                More Shipped Products ({moreShipped.length})
+                {t.bento.moreShipped} ({moreShipped.length})
               </h3>
               <span className="h-px flex-1 bg-white/10" aria-hidden="true" />
             </div>
 
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <button
+              type="button"
+              onClick={() => setShowMoreMobile((prev) => !prev)}
+              className="mb-3 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/[0.05] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-white/[0.1] sm:hidden"
+              aria-expanded={showMoreMobile}
+            >
+              <span>
+                {showMoreMobile
+                  ? t.bento.hideMoreMobile
+                  : t.bento.showMoreMobile(moreShipped.length)}
+              </span>
+              {showMoreMobile ? (
+                <ChevronUp className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+
+            <div
+              className={`grid-cols-1 gap-3 md:grid-cols-2 ${
+                showMoreMobile ? 'grid' : 'hidden sm:grid'
+              }`}
+            >
               {moreShipped.map((project) => (
                 <CompactProductRow
                   key={project.id}
@@ -656,6 +704,8 @@ export function BentoGridSection({
   modalOpen = false,
   onCloseModal,
 }: BentoGridProps) {
+  const { lang } = useLanguage();
+  const t = UI_TEXT[lang];
   const [filter, setFilter] = useState<FilterType>('all');
   const [modalFilter, setModalFilter] = useState<FilterType>('all');
 
@@ -663,20 +713,19 @@ export function BentoGridSection({
     <>
       <section
         id="projects"
-        className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-24"
+        className="mx-auto max-w-7xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-20 lg:py-24"
       >
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-400">
-              02 · Shipped Portfolio
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-400">
+              {t.bento.kicker}
             </p>
             <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              {projects.length} Shipped Products
+              {t.bento.heading(projects.length)}
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-slate-400">
-            Click any flagship card or compact row to load it directly into the
-            Interactive Stage with Dev X-Ray architecture inspection.
+          <p className="max-w-md text-sm leading-relaxed text-slate-300">
+            {t.bento.subtitle}
           </p>
         </div>
 
@@ -705,18 +754,18 @@ export function BentoGridSection({
             <div className="mx-auto max-w-7xl">
               <div className="mb-6 flex items-center justify-between gap-4 border-b border-white/10 pb-4">
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-amber-400">
-                    Quick Overview · Press ESC to close
+                  <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-amber-400">
+                    {t.bento.quickOverview}
                   </p>
                   <h2 className="mt-1 font-display text-2xl font-extrabold text-white sm:text-3xl">
-                    Select a Product to Inspect
+                    {t.bento.selectProduct}
                   </h2>
                 </div>
                 <button
                   type="button"
                   onClick={onCloseModal}
-                  aria-label="Close grid view"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-white transition-colors hover:bg-white/15"
+                  aria-label={t.bento.close}
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-white transition-colors hover:bg-white/15"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>

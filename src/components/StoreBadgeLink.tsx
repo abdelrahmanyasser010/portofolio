@@ -29,8 +29,8 @@ export function StoreBadgeLink({
       href={link.url}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] font-medium text-slate-100 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.09] ${
-        compact ? 'px-3 py-1.5 text-xs' : 'px-3.5 py-2 text-xs sm:text-[13px]'
+      className={`group inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.05] font-medium text-slate-100 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.1] ${
+        compact ? 'min-h-[36px] px-3 py-1.5 text-xs' : 'min-h-[44px] px-3.5 py-2 text-xs sm:min-h-[38px] sm:text-[13px]'
       }`}
       style={
         accentColor

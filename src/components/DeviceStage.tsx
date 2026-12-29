@@ -3,12 +3,14 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, type PanInfo } from 'framer-motion';
 import {
+  Check,
   ChevronLeft,
   ChevronRight,
   Cpu,
   Database,
   Eye,
   Globe,
+  Link2,
   Lock,
   Maximize2,
   Minus,
@@ -21,6 +23,9 @@ import {
   X,
 } from 'lucide-react';
 import type { Hotspot, Project } from '@/data/projects';
+import { UI_TEXT } from '@/data/ar';
+import { useLanguage } from '@/context/LanguageContext';
+import { getContrastTextColor } from '@/lib/color';
 import { StoreBadgeLink } from './StoreBadgeLink';
 
 interface DeviceStageProps {
@@ -51,6 +56,10 @@ export function DeviceStage({
   activeHotspot,
   onSelectHotspot,
 }: DeviceStageProps) {
+  const { lang, isRtl } = useLanguage();
+  const t = UI_TEXT[lang];
+  const contrastText = getContrastTextColor(project.brandColor);
+
   const stageViews = project.stageViews ?? [];
   const hasStageViews = stageViews.length > 1 && Boolean(onSelectView);
   const activeView = hasStageViews
@@ -60,7 +69,6 @@ export function DeviceStage({
   const activeType = activeView ? activeView.type : project.type;
   const activeUrlDisplay = activeView?.urlDisplay ?? project.urlDisplay;
   const activeDisplayName = activeView?.name ?? project.name;
-  const activeTagline = activeView?.tagline ?? project.tagline;
   const activeLinks = activeView?.links ?? project.links;
   const screens = activeView ? activeView.screens : project.screens;
   const safeIndex = Math.min(screenIndex, Math.max(0, screens.length - 1));
@@ -71,8 +79,8 @@ export function DeviceStage({
   const [showSwipeHint, setShowSwipeHint] = useState(false);
   const [slideDir, setSlideDir] = useState(1);
   const [interactionCue, setInteractionCue] = useState(true);
+  const [copiedLink, setCopiedLink] = useState(false);
 
-  // Subtle 3.5s pulse cue on Dev X-Ray & TOG mode tabs (respects prefers-reduced-motion)
   useEffect(() => {
     if (typeof window === 'undefined') return;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
@@ -89,7 +97,6 @@ export function DeviceStage({
     setInteractionCue(false);
   };
 
-  // One-time smart onboarding peek animation after 1.5s (respects prefers-reduced-motion)
   useEffect(() => {
     if (!canSwipe) return;
     if (
@@ -158,10 +165,20 @@ export function DeviceStage({
   ) => {
     if (!canSwipe) return;
     if (info.offset.x < -55 || info.velocity.x < -300) {
-      goNext();
+      if (isRtl) goPrev();
+      else goNext();
     } else if (info.offset.x > 55 || info.velocity.x > 300) {
-      goPrev();
+      if (isRtl) goNext();
+      else goPrev();
     }
+  };
+
+  const handleCopyProjectLink = () => {
+    if (typeof window === 'undefined') return;
+    const shareUrl = `${window.location.origin}${window.location.pathname}#project=${project.id}`;
+    navigator.clipboard?.writeText(shareUrl).catch(() => {});
+    setCopiedLink(true);
+    window.setTimeout(() => setCopiedLink(false), 1800);
   };
 
   const TypeIcon =
@@ -173,19 +190,17 @@ export function DeviceStage({
 
   const typeLabel =
     activeType === 'desktop'
-      ? 'Windows POS Terminal'
+      ? t.stage.windowsPosLabel
       : activeType === 'web'
-      ? 'macOS Browser View'
-      : 'Android Flagship';
+      ? t.stage.webBrowserLabel
+      : t.stage.androidLabel;
 
-  // Compute gentle zoom transform origin when a hotspot is active in X-Ray mode
   const imageZoomScale = xRay && activeHotspot ? 1.07 : 1;
   const transformOrigin =
     xRay && activeHotspot
       ? `${activeHotspot.x}% ${activeHotspot.y}%`
       : '50% 50%';
 
-  // Frame sizing per device type (fits 100% with Dock above the fold on 1366×720 & 1440×740 laptops)
   const frameWrapperClass =
     activeType === 'mobile'
       ? 'w-auto'
@@ -193,7 +208,6 @@ export function DeviceStage({
       ? 'w-full max-w-[490px] xl:max-w-[525px]'
       : 'w-full max-w-[530px] xl:max-w-[575px]';
 
-  // Exact hardware aspect ratio per device
   const screenAspectRatio =
     activeType === 'mobile'
       ? '9 / 19.2'
@@ -205,10 +219,10 @@ export function DeviceStage({
       ? '16 / 8.2'
       : '16 / 10';
 
-  // Image fit rules: mobile is ALWAYS edge-to-edge cover (zero black bars);
-  // desktop POS & web browser NEVER crop content (contain on matching theme backdrop)
   const isCover =
-    activeType === 'mobile' ? currentScreen.fit !== 'contain' : currentScreen.fit === 'cover';
+    activeType === 'mobile'
+      ? currentScreen.fit !== 'contain'
+      : currentScreen.fit === 'cover';
 
   const viewportBackground =
     currentScreen.viewportBg ??
@@ -218,13 +232,16 @@ export function DeviceStage({
       ? '#0B1018'
       : '#090C12');
 
+  const PrevIcon = isRtl ? ChevronRight : ChevronLeft;
+  const NextIcon = isRtl ? ChevronLeft : ChevronRight;
+
   return (
     <div className="flex w-full min-w-0 flex-col items-center">
-      {/* Stage Top Floating Pills (clean unboxed controls directly above the stage) */}
-      <div className="mb-2 flex w-full max-w-[660px] flex-wrap items-center justify-between gap-2 px-1">
+      {/* Stage Top Floating Pills (generous mb-4 prevents any bezel contact) */}
+      <div className="mb-4 flex w-full max-w-[660px] flex-wrap items-center justify-between gap-2 px-1">
         {/* User View <-> Dev X-Ray Floating Pill */}
         <div
-          className="inline-flex items-center rounded-full border border-white/10 bg-[#0F141D]/80 p-1 shadow-[0_10px_28px_rgba(0,0,0,0.4)] backdrop-blur-xl"
+          className="inline-flex items-center rounded-full border border-white/10 bg-[#0F141D]/85 p-1 shadow-[0_10px_28px_rgba(0,0,0,0.4)] backdrop-blur-xl"
           role="group"
           aria-label="Inspect Mode"
         >
@@ -234,14 +251,14 @@ export function DeviceStage({
               dismissInteractionCue();
               if (xRay) onToggleXRay();
             }}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
+            className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
               !xRay
                 ? 'bg-white text-[#080B10] shadow'
-                : 'text-slate-400 hover:text-white'
+                : 'text-slate-300 hover:text-white'
             }`}
           >
             <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>User View</span>
+            <span>{t.stage.userView}</span>
           </button>
           <button
             type="button"
@@ -249,10 +266,14 @@ export function DeviceStage({
               dismissInteractionCue();
               if (!xRay) onToggleXRay();
             }}
-            className={`relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
-              xRay ? 'text-[#080B10] shadow' : 'text-slate-300 hover:text-white'
+            className={`relative inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
+              xRay ? 'shadow' : 'text-slate-300 hover:text-white'
             }`}
-            style={xRay ? { backgroundColor: project.brandColor } : undefined}
+            style={
+              xRay
+                ? { backgroundColor: project.brandColor, color: contrastText }
+                : undefined
+            }
           >
             {interactionCue && !xRay && (
               <span
@@ -265,10 +286,11 @@ export function DeviceStage({
               />
             )}
             <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Dev X-Ray</span>
+            <span>{t.stage.devXRay}</span>
             <kbd
+              dir="ltr"
               className={`hidden rounded-full px-1.5 py-0.5 font-mono text-[9px] sm:inline-block ${
-                xRay ? 'bg-black/25 text-black' : 'bg-white/15 text-slate-200'
+                xRay ? 'bg-black/25 text-current' : 'bg-white/15 text-slate-200'
               }`}
             >
               X
@@ -309,9 +331,10 @@ export function DeviceStage({
                       dismissInteractionCue();
                       onSelectView?.(view.id);
                     }}
-                    className={`relative z-10 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 font-mono text-[10px] font-semibold transition-colors sm:px-3 ${
-                      isSelected ? 'text-[#080B10]' : 'text-slate-300 hover:text-white'
+                    className={`relative z-10 inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition-colors sm:px-3 ${
+                      isSelected ? '' : 'text-slate-300 hover:text-white'
                     }`}
+                    style={isSelected ? { color: contrastText } : undefined}
                   >
                     {isSelected && (
                       <motion.span
@@ -337,9 +360,9 @@ export function DeviceStage({
               })}
             </div>
           ) : (
-            <span className="hidden items-center gap-1.5 rounded-full border border-white/10 bg-[#0F141D]/80 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-slate-300 shadow-[0_10px_28px_rgba(0,0,0,0.4)] backdrop-blur-xl sm:inline-flex">
+            <span className="hidden items-center gap-1.5 rounded-full border border-white/10 bg-[#0F141D]/80 px-3 py-1.5 text-[11px] font-medium text-slate-300 shadow-[0_10px_28px_rgba(0,0,0,0.4)] backdrop-blur-xl sm:inline-flex">
               <TypeIcon
-                className="h-3 w-3"
+                className="h-3.5 w-3.5"
                 style={{ color: project.brandColor }}
                 aria-hidden="true"
               />
@@ -351,15 +374,15 @@ export function DeviceStage({
 
       {/* Stage Canvas */}
       <div className="relative flex w-full items-center justify-center px-2 sm:px-6">
-        {/* Previous Screen Arrow */}
+        {/* Previous Screen Arrow (44x44px hit target) */}
         {canSwipe && (
           <button
             type="button"
             onClick={goPrev}
-            aria-label="Previous screen"
-            className="z-20 mr-4 hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#0F141D]/85 text-slate-200 shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:border-white/35 hover:text-white sm:inline-flex"
+            aria-label={t.stage.prevScreen}
+            className="z-20 me-4 hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#0F141D]/85 text-slate-200 shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:border-white/35 hover:text-white sm:inline-flex"
           >
-            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+            <PrevIcon className="h-5 w-5" aria-hidden="true" />
           </button>
         )}
 
@@ -377,7 +400,7 @@ export function DeviceStage({
           }}
           className={`relative ${frameWrapperClass}`}
         >
-          {/* Ambient Brand Studio Halo (soft depth separating hardware frame from dark canvas) */}
+          {/* Ambient Brand Studio Halo */}
           <div
             className="pointer-events-none absolute -inset-12 -z-10 rounded-full opacity-45 blur-3xl transition-colors duration-700"
             style={{
@@ -398,15 +421,13 @@ export function DeviceStage({
             aria-hidden="true"
           />
 
-          {/* PHYSICAL SIDE HARDWARE BUTTONS (Android Flagship — right side Volume Rocker + Power) */}
+          {/* PHYSICAL SIDE HARDWARE BUTTONS (Android Flagship) */}
           {activeType === 'mobile' && (
             <>
-              {/* Volume Rocker (Right upper — Galaxy S / Pixel layout) */}
               <span
                 className="pointer-events-none absolute -right-[3px] top-[102px] h-16 w-[3px] rounded-r-sm bg-gradient-to-b from-[#9AA1AE] via-[#535A67] to-[#272B33] shadow-sm"
                 aria-hidden="true"
               />
-              {/* Power / Side Button (Right below Volume) */}
               <span
                 className="pointer-events-none absolute -right-[3px] top-[184px] h-9 w-[3px] rounded-r-sm bg-gradient-to-b from-[#A3AAB7] via-[#535A67] to-[#272B33] shadow-sm"
                 aria-hidden="true"
@@ -427,6 +448,7 @@ export function DeviceStage({
           >
             {/* INNER CHASSIS BEZEL */}
             <div
+              dir="ltr"
               className={
                 activeType === 'mobile'
                   ? 'relative overflow-hidden rounded-[28px] bg-[#040507] p-[5px] ring-1 ring-inset ring-white/10'
@@ -435,7 +457,6 @@ export function DeviceStage({
                   : 'relative overflow-hidden rounded-[17px] bg-[#131822]'
               }
             >
-              {/* Subtle webcam dot on Windows POS Monitor top bezel */}
               {activeType === 'desktop' && (
                 <div
                   className="pointer-events-none flex h-2.5 items-center justify-center pb-1"
@@ -469,7 +490,7 @@ export function DeviceStage({
                 </div>
               )}
 
-              {/* MACOS SAFARI / CHROME BROWSER CHROME */}
+              {/* MACOS BROWSER CHROME */}
               {activeType === 'web' && (
                 <div className="flex h-10 items-center gap-3 border-b border-white/10 bg-[#1A202C] px-3.5">
                   <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
@@ -501,10 +522,10 @@ export function DeviceStage({
               <div
                 className={`relative overflow-hidden transition-all duration-300 ${
                   activeType === 'mobile'
-                    ? 'h-[330px] w-auto sm:h-[338px] xl:h-[342px] [@media(min-height:840px)]:h-[430px] rounded-[24px]'
+                    ? 'h-[330px] w-auto sm:h-[338px] xl:h-[346px] [@media(min-height:840px)]:h-[425px] rounded-[24px]'
                     : activeType === 'desktop'
-                    ? 'w-full max-h-[290px] xl:max-h-[305px] [@media(min-height:840px)]:max-h-[375px] border-x border-white/10'
-                    : 'w-full max-h-[290px] xl:max-h-[305px] [@media(min-height:840px)]:max-h-[375px]'
+                    ? 'w-full max-h-[290px] xl:max-h-[305px] [@media(min-height:840px)]:max-h-[370px] border-x border-white/10'
+                    : 'w-full max-h-[290px] xl:max-h-[305px] [@media(min-height:840px)]:max-h-[370px]'
                 }`}
                 style={{
                   aspectRatio: screenAspectRatio,
@@ -523,7 +544,7 @@ export function DeviceStage({
                   </div>
                 )}
 
-                {/* Subtle Glass Specular Sheen (never interferes with clicks) */}
+                {/* Subtle Glass Specular Sheen */}
                 <div
                   className="pointer-events-none absolute inset-0 z-20"
                   style={{
@@ -558,7 +579,6 @@ export function DeviceStage({
                       transition={{ duration: 0.22, ease: 'easeOut' }}
                       className="relative flex h-full w-full items-center justify-center overflow-hidden"
                     >
-                      {/* Zoom Wrapper hosting BOTH image and aligned hotspots */}
                       <div
                         className="relative flex h-full w-full items-center justify-center transition-transform duration-500 ease-out"
                         style={{
@@ -577,7 +597,7 @@ export function DeviceStage({
                           }`}
                         />
 
-                        {/* Dev X-Ray Blueprint Overlay + Interactive Hotspots */}
+                        {/* Dev X-Ray Blueprint Overlay + 44px Hit-Target Interactive Hotspots */}
                         <AnimatePresence>
                           {xRay && (
                             <motion.div
@@ -590,28 +610,20 @@ export function DeviceStage({
                                 boxShadow: `inset 0 0 0 1px ${project.brandColor}55`,
                               }}
                             >
-                              {/* Corner blueprint HUD marks */}
-                              <span
-                                className={`pointer-events-none absolute rounded bg-black/80 px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-wider ${
-                                  activeType === 'mobile'
-                                    ? 'left-3 top-10'
-                                    : 'left-2 top-2'
-                                }`}
-                                style={{ color: project.brandColor }}
-                              >
-                                X-RAY · {activeType.toUpperCase()}
-                              </span>
-                              <span
-                                className={`pointer-events-none absolute rounded bg-black/80 px-1.5 py-0.5 font-mono text-[8px] text-slate-300 ${
-                                  activeType === 'mobile'
-                                    ? 'bottom-5 right-3'
-                                    : 'bottom-2 right-2'
-                                }`}
-                              >
-                                {currentScreen.naturalWidth}×{currentScreen.naturalHeight}
-                              </span>
+                              {/* Bottom slim blueprint HUD bar (never covers top app header or totals) */}
+                              <div className="pointer-events-none absolute inset-x-2 bottom-4 flex items-center justify-between gap-1 rounded-lg bg-black/80 px-2 py-1 font-mono text-[8px] backdrop-blur-sm">
+                                <span
+                                  className="uppercase tracking-wider"
+                                  style={{ color: project.brandColor }}
+                                >
+                                  X-RAY · {activeType.toUpperCase()}
+                                </span>
+                                <span className="text-slate-300">
+                                  {currentScreen.naturalWidth}×{currentScreen.naturalHeight}
+                                </span>
+                              </div>
 
-                              {/* Pulsing Interactive Hotspots */}
+                              {/* Pulsing Interactive Hotspots (44x44px hit area) */}
                               {currentScreen.hotspots.map((spot, idx) => {
                                 const isSelected = activeHotspot?.id === spot.id;
                                 return (
@@ -628,10 +640,10 @@ export function DeviceStage({
                                       top: `${spot.y}%`,
                                     }}
                                     aria-label={`Inspect ${spot.label}`}
-                                    className="group absolute z-20 -translate-x-1/2 -translate-y-1/2 focus:outline-none"
+                                    className="group absolute z-20 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center focus:outline-none"
                                   >
                                     <span
-                                      className="absolute inset-0 -m-1 animate-ping rounded-full opacity-40"
+                                      className="absolute h-7 w-7 animate-ping rounded-full opacity-40"
                                       style={{
                                         backgroundColor: project.brandColor,
                                       }}
@@ -640,12 +652,15 @@ export function DeviceStage({
                                     <span
                                       className={`relative flex h-7 w-7 items-center justify-center rounded-full border-2 font-mono text-[10px] font-bold shadow-lg transition-transform duration-200 group-hover:scale-110 ${
                                         isSelected
-                                          ? 'scale-125 border-white text-[#080B10]'
+                                          ? 'scale-125 border-white'
                                           : 'border-white/90 bg-[#080B10]/90 text-white'
                                       }`}
                                       style={
                                         isSelected
-                                          ? { backgroundColor: project.brandColor }
+                                          ? {
+                                              backgroundColor: project.brandColor,
+                                              color: contrastText,
+                                            }
                                           : {
                                               boxShadow: `0 0 18px ${project.brandColor}`,
                                             }
@@ -653,7 +668,7 @@ export function DeviceStage({
                                     >
                                       {idx + 1}
                                     </span>
-                                    <span className="pointer-events-none absolute left-1/2 top-full mt-1.5 hidden -translate-x-1/2 whitespace-nowrap rounded-md border border-white/15 bg-[#080B10]/95 px-2 py-0.5 font-mono text-[9px] font-medium text-white shadow-xl group-hover:block">
+                                    <span className="pointer-events-none absolute left-1/2 top-full mt-0.5 hidden -translate-x-1/2 whitespace-nowrap rounded-md border border-white/15 bg-[#080B10]/95 px-2 py-0.5 font-mono text-[9px] font-medium text-white shadow-xl group-hover:block">
                                       {spot.shortTag}
                                     </span>
                                   </button>
@@ -683,9 +698,9 @@ export function DeviceStage({
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 6 }}
-                        className="whitespace-nowrap rounded-full border border-white/20 bg-black/80 px-3 py-1 font-mono text-[10px] text-slate-100 shadow-lg backdrop-blur-md"
+                        className="whitespace-nowrap rounded-full border border-white/20 bg-black/80 px-3 py-1 text-[10.5px] font-medium text-slate-100 shadow-lg backdrop-blur-md"
                       >
-                        ← Swipe screens →
+                        {t.stage.swipeHint}
                       </motion.div>
                     </div>
                   )}
@@ -713,7 +728,7 @@ export function DeviceStage({
             </div>
           </motion.div>
 
-          {/* PHYSICAL POS MONITOR STAND (Desktop Windows POS only) */}
+          {/* PHYSICAL POS MONITOR STAND */}
           {activeType === 'desktop' && (
             <div className="pointer-events-none flex flex-col items-center" aria-hidden="true">
               <div className="h-6 w-20 bg-gradient-to-b from-[#1E2430] via-[#3A4252] to-[#1A1F29] shadow-inner" />
@@ -722,23 +737,23 @@ export function DeviceStage({
           )}
         </motion.div>
 
-        {/* Next Screen Arrow */}
+        {/* Next Screen Arrow (44x44px hit target) */}
         {canSwipe && (
           <button
             type="button"
             onClick={goNext}
-            aria-label="Next screen"
-            className="z-20 ml-4 hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#0F141D]/85 text-slate-200 shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:border-white/35 hover:text-white sm:inline-flex"
+            aria-label={t.stage.nextScreen}
+            className="z-20 ms-4 hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#0F141D]/85 text-slate-200 shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:border-white/35 hover:text-white sm:inline-flex"
           >
-            <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            <NextIcon className="h-5 w-5" aria-hidden="true" />
           </button>
         )}
       </div>
 
-      {/* External Story Progress Indicator Pills (keeps hardware screen 100% pure UI) */}
+      {/* External Story Progress Indicator Pills (generous clickable padding) */}
       {canSwipe && (
         <div
-          className="mt-2 flex items-center justify-center gap-2"
+          className="mt-1 flex items-center justify-center gap-1"
           role="tablist"
           aria-label="Screen navigation"
         >
@@ -756,39 +771,43 @@ export function DeviceStage({
                   onSelectHotspot(null);
                   onScreenChange(idx);
                 }}
-                aria-label={`View screen ${idx + 1}: ${scr.caption}`}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  active ? 'w-8' : 'w-2 bg-white/20 hover:bg-white/40'
-                }`}
-                style={active ? { backgroundColor: project.brandColor } : undefined}
-              />
+                aria-label={`${t.stage.screen} ${idx + 1}: ${scr.caption}`}
+                className="flex h-8 items-center justify-center px-1.5 focus:outline-none"
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-all duration-300 ${
+                    active ? 'w-8' : 'w-2 bg-white/25 hover:bg-white/45'
+                  }`}
+                  style={active ? { backgroundColor: project.brandColor } : undefined}
+                />
+              </button>
             );
           })}
         </div>
       )}
 
       {/* Compact 2-Row Live Readout Bar Below Stage */}
-      <div className="mt-2 w-full max-w-[660px] rounded-2xl border border-white/10 bg-[#0F141D]/80 px-3.5 py-2.5 backdrop-blur-xl">
+      <div className="mt-1 w-full max-w-[660px] rounded-2xl border border-white/10 bg-[#0F141D]/80 px-3.5 py-2.5 backdrop-blur-xl">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <span
                 dir="auto"
-                className="font-mono text-[10px] font-semibold uppercase tracking-wider transition-colors duration-700"
+                className="font-mono text-[10.5px] font-semibold uppercase tracking-wider transition-colors duration-700"
                 style={{ color: project.brandColor }}
               >
                 {xRay && activeHotspot
-                  ? `X-Ray Node · ${activeHotspot.shortTag}`
-                  : `${activeDisplayName} · Screen ${safeIndex + 1}/${screens.length}`}
+                  ? `${t.stage.xrayNode} · ${activeHotspot.shortTag}`
+                  : `${activeDisplayName} · ${t.stage.screen} ${safeIndex + 1}/${screens.length}`}
               </span>
               {project.distributionBadge && (
-                <span className="rounded-full border border-indigo-400/30 bg-indigo-500/15 px-2 py-0.5 font-mono text-[9px] font-medium text-indigo-200">
+                <span className="rounded-full border border-indigo-400/30 bg-indigo-500/15 px-2 py-0.5 text-[10px] font-medium text-indigo-200">
                   {project.distributionBadge}
                 </span>
               )}
               {activeView?.id === 'offline-sqlite' && (
-                <span className="rounded-full border border-amber-400/30 bg-amber-500/15 px-2 py-0.5 font-mono text-[9px] font-medium text-amber-200">
-                  100% Offline · 27 SQLite Tables
+                <span className="rounded-full border border-amber-400/30 bg-amber-500/15 px-2 py-0.5 text-[10px] font-medium text-amber-200">
+                  {t.stage.offlineBadge}
                 </span>
               )}
             </div>
@@ -802,11 +821,9 @@ export function DeviceStage({
             {xRay && (
               <p
                 dir="auto"
-                className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-slate-300"
+                className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-slate-300"
               >
-                {activeHotspot
-                  ? activeHotspot.detail
-                  : 'Click any pulsing numbered node on the screen to inspect its architecture.'}
+                {activeHotspot ? activeHotspot.detail : t.stage.xrayHint}
               </p>
             )}
           </div>
@@ -823,14 +840,28 @@ export function DeviceStage({
 
             <button
               type="button"
+              onClick={handleCopyProjectLink}
+              title={copiedLink ? t.stage.copied : t.stage.copyLink}
+              aria-label={copiedLink ? t.stage.copied : t.stage.copyLink}
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] text-slate-300 transition-all hover:border-white/30 hover:bg-white/[0.1] hover:text-white"
+            >
+              {copiedLink ? (
+                <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+              ) : (
+                <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+            </button>
+
+            <button
+              type="button"
               onClick={(e) => {
                 (e.currentTarget as HTMLButtonElement).blur();
                 onExpandDetails();
               }}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.05] px-2.5 py-1.5 text-[11px] font-semibold text-white transition-all hover:border-white/30 hover:bg-white/[0.1]"
+              className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs font-semibold text-white transition-all hover:border-white/30 hover:bg-white/[0.12]"
             >
-              <Maximize2 className="h-3 w-3" aria-hidden="true" />
-              <span>Expand Details</span>
+              <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t.stage.expandDetails}</span>
             </button>
           </div>
         </div>
@@ -845,13 +876,15 @@ export function DeviceStage({
                   key={spot.id}
                   type="button"
                   onClick={() => onSelectHotspot(selected ? null : spot)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-[10px] transition-all ${
+                  className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-[10.5px] transition-all ${
                     selected
-                      ? 'border-white/40 font-semibold text-[#080B10]'
+                      ? 'border-white/40 font-semibold'
                       : 'border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/25 hover:text-white'
                   }`}
                   style={
-                    selected ? { backgroundColor: project.brandColor } : undefined
+                    selected
+                      ? { backgroundColor: project.brandColor, color: contrastText }
+                      : undefined
                   }
                 >
                   <span>#{idx + 1}</span>
@@ -864,10 +897,10 @@ export function DeviceStage({
       </div>
 
       {/* Calm authenticity micro-caption + Keyboard Shortcuts below stage */}
-      <div className="mt-1.5 flex w-full max-w-[660px] flex-wrap items-center justify-between gap-x-4 gap-y-0.5 px-1 font-mono text-[9.5px] text-slate-500">
-        <span>Interactive preview of real product screens</span>
-        <span className="hidden text-slate-400 sm:inline">
-          Keys: ←/→ Screens · ↑/↓ Apps · X X-Ray
+      <div className="mt-2 flex w-full max-w-[660px] flex-wrap items-center justify-between gap-x-4 gap-y-0.5 px-1 text-[10.5px] text-slate-400">
+        <span>{t.stage.previewNote}</span>
+        <span dir="auto" className="hidden text-slate-400 sm:inline">
+          {t.stage.keysHint}
         </span>
       </div>
     </div>

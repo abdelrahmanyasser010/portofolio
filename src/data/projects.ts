@@ -91,13 +91,15 @@ export const PROFILE = {
   github: 'https://github.com/AbdelrahmanYasserDev',
   avatar: '/assets/abdelrahman-yasser-studio-2x.webp',
   pitch:
-    'I build production software for real businesses — offline-first POS & ERP systems, real-time mobile apps, and operations platforms built for daily scale.',
+    'I build POS & ERP systems and mobile apps that keep working offline — and sync when the connection returns.',
+  supportLine:
+    '13 shipped products across Android, iOS, Windows, and Web — including a POS ecosystem serving ~300 annual business subscribers.',
 };
 
 export const HERO_STATS = [
   { value: '3+', label: 'Years Experience' },
   { value: '13', label: 'Shipped Products' },
-  { value: '3', label: 'Platforms' },
+  { value: '4', label: 'Platforms' },
   { value: '~300', label: 'POS Subscribers' },
 ];
 
@@ -110,13 +112,13 @@ export const EXPERIENCE = [
     bullets: [
       'Built and maintained the TOG POS & ERP ecosystem (~300 annual business subscribers) across Android cloud cashier, standalone offline edition, and Windows Desktop.',
       'Connected stores, sales, inventory, orders, and accounting with Hive cloud sync, ZATCA e-invoicing, and Arabic RTL ESC/POS thermal printing (USB / Bluetooth / LAN).',
-      'Delivered the standalone offline POS edition (TOG Local — 27 SQLite tables, Backup & Restore, Offline Licensing) and Windows desktop release with <2s cold start.',
+      'Delivered the standalone offline POS edition (TOG Local — 27 SQLite tables, Backup & Restore, Offline Licensing) alongside the Microsoft Store Windows desktop POS release.',
     ],
   },
   {
     role: 'Software Engineer',
     company: 'Believe Agency',
-    type: 'Part Time',
+    type: 'Part Time · Parallel',
     period: 'Nov 2025 – Aug 2026',
     bullets: [
       'Engineered live Agora RTC audio/video consultation calls, Socket.IO & Laravel Echo real-time chat, and SSL certificate pinning for Hogga (Oman legal-tech app).',
@@ -184,7 +186,7 @@ export const PROJECTS: Project[] = [
     period: 'Oct 2023 – Present',
     urlDisplay: 'com.manaratalasr.apps.tog1_3',
     iconImage: '/assets/icons/tog.webp',
-    bentoImage: '/assets/work/tog-online-ui-2.webp',
+    bentoImage: '/assets/work/tog-online-ui-1.webp',
     bentoBg: '#14171C',
     bentoFit: 'contain',
     metrics: [
@@ -193,45 +195,65 @@ export const PROJECTS: Project[] = [
       { label: 'Printing', value: 'USB / Bluetooth / LAN' },
     ],
     summary:
-      'Complete retail and hospitality POS & ERP suite shipped in three dedicated editions: Cloud Mobile & Windows POS powered by Hive local cache + real-time Cloud ERP sync, plus standalone 100% Offline SQLite (طوق المحلي) built on 27 tables with Backup & Restore and Offline Licensing. All editions support USB, Bluetooth, and LAN/IP thermal printers.',
+      'Complete retail and hospitality POS & ERP suite shipped in three dedicated editions: Cloud Mobile & Windows POS powered by Hive local cache + real-time Cloud ERP sync, plus standalone offline SQLite (طوق المحلي) built on 27 tables with Backup & Restore and Offline Licensing. All editions support ZATCA e-invoicing and Arabic RTL thermal printing over USB, Bluetooth, and LAN/IP.',
     myContribution: [
-      'Built Cloud Mobile (Android) and Microsoft Store Windows POS (<2s cold start) using Hive local caching and real-time Cloud ERP sync for ~300 annual subscribers.',
-      'Architected the standalone 100% Offline edition (طوق المحلي) from scratch on a normalized 27-table SQLite schema with atomic transactions, Backup & Restore, and offline licensing.',
+      'Built Cloud Mobile (Android) and Microsoft Store Windows POS using Hive local caching and automatic Cloud ERP sync for ~300 annual subscribers.',
+      'Architected the standalone offline edition (طوق المحلي) from scratch on a normalized 27-table SQLite schema with atomic transactions, Backup & Restore, and offline licensing.',
       'Engineered unified Arabic RTL ESC/POS thermal receipt & barcode label printing across USB, Bluetooth, and LAN/IP interfaces (58mm/80mm + Sunmi V2s) with ZATCA TLV Base64 QR encoding.',
     ],
     architectureNotes: [
-      'Cloud Mobile & Windows POS: Hive local caching paired with real-time Cloud ERP sync for multi-branch sales, inventory, orders, and accounting (<2s Windows launch).',
+      'Cloud Mobile & Windows POS: Hive local caching paired with automatic Cloud ERP sync for multi-branch sales, inventory, orders, and accounting.',
       'Offline SQLite (طوق المحلي): standalone 27-table SQLite schema guaranteeing atomic sales, held invoices, returns, customer ledgers, local Backup & Restore, and device licensing.',
       'Unified Printing Matrix: Arabic RTL ESC/POS receipts & barcode labels across USB, Bluetooth, and LAN/IP (58mm/80mm) plus on-device ZATCA TLV Base64 QR generation.',
     ],
     tech: ['Flutter', 'Windows Desktop', 'Hive', 'SQLite (27 Tables)', 'ESC/POS (USB/BT/LAN)', 'ZATCA TLV QR', 'Backup & Restore', 'Offline Licensing'],
     screens: [
       {
-        id: 'tog-online-ui-2',
-        src: '/assets/work/tog-online-ui-2.webp',
-        alt: 'TOG Online daily summary and sales reports screen',
-        caption: 'Daily sales, receipts, expenses & returns',
+        id: 'tog-online-ui-1',
+        src: '/assets/work/tog-online-ui-1.webp',
+        alt: 'TOG Cloud Mobile live café POS cashier grid with active invoice and quick checkout',
+        caption: 'Live mobile POS cashier: active invoice, visual product grid & instant checkout',
         naturalWidth: 720,
         naturalHeight: 1536,
         fit: 'cover',
         hotspots: [
           {
-            id: 'tog-m-reports',
-            label: 'Live Branch Summary Rollup',
-            shortTag: 'Z-Report Rollup',
+            id: 'tog-m-cashier',
+            label: 'Fast Visual POS Checkout',
+            shortTag: 'Cashier Engine',
             detail:
-              'Real-time rollups of sales, receipts, expenses, returns, and open shift cash drawers synced across Android and Windows branches.',
+              'Single-tap item entry with live invoice totals, instant Arabic search, and Hive local caching synced automatically to Cloud ERP.',
             x: 50,
-            y: 28,
+            y: 22,
           },
           {
             id: 'tog-m-base',
             label: 'Hive Cache + Cloud ERP Sync',
             shortTag: 'Hive Local Cache',
             detail:
-              'Fast Hive local caching keeps cashier operations snappy while syncing multi-branch retail & restaurant data for ~300 annual subscribers.',
+              'Works smoothly during daily rush hours and syncs multi-branch retail & hospitality data for ~300 annual subscribers.',
             x: 50,
             y: 62,
+          },
+        ],
+      },
+      {
+        id: 'tog-online-checkout',
+        src: '/assets/work/tog-local-ui-2.webp',
+        alt: 'TOG updated checkout invoice screen with 15% VAT breakdown',
+        caption: 'Updated checkout invoice with live 15% VAT & ZATCA TLV QR',
+        naturalWidth: 540,
+        naturalHeight: 1192,
+        fit: 'cover',
+        hotspots: [
+          {
+            id: 'tog-m-checkout',
+            label: 'Cloud ERP Checkout & VAT Engine',
+            shortTag: 'VAT & ZATCA QR',
+            detail:
+              'Single-tap checkout caches orders locally, computes 15% VAT with discount breakdowns, generates ZATCA TLV QR, and dispatches thermal print queues.',
+            x: 50,
+            y: 76,
           },
         ],
       },
@@ -275,26 +297,6 @@ export const PROJECTS: Project[] = [
           },
         ],
       },
-      {
-        id: 'tog-online-checkout',
-        src: '/assets/work/tog-local-ui-2.webp',
-        alt: 'TOG updated checkout invoice screen with 15% VAT breakdown',
-        caption: 'Updated checkout invoice with live 15% VAT & ZATCA TLV QR',
-        naturalWidth: 540,
-        naturalHeight: 1192,
-        fit: 'cover',
-        hotspots: [
-          {
-            id: 'tog-m-checkout',
-            label: 'Cloud ERP Checkout & VAT Engine',
-            shortTag: 'VAT & ZATCA QR',
-            detail:
-              'Single-tap checkout caches orders locally, computes 15% VAT with discount breakdowns, generates ZATCA TLV QR, and dispatches thermal print queues.',
-            x: 50,
-            y: 76,
-          },
-        ],
-      },
     ],
     stageViews: [
       {
@@ -314,31 +316,51 @@ export const PROJECTS: Project[] = [
         ],
         screens: [
           {
-            id: 'tog-online-ui-2',
-            src: '/assets/work/tog-online-ui-2.webp',
-            alt: 'TOG Online daily summary and sales reports screen',
-            caption: 'Daily sales, receipts, expenses & returns',
+            id: 'tog-online-ui-1',
+            src: '/assets/work/tog-online-ui-1.webp',
+            alt: 'TOG Cloud Mobile live café POS cashier grid with active invoice and quick checkout',
+            caption: 'Live mobile POS cashier: active invoice, visual product grid & instant checkout',
             naturalWidth: 720,
             naturalHeight: 1536,
             fit: 'cover',
             hotspots: [
               {
-                id: 'tog-m-reports',
-                label: 'Live Branch Summary Rollup',
-                shortTag: 'Z-Report Rollup',
+                id: 'tog-m-cashier',
+                label: 'Fast Visual POS Checkout',
+                shortTag: 'Cashier Engine',
                 detail:
-                  'Real-time rollups of sales, receipts, expenses, returns, and open shift cash drawers synced across Android and Windows branches.',
+                  'Single-tap item entry with live invoice totals, instant Arabic search, and Hive local caching synced automatically to Cloud ERP.',
                 x: 50,
-                y: 28,
+                y: 22,
               },
               {
                 id: 'tog-m-base',
                 label: 'Hive Cache + Cloud ERP Sync',
                 shortTag: 'Hive Local Cache',
                 detail:
-                  'Fast Hive local caching keeps cashier operations snappy while syncing multi-branch retail & restaurant data for ~300 annual subscribers.',
+                  'Works smoothly during daily rush hours and syncs multi-branch retail & hospitality data for ~300 annual subscribers.',
                 x: 50,
                 y: 62,
+              },
+            ],
+          },
+          {
+            id: 'tog-online-checkout',
+            src: '/assets/work/tog-local-ui-2.webp',
+            alt: 'TOG updated checkout invoice screen with 15% VAT breakdown',
+            caption: 'Updated checkout invoice with live 15% VAT & ZATCA TLV QR',
+            naturalWidth: 540,
+            naturalHeight: 1192,
+            fit: 'cover',
+            hotspots: [
+              {
+                id: 'tog-m-checkout',
+                label: 'Cloud ERP Checkout & VAT Engine',
+                shortTag: 'VAT & ZATCA QR',
+                detail:
+                  'Single-tap checkout caches orders locally, computes 15% VAT with discount breakdowns, generates ZATCA TLV QR, and dispatches thermal print queues.',
+                x: 50,
+                y: 76,
               },
             ],
           },
@@ -382,26 +404,6 @@ export const PROJECTS: Project[] = [
               },
             ],
           },
-          {
-            id: 'tog-online-checkout',
-            src: '/assets/work/tog-local-ui-2.webp',
-            alt: 'TOG updated checkout invoice screen with 15% VAT breakdown',
-            caption: 'Updated checkout invoice with live 15% VAT & ZATCA TLV QR',
-            naturalWidth: 540,
-            naturalHeight: 1192,
-            fit: 'cover',
-            hotspots: [
-              {
-                id: 'tog-m-checkout',
-                label: 'Cloud ERP Checkout & VAT Engine',
-                shortTag: 'VAT & ZATCA QR',
-                detail:
-                  'Single-tap checkout caches orders locally, computes 15% VAT with discount breakdowns, generates ZATCA TLV QR, and dispatches thermal print queues.',
-                x: 50,
-                y: 76,
-              },
-            ],
-          },
         ],
       },
       {
@@ -410,7 +412,7 @@ export const PROJECTS: Project[] = [
         type: 'mobile',
         iconKind: 'offline',
         name: 'TOG Local · طوق المحلي',
-        tagline: '100% Offline 27-table SQLite, Backup & Restore, Offline Licensing & USB/BT/LAN Printers',
+        tagline: 'Works fully offline on 27-table SQLite · Backup & Restore · USB/BT/LAN Printers',
         urlDisplay: 'com.manarat.offline.tog1.offline',
         links: [
           {
@@ -517,7 +519,7 @@ export const PROJECTS: Project[] = [
         type: 'desktop',
         iconKind: 'desktop',
         name: 'TOG Windows POS',
-        tagline: 'Hive local cache + Cloud ERP sync · <2s cold start · USB/BT/LAN Printers',
+        tagline: 'Hive local cache + Cloud ERP sync · ZATCA e-invoicing · USB/BT/LAN Printers',
         urlDisplay: 'TOG POS Terminal · Windows x64',
         statusBarNote: 'Hive Cache · Cloud Sync · OK',
         links: [
@@ -540,10 +542,10 @@ export const PROJECTS: Project[] = [
             hotspots: [
               {
                 id: 'tog-d-win',
-                label: 'Win32 Kiosk Shell (<2s Start)',
+                label: 'Win32 Kiosk Shell & Hive Cache',
                 shortTag: 'Win32 Shell',
                 detail:
-                  'Production Flutter Windows cashier terminal tuned with window_manager for kiosk-ready launch under 2 seconds and Hive local caching.',
+                  'Production Flutter Windows cashier terminal tuned with window_manager for kiosk-ready daily operations and Hive local caching.',
                 x: 24,
                 y: 36,
               },
@@ -1659,7 +1661,7 @@ export const PROJECTS: Project[] = [
     platforms: ['mobile'],
     featured: false,
     compactBadge: 'App Store & Google Play',
-    brandColor: '#3B82F6',
+    brandColor: '#60A5FA',
     glowClass: 'from-blue-600/20 via-indigo-500/8 to-transparent',
     accentBgClass: 'bg-blue-500/15 text-blue-200 border-blue-400/25',
     role: 'Flutter Engineer',
@@ -1788,7 +1790,7 @@ export const PROJECTS: Project[] = [
     platforms: ['mobile'],
     featured: false,
     compactBadge: 'App Store & Google Play',
-    brandColor: '#D97706',
+    brandColor: '#F59E0B',
     glowClass: 'from-amber-600/20 via-orange-500/8 to-transparent',
     accentBgClass: 'bg-amber-600/15 text-amber-200 border-amber-500/25',
     role: 'Flutter Engineer',
@@ -2006,7 +2008,7 @@ export const PROJECTS: Project[] = [
     type: 'web',
     platforms: ['web'],
     featured: false,
-    compactBadge: 'Web Platform · zdraft.tech',
+    compactBadge: 'Legal Contract Drafting · zdraft.tech',
     brandColor: '#D4A84F',
     glowClass: 'from-amber-400/20 via-yellow-500/8 to-transparent',
     accentBgClass: 'bg-amber-400/15 text-amber-200 border-amber-300/25',

@@ -4,6 +4,8 @@ import React from 'react';
 import { Drawer } from 'vaul';
 import { CheckCircle2, Cpu, Layers, X } from 'lucide-react';
 import type { Hotspot, Project } from '@/data/projects';
+import { UI_TEXT } from '@/data/ar';
+import { useLanguage } from '@/context/LanguageContext';
 import { StoreBadgeLink } from './StoreBadgeLink';
 
 interface ProjectDetailsDrawerProps {
@@ -19,6 +21,9 @@ export function ProjectDetailsDrawer({
   project,
   activeHotspot,
 }: ProjectDetailsDrawerProps) {
+  const { lang } = useLanguage();
+  const t = UI_TEXT[lang];
+
   const allHotspots = project.stageViews
     ? project.stageViews.flatMap((v) => v.screens.flatMap((s) => s.hotspots))
     : project.screens.flatMap((s) => s.hotspots);
@@ -37,22 +42,25 @@ export function ProjectDetailsDrawer({
         >
           <div className="mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full bg-white/20" />
 
-          <div className="flex items-start justify-between gap-4 border-b border-white/10 px-6 pb-4 pt-4">
+          <div className="flex items-start justify-between gap-4 border-b border-white/10 px-5 pb-4 pt-4 sm:px-6">
             <div>
               <div className="mb-1 flex flex-wrap items-center gap-2">
                 <span
-                  className="font-mono text-[10px] font-semibold uppercase tracking-widest"
+                  className="font-mono text-[10.5px] font-semibold uppercase tracking-widest"
                   style={{ color: project.brandColor }}
                 >
                   {project.category}
                 </span>
                 {project.distributionBadge && (
-                  <span className="rounded-full border border-indigo-400/30 bg-indigo-500/15 px-2.5 py-0.5 font-mono text-[10px] font-medium text-indigo-200">
+                  <span className="rounded-full border border-indigo-400/30 bg-indigo-500/15 px-2.5 py-0.5 text-[10px] font-medium text-indigo-200">
                     {project.distributionBadge}
                   </span>
                 )}
               </div>
-              <Drawer.Title dir="auto" className="font-display text-2xl font-extrabold text-white sm:text-3xl">
+              <Drawer.Title
+                dir="auto"
+                className="font-display text-2xl font-extrabold text-white sm:text-3xl"
+              >
                 {project.name}
               </Drawer.Title>
               <Drawer.Description className="mt-1 text-sm text-slate-300">
@@ -63,14 +71,14 @@ export function ProjectDetailsDrawer({
             <button
               type="button"
               onClick={() => onOpenChange(false)}
-              aria-label="Close details drawer"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.05] text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+              aria-label={t.drawer.close}
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-slate-200 transition-colors hover:bg-white/15 hover:text-white"
             >
-              <X className="h-4 w-4" aria-hidden="true" />
+              <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
 
-          <div className="flex-1 overflow-y-auto px-6 py-5">
+          <div className="no-scrollbar flex-1 overflow-y-auto px-5 py-5 sm:px-6">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
               <div className="space-y-5 md:col-span-7">
                 {activeHotspot && (
@@ -82,11 +90,11 @@ export function ProjectDetailsDrawer({
                     }}
                   >
                     <p
-                      className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider"
+                      className="flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider"
                       style={{ color: project.brandColor }}
                     >
                       <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
-                      Active X-Ray Node · {activeHotspot.shortTag}
+                      {t.drawer.activeXray} · {activeHotspot.shortTag}
                     </p>
                     <h4 className="mt-1 font-display text-base font-bold text-white">
                       {activeHotspot.label}
@@ -98,8 +106,8 @@ export function ProjectDetailsDrawer({
                 )}
 
                 <div>
-                  <h4 className="mb-2 font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                    Product Overview
+                  <h4 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    {t.drawer.overview}
                   </h4>
                   <p className="text-sm leading-relaxed text-slate-200">
                     {project.summary}
@@ -108,13 +116,13 @@ export function ProjectDetailsDrawer({
 
                 {project.myContribution && project.myContribution.length > 0 && (
                   <div>
-                    <h4 className="mb-2.5 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                    <h4 className="mb-2.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                       <CheckCircle2
                         className="h-3.5 w-3.5"
                         style={{ color: project.brandColor }}
                         aria-hidden="true"
                       />
-                      My Contribution
+                      {t.drawer.myContribution}
                     </h4>
                     <ul className="space-y-2">
                       {project.myContribution.map((item) => (
@@ -138,9 +146,9 @@ export function ProjectDetailsDrawer({
                 )}
 
                 <div>
-                  <h4 className="mb-2.5 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                  <h4 className="mb-2.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                     <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-                    Engineering & Architecture Highlights
+                    {t.drawer.architecture}
                   </h4>
                   <ul className="space-y-2.5">
                     {project.architectureNotes.map((note) => (
@@ -166,7 +174,7 @@ export function ProjectDetailsDrawer({
                       key={m.label}
                       className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3"
                     >
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                      <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
                         {m.label}
                       </p>
                       <p
@@ -181,8 +189,8 @@ export function ProjectDetailsDrawer({
 
                 {uniqueHotspots.length > 0 && (
                   <div>
-                    <h4 className="mb-2 font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                      X-Ray Components ({uniqueHotspots.length})
+                    <h4 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                      {t.drawer.xrayComponents} ({uniqueHotspots.length})
                     </h4>
                     <div className="space-y-2">
                       {uniqueHotspots.map((spot) => (
@@ -193,7 +201,7 @@ export function ProjectDetailsDrawer({
                           <p className="text-xs font-semibold text-white">
                             {spot.label}
                           </p>
-                          <p className="mt-0.5 text-[11px] leading-snug text-slate-400">
+                          <p className="mt-0.5 text-[11px] leading-snug text-slate-300">
                             {spot.shortTag}
                           </p>
                         </div>
@@ -203,13 +211,14 @@ export function ProjectDetailsDrawer({
                 )}
 
                 <div>
-                  <h4 className="mb-2 font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                    Stack & Tools
+                  <h4 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    {t.drawer.stack}
                   </h4>
                   <div className="flex flex-wrap gap-1.5">
                     {project.tech.map((item) => (
                       <span
                         key={item}
+                        dir="ltr"
                         className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-slate-200"
                       >
                         {item}

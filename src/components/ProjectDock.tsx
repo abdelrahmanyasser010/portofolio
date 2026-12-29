@@ -9,8 +9,11 @@ import {
   useTransform,
   type MotionValue,
 } from 'framer-motion';
-import { ChevronLeft, Globe, Monitor, Plus, Smartphone } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import type { Project } from '@/data/projects';
+import { UI_TEXT } from '@/data/ar';
+import { useLanguage } from '@/context/LanguageContext';
+import { getContrastTextColor } from '@/lib/color';
 
 interface ProjectDockProps {
   projects: Project[];
@@ -38,17 +41,10 @@ function DockItem({
     return val - bounds.x - bounds.width / 2;
   });
 
-  const baseSize = compact ? 36 : 40;
-  const maxSize = compact ? 48 : 52;
+  const baseSize = compact ? 40 : 44;
+  const maxSize = compact ? 50 : 54;
   const sizeSync = useTransform(distance, [-95, 0, 95], [baseSize, maxSize, baseSize]);
   const size = useSpring(sizeSync, { mass: 0.12, stiffness: 180, damping: 14 });
-
-  const TypeIcon =
-    project.type === 'desktop'
-      ? Monitor
-      : project.type === 'web'
-      ? Globe
-      : Smartphone;
 
   const badgeLabel =
     project.platforms.includes('mobile') && project.platforms.includes('desktop')
@@ -60,6 +56,8 @@ function DockItem({
       : project.type === 'web'
       ? 'WEB'
       : 'APP';
+
+  const badgeTextColor = getContrastTextColor(project.brandColor);
 
   return (
     <motion.button
@@ -86,18 +84,22 @@ function DockItem({
         />
       )}
 
-      {/* Tooltip above dock icon */}
-      <span className="pointer-events-none absolute -top-11 left-1/2 z-30 hidden -translate-x-1/2 whitespace-nowrap rounded-lg border border-white/15 bg-[#080B10]/95 px-2.5 py-1 text-[11px] font-semibold text-white shadow-xl backdrop-blur-md group-hover:flex group-hover:items-center group-hover:gap-1.5">
+      {/* Clean floating tooltip below dock edge so it never overlaps stage caption above */}
+      <span className="pointer-events-none absolute left-1/2 top-full z-30 mt-2.5 hidden -translate-x-1/2 whitespace-nowrap rounded-lg border border-white/15 bg-[#080B10]/95 px-2.5 py-1 text-[11px] font-semibold text-white shadow-xl backdrop-blur-md group-hover:flex group-hover:items-center group-hover:gap-1.5 group-focus-visible:flex group-focus-visible:items-center group-focus-visible:gap-1.5">
         <span dir="auto">{project.name}</span>
         <span
-          className="rounded px-1 py-0.5 font-mono text-[8px] font-bold uppercase text-[#080B10]"
-          style={{ backgroundColor: project.brandColor }}
+          dir="ltr"
+          className="rounded px-1 py-0.5 font-mono text-[8.5px] font-bold uppercase"
+          style={{
+            backgroundColor: project.brandColor,
+            color: badgeTextColor,
+          }}
         >
           {badgeLabel}
         </span>
       </span>
 
-      {/* Real App Icon inside rounded-xl tile */}
+      {/* Real App Icon inside rounded-xl tile (no distracting corner micro-badges) */}
       {project.iconImage ? (
         <span className="relative h-full w-full overflow-hidden rounded-[11px]">
           <img
@@ -109,6 +111,7 @@ function DockItem({
         </span>
       ) : (
         <span
+          dir="ltr"
           className="flex h-full w-full items-center justify-center rounded-[11px] font-display text-xs font-extrabold tracking-tight"
           style={{
             background: `linear-gradient(135deg, ${project.brandColor}33, ${project.brandColor}12)`,
@@ -118,11 +121,6 @@ function DockItem({
           {project.monogram}
         </span>
       )}
-
-      {/* Corner device-type micro icon */}
-      <span className="absolute -right-1 -top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-white/20 bg-[#0B0F17] text-slate-200 shadow">
-        <TypeIcon className="h-2 w-2" aria-hidden="true" />
-      </span>
 
       {/* Active Dot Indicator */}
       {isActive && (
@@ -154,6 +152,8 @@ export function ProjectDock({
   activeId,
   onSelect,
 }: ProjectDockProps) {
+  const { lang, isRtl } = useLanguage();
+  const t = UI_TEXT[lang];
   const mouseX = useMotionValue(Infinity);
   const [expanded, setExpanded] = useState(false);
 
@@ -168,14 +168,15 @@ export function ProjectDock({
   const isExtraActive = extraProjects.some((p) => p.id === activeId);
   const showExtras = expanded || isExtraActive;
   const activeProject = projects.find((p) => p.id === activeId) ?? projects[0];
+  const CollapseIcon = isRtl ? ChevronRight : ChevronLeft;
 
   return (
-    <div className="mt-2 hidden max-w-full justify-center px-2 md:flex">
+    <div className="mt-4 hidden max-w-full justify-center px-2 pb-4 md:flex">
       <motion.div
         layout
         onMouseMove={(e) => mouseX.set(e.pageX)}
         onMouseLeave={() => mouseX.set(Infinity)}
-        className="flex h-[58px] max-w-full flex-nowrap items-end gap-1.5 rounded-2xl border bg-[#0B1018]/90 px-2.5 pb-2 pt-1.5 backdrop-blur-xl transition-all duration-700 lg:gap-2 lg:px-3"
+        className="flex h-[64px] max-w-full flex-nowrap items-end gap-1.5 rounded-2xl border bg-[#0B1018]/90 px-3 pb-2.5 pt-2 backdrop-blur-xl transition-all duration-700 lg:gap-2 lg:px-3.5"
         style={{
           borderColor: `${activeProject.brandColor}55`,
           boxShadow: `0 18px 48px rgba(0,0,0,0.68), 0 0 28px ${activeProject.brandColor}1f`,
@@ -196,7 +197,7 @@ export function ProjectDock({
 
         {/* Divider */}
         <span
-          className="mx-0.5 mb-1.5 h-7 w-px shrink-0 bg-white/12"
+          className="mx-0.5 mb-2 h-7 w-px shrink-0 bg-white/12"
           aria-hidden="true"
         />
 
@@ -209,7 +210,7 @@ export function ProjectDock({
               animate={{ opacity: 1, width: 'auto' }}
               exit={{ opacity: 0, width: 0 }}
               transition={{ duration: 0.24, ease: 'easeOut' }}
-              className="flex items-end gap-1.5 overflow-visible lg:gap-1.5"
+              className="flex items-end gap-1.5 overflow-visible"
             >
               {extraProjects.map((project) => (
                 <DockItem
@@ -231,20 +232,22 @@ export function ProjectDock({
           aria-expanded={showExtras}
           aria-label={
             showExtras
-              ? 'Collapse extra projects'
-              : `Show ${extraProjects.length} more shipped products`
+              ? t.stage.less
+              : `+${extraProjects.length} ${t.stage.more}`
           }
-          className="group relative flex h-[38px] shrink-0 items-center gap-1 rounded-xl border border-white/15 bg-white/[0.06] px-2.5 font-mono text-[10px] font-semibold text-slate-200 transition-all hover:border-white/30 hover:bg-white/[0.12] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="group relative flex h-[44px] shrink-0 items-center gap-1 rounded-xl border border-white/15 bg-white/[0.06] px-3 font-mono text-[11px] font-semibold text-slate-200 transition-all hover:border-white/30 hover:bg-white/[0.12] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           {showExtras ? (
             <>
-              <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="hidden sm:inline">Less</span>
+              <CollapseIcon className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">{t.stage.less}</span>
             </>
           ) : (
             <>
-              <Plus className="h-3 w-3 text-slate-300" aria-hidden="true" />
-              <span>{extraProjects.length} More</span>
+              <Plus className="h-3.5 w-3.5 text-slate-300" aria-hidden="true" />
+              <span>
+                {extraProjects.length} {t.stage.more}
+              </span>
             </>
           )}
         </button>
