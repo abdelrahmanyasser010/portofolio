@@ -1767,6 +1767,7 @@
         inset 0 1px 1px rgba(255, 255, 255, 0.28);
       pointer-events: auto;
       will-change: transform;
+      transform-style: preserve-3d;
     }
     .story-phone-viewport {
       position: relative;
@@ -1775,6 +1776,79 @@
       overflow: hidden;
       background: #101614;
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: translateZ(1px);
+    }
+    /* Brushed Titanium Backplate revealed mid-3D flip on Desktop */
+    .story-phone-back {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.12), transparent 46%),
+        radial-gradient(circle at 75% 80%, var(--story-halo-a, rgba(40, 95, 80, 0.28)), transparent 55%),
+        linear-gradient(155deg, #353f3c 0%, #1a221f 48%, #26302d 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.24), inset 0 -10px 24px rgba(0, 0, 0, 0.35);
+      transform: rotateY(180deg) translateZ(1px);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .story-cam-island {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #252e2b, #121816);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      place-items: center;
+      padding: 6px;
+      gap: 4px;
+    }
+    .story-lens {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #3b4f6b 0%, #101722 45%, #050709 100%);
+      border: 2px solid #48534f;
+      box-shadow: inset 0 0 4px rgba(125, 211, 252, 0.35), 0 2px 4px rgba(0, 0, 0, 0.6);
+    }
+    .story-lens-flash {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fef3c7 0%, #d4b878 70%, #5c4e2d 100%);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .story-back-mark {
+      font: 800 34px/1 var(--display);
+      letter-spacing: -0.09em;
+      color: rgba(255, 254, 250, 0.22);
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+    }
+    .story-back-mark em {
+      font-style: normal;
+      color: var(--story-accent, var(--orange));
+      opacity: 0.72;
+    }
+    .story-back-sub {
+      margin-top: 8px;
+      font: 500 8px/1 var(--mono);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 254, 250, 0.28);
     }
     .story-phone-notch {
       position: absolute;
@@ -2053,16 +2127,25 @@
         overflow: hidden;
       }
       .story-stage .project .visual { display: none !important }
-      .story-stage .project .project-copy { padding: 18px 16px 20px }
+      .story-stage .project .project-copy { padding: 14px 15px 16px }
+      .story-stage .project .project-top { font-size: 8.5px; gap: 8px; flex-wrap: wrap }
+      .story-stage .project .project-copy h3 { margin: 8px 0 6px; font-size: 20px; line-height: 1.15; letter-spacing: -.035em }
+      .story-stage .project .impact-badge { margin-bottom: 7px; padding: 3px 8px; font-size: 9px }
+      .story-stage .project .project-copy p { margin-bottom: 10px; font-size: 12px; line-height: 1.55 }
+      /* Keep card compact so Phone + Summary + Case Study CTA fit in ONE mobile screen; full architecture lives inside Read Case Study */
+      .story-stage .project .fact { display: none }
+      .story-stage .project .tags { gap: 4px; margin-bottom: 11px }
+      .story-stage .project .tag { padding: 3px 7px; font-size: 8px }
+      .story-stage .project .project-links { gap: 8px 14px }
+      .story-stage .project .btn-case-study { min-height: 36px; font-size: 11.5px }
       .page-view[data-page="projects"] .container { width: calc(100% - 28px) }
-      .page-view[data-page="projects"] .project-top { gap: 8px; flex-wrap: wrap }
 
       .m-phone-stage {
         position: relative;
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding: 20px 14px 16px;
+        padding: 13px 12px 11px;
         background: radial-gradient(circle at 50% 48%, var(--m-halo-a, rgba(40,95,80,0.20)), var(--m-halo-b, rgba(223,109,77,0.06)) 60%, #f4f1e8 100%);
         border-bottom: 1px solid #e6e3d9;
         overflow: hidden;
@@ -2073,12 +2156,12 @@
         position: absolute;
         left: 50%;
         top: 50%;
-        width: 260px;
-        height: 260px;
+        width: 224px;
+        height: 224px;
         transform: translate(-50%, -50%);
         border-radius: 50%;
         border: 1px solid var(--m-ring, rgba(40,95,80,0.18));
-        box-shadow: 0 0 0 22px rgba(40,95,80,0.03);
+        box-shadow: 0 0 0 18px rgba(40,95,80,0.03);
         pointer-events: none;
       }
       .m-chips-row {
@@ -2088,23 +2171,23 @@
         flex-wrap: wrap;
         justify-content: center;
         gap: 6px;
-        margin-bottom: 14px;
+        margin-bottom: 10px;
       }
       .m-chip {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        padding: 5px 10px;
+        gap: 5px;
+        padding: 4px 9px;
         border: 1px solid #d7d5cb;
         border-radius: 999px;
         background: rgba(255, 254, 250, 0.95);
         color: var(--ink);
-        font: 600 9.5px/1.2 var(--mono);
-        box-shadow: 0 6px 16px rgba(24, 35, 32, 0.08);
+        font: 600 8.5px/1.2 var(--mono);
+        box-shadow: 0 5px 14px rgba(24, 35, 32, 0.08);
       }
       .m-chip i {
-        width: 6px;
-        height: 6px;
+        width: 5.5px;
+        height: 5.5px;
         border-radius: 50%;
         background: var(--m-accent, var(--orange));
         display: inline-block;
@@ -2119,14 +2202,14 @@
         gap: 14px;
       }
       .m-phone-btn {
-        width: 38px;
-        height: 38px;
+        width: 36px;
+        height: 36px;
         flex: none;
         border: 1px solid #d5d3c9;
         border-radius: 50%;
         background: rgba(255, 254, 250, 0.94);
         color: var(--ink);
-        font-size: 18px;
+        font-size: 17px;
         line-height: 1;
         display: grid;
         place-items: center;
@@ -2137,12 +2220,12 @@
       .m-phone-btn:active { transform: scale(0.93); background: var(--ink); color: #fffefa }
       .m-phone-shell {
         position: relative;
-        width: 184px;
+        width: 142px;
         aspect-ratio: 9 / 19.1;
-        padding: 5px;
-        border-radius: 28px;
+        padding: 4px;
+        border-radius: 23px;
         background: linear-gradient(145deg, #3c4743 0%, #161d1b 45%, #2a3430 100%);
-        box-shadow: 0 22px 44px rgba(20, 31, 27, 0.28), 0 6px 14px rgba(20, 31, 27, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.26);
+        box-shadow: 0 18px 36px rgba(20, 31, 27, 0.26), 0 5px 12px rgba(20, 31, 27, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.26);
         will-change: transform;
         touch-action: pan-y;
       }
@@ -2150,17 +2233,17 @@
         position: relative;
         width: 100%;
         height: 100%;
-        border-radius: 23px;
+        border-radius: 19px;
         overflow: hidden;
         background: #101614;
       }
       .m-phone-notch {
         position: absolute;
         left: 50%;
-        top: 7px;
+        top: 6px;
         transform: translateX(-50%);
-        width: 48px;
-        height: 12px;
+        width: 38px;
+        height: 10px;
         border-radius: 999px;
         background: #0a0e0d;
         z-index: 4;
@@ -2168,10 +2251,10 @@
       .m-phone-bar {
         position: absolute;
         left: 50%;
-        bottom: 6px;
+        bottom: 5px;
         transform: translateX(-50%);
-        width: 56px;
-        height: 3px;
+        width: 44px;
+        height: 2.5px;
         border-radius: 999px;
         background: rgba(255, 255, 255, 0.55);
         z-index: 4;
@@ -2187,15 +2270,15 @@
       .m-phone-foot {
         position: relative;
         z-index: 2;
-        margin-top: 12px;
+        margin-top: 9px;
         display: inline-flex;
         align-items: center;
-        gap: 10px;
-        padding: 5px 12px;
+        gap: 9px;
+        padding: 4px 10px;
         border: 1px solid #d7d5cb;
         border-radius: 999px;
         background: rgba(255, 254, 250, 0.94);
-        font: 600 9.5px/1 var(--mono);
+        font: 600 8.5px/1 var(--mono);
         color: var(--ink);
       }
       .m-dots { display: inline-flex; gap: 6px; align-items: center }
@@ -2296,6 +2379,16 @@
                   <div class="story-slide" data-story-slide="5"><img src="assets/work/myfanni-ui-1.webp" alt="My Fanni home services preview"></div>
                   <div class="story-slide" data-story-slide="6"><img src="assets/work/gear-ui-rider-map.webp" alt="Gear ride-hailing preview"></div>
                   <div class="story-phone-bar" aria-hidden="true"></div>
+                </div>
+                <div class="story-phone-back" aria-hidden="true">
+                  <div class="story-cam-island">
+                    <span class="story-lens"></span>
+                    <span class="story-lens-flash"></span>
+                    <span class="story-lens"></span>
+                    <span class="story-lens"></span>
+                  </div>
+                  <div class="story-back-mark">AY<em>.</em></div>
+                  <div class="story-back-sub">FLUTTER · MOBILE</div>
                 </div>
               </div>
               <div class="story-phone-hud" aria-label="Switch preview screens">
@@ -3035,13 +3128,16 @@
           const stageWidth=stage.clientWidth||1100;
           const maxShift=Math.min(285,Math.max(185,stageWidth*0.245));
           const tx=side*maxShift;
-          const ty=reducedMotion?0:(-10*midFlight);
-          const rz=reducedMotion?0:(side*-3.2+(endSide-startSide)*2.2*midFlight);
-          const ry=reducedMotion?0:((endSide-startSide)*11*midFlight);
-          const sc=reducedMotion?1:(1-0.045*midFlight);
+          const ty=reducedMotion?0:(-14*midFlight);
+          const rz=reducedMotion?0:(side*-3.2+(endSide-startSide)*2.4*midFlight);
+          const sc=reducedMotion?1:(1-0.055*midFlight);
+          // Full 360-degree 3D flip on the phone shell mid-transition so the titanium AY. backplate flashes briefly while the screen swaps seamlessly behind it!
+          const flipDeg=reducedMotion?0:((endSide-startSide)*180*eased);
 
-          if(phoneShell)phoneShell.style.transform="";
-          rig.style.transform=`translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotateZ(${rz.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+          rig.style.transform=`translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotateZ(${rz.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+          if(phoneShell){
+            phoneShell.style.transform=`rotateY(${flipDeg.toFixed(1)}deg)`;
+          }
           if(!reducedMotion){
             chipA.style.transform=`translate3d(0, ${(-7*midFlight).toFixed(1)}px, 16px)`;
             chipB.style.transform=`translate3d(0, ${(7*midFlight).toFixed(1)}px, 16px)`;
