@@ -1678,86 +1678,268 @@
     }
 
     /* =====================================================================
-       v1 Projects — Editorial Scroll-Driven Phone Showcase (Yalla-inspired)
-       Active on desktop (>= 960px); mobile keeps crisp inline cards.
+       v1 Projects — Editorial Scroll-Driven Phone Showcase (Desktop + Mobile)
+       Desktop (>= 960px): full Left <-> Right 3D zig-zag glide across chapters.
+       Mobile / Narrow (< 960px): sleek compact sticky phone stage at top with
+       live 3D scroll tilt, pure UI screen swaps, morphing halo & floating chips.
        ===================================================================== */
-    .story-sticky-track { display: none }
+    .story-stage { position: relative; margin-top: 8px }
+    .story-sticky-track {
+      display: block;
+      position: absolute;
+      inset: 0;
+      z-index: 9;
+      pointer-events: none;
+    }
+    .story-sticky-layer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: sticky;
+      pointer-events: none;
+      perspective: 1400px;
+    }
+    .story-phone-rig {
+      position: relative;
+      display: grid;
+      align-items: center;
+      justify-items: center;
+      will-change: transform;
+      transform-style: preserve-3d;
+    }
+    .story-halo {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 42% 38%, var(--story-halo-a, rgba(40, 95, 80, 0.22)), var(--story-halo-b, rgba(223, 109, 77, 0.08)) 58%, transparent 74%);
+      border: 1px solid var(--story-ring, rgba(40, 95, 80, 0.18));
+      box-shadow: 0 0 0 22px rgba(40, 95, 80, 0.03), 0 0 0 46px rgba(40, 95, 80, 0.02);
+      transition: background 0.55s ease, border-color 0.55s ease;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .story-phone-shadow {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(20, 31, 27, 0.34), transparent 72%);
+      filter: blur(10px);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .story-phone-shell {
+      position: relative;
+      aspect-ratio: 9 / 19.1;
+      background: linear-gradient(145deg, #3c4743 0%, #161d1b 45%, #2a3430 100%);
+      box-shadow:
+        0 24px 50px rgba(20, 31, 27, 0.28),
+        0 6px 16px rgba(20, 31, 27, 0.14),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28);
+      pointer-events: auto;
+      will-change: transform;
+    }
+    .story-phone-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #101614;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    .story-phone-notch {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: #0a0e0d;
+      z-index: 5;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+    .story-phone-sheen {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 26%, transparent 48%);
+    }
+    .story-phone-bar {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.55);
+      z-index: 5;
+      pointer-events: none;
+    }
+    .story-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateY(14px) scale(1.03);
+      transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      background: #0e1412;
+    }
+    .story-slide.is-active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      z-index: 2;
+    }
+    .story-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .story-slide[data-fit="contain"] img {
+      object-fit: contain;
+      object-position: center;
+      padding: 20px 6px 14px;
+    }
+    .story-chips-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      pointer-events: none;
+    }
+    .story-chip {
+      position: relative;
+      z-index: 7;
+      padding: 6px 10px;
+      border: 1px solid #d7d5cb;
+      border-radius: 999px;
+      background: rgba(255, 254, 250, 0.96);
+      color: var(--ink);
+      font: 600 9.5px/1.2 var(--mono);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(24, 35, 32, 0.10);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      will-change: transform;
+      transition: border-color 0.35s ease;
+    }
+    .story-chip i {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: var(--story-accent, var(--orange));
+      display: inline-block;
+      flex: none;
+    }
+    .story-phone-hud {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 11px;
+      border: 1px solid #d7d5cb;
+      border-radius: 999px;
+      background: rgba(255, 254, 250, 0.96);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 24px rgba(24, 35, 32, 0.09);
+      pointer-events: auto;
+    }
+    .story-hud-label {
+      font: 600 9.5px/1 var(--mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .story-hud-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .story-hud-dot {
+      width: 7px;
+      height: 7px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: #c7cdc5;
+      cursor: pointer;
+      transition: width 0.22s ease, background 0.22s ease;
+    }
+    .story-hud-dot.is-active {
+      width: 18px;
+      background: var(--story-accent, var(--green));
+    }
+    .story-hud-arrow {
+      width: 22px;
+      height: 22px;
+      border: 1px solid #d7d5cb;
+      border-radius: 50%;
+      background: #fffefa;
+      color: var(--ink);
+      font-size: 11px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+    }
+    .story-hud-arrow:hover {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #fffefa;
+    }
+    .story-rail {
+      display: flex;
+      pointer-events: auto;
+      z-index: 8;
+    }
+    .story-rail-btn {
+      width: 26px;
+      height: 26px;
+      border: 1px solid #d7d5cb;
+      border-radius: 50%;
+      background: rgba(255, 254, 250, 0.92);
+      color: #6b766f;
+      font: 600 9px/1 var(--mono);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .story-rail-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .story-rail-btn.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fffefa;
+      transform: scale(1.1);
+    }
+
+    /* Desktop (>= 960px): Full Left <-> Right Editorial Glide */
     @media (min-width: 960px) {
-      .story-stage { position: relative; margin-top: 8px }
-      .story-sticky-track {
-        display: block;
-        position: absolute;
-        inset: 0;
-        z-index: 6;
-        pointer-events: none;
-      }
       .story-sticky-layer {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        position: sticky;
         top: calc(var(--header-height) + 8px);
         height: calc(100vh - var(--header-height) - 16px);
         min-height: 490px;
         max-height: 620px;
-        pointer-events: none;
-        perspective: 1400px;
       }
       .story-phone-rig {
-        position: relative;
         width: 240px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        will-change: transform;
-        transform-style: preserve-3d;
+        grid-template-columns: 1fr;
+        grid-template-areas: "chips" "phone" "hud";
       }
-      .story-halo {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        width: 332px;
-        height: 332px;
-        transform: translate(-50%, -50%);
-        border-radius: 50%;
-        background: radial-gradient(circle at 42% 38%, var(--story-halo-a, rgba(40, 95, 80, 0.22)), var(--story-halo-b, rgba(223, 109, 77, 0.08)) 58%, transparent 74%);
-        border: 1px solid var(--story-ring, rgba(40, 95, 80, 0.18));
-        box-shadow: 0 0 0 24px rgba(40, 95, 80, 0.03), 0 0 0 50px rgba(40, 95, 80, 0.02);
-        transition: background 0.55s ease, border-color 0.55s ease;
-        z-index: -1;
-      }
-      .story-phone-shadow {
-        position: absolute;
-        left: 50%;
-        bottom: 36px;
-        width: 186px;
-        height: 22px;
-        transform: translateX(-50%);
-        border-radius: 50%;
-        background: radial-gradient(ellipse at center, rgba(20, 31, 27, 0.34), transparent 72%);
-        filter: blur(10px);
-        z-index: -1;
-      }
+      .story-chips-bar { grid-area: chips; margin-bottom: 11px; flex-wrap: nowrap }
       .story-phone-shell {
-        position: relative;
+        grid-area: phone;
         width: 218px;
-        aspect-ratio: 9 / 19.1;
         padding: 6px;
         border-radius: 32px;
-        background: linear-gradient(145deg, #3c4743 0%, #161d1b 45%, #2a3430 100%);
-        box-shadow:
-          0 26px 54px rgba(20, 31, 27, 0.28),
-          0 8px 18px rgba(20, 31, 27, 0.14),
-          inset 0 1px 1px rgba(255, 255, 255, 0.28);
-        pointer-events: auto;
       }
       .story-phone-shell::before {
         content: "";
         position: absolute;
         right: -3px;
-        top: 112px;
+        top: 100px;
         width: 3px;
-        height: 54px;
+        height: 48px;
         border-radius: 0 2px 2px 0;
         background: linear-gradient(180deg, #525f5a, #1d2623);
       }
@@ -1765,221 +1947,30 @@
         content: "";
         position: absolute;
         right: -3px;
-        top: 178px;
+        top: 158px;
         width: 3px;
-        height: 32px;
+        height: 28px;
         border-radius: 0 2px 2px 0;
         background: linear-gradient(180deg, #525f5a, #1d2623);
       }
-      .story-phone-viewport {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        border-radius: 29px;
-        overflow: hidden;
-        background: #101614;
-        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-      }
-      .story-phone-notch {
-        position: absolute;
-        left: 50%;
-        top: 9px;
-        transform: translateX(-50%);
-        width: 64px;
-        height: 16px;
-        border-radius: 999px;
-        background: #0a0e0d;
-        z-index: 5;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
-      }
-      .story-phone-sheen {
-        position: absolute;
-        inset: 0;
-        z-index: 4;
-        pointer-events: none;
-        background: linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 26%, transparent 48%);
-      }
-      .story-phone-bar {
-        position: absolute;
-        left: 50%;
-        bottom: 7px;
-        transform: translateX(-50%);
-        width: 78px;
-        height: 3.5px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.55);
-        z-index: 5;
-        pointer-events: none;
-      }
-      .story-slide {
-        position: absolute;
-        inset: 0;
-        opacity: 0;
-        transform: translateY(16px) scale(1.03);
-        transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
-        background: #0e1412;
-      }
-      .story-slide.is-active {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        z-index: 2;
-      }
-      .story-slide img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: top center;
-        display: block;
-      }
-      .story-slide[data-fit="contain"] img {
-        object-fit: contain;
-        object-position: center;
-        padding: 26px 8px 18px;
-      }
-      /* Floating Editorial Parallax Chips — framed cleanly above phone (zero screen/card overlap) */
-      .story-chips-bar {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        margin-bottom: 11px;
-        flex-wrap: nowrap;
-        pointer-events: none;
-      }
-      .story-chip {
-        position: relative;
-        z-index: 7;
-        padding: 6px 11px;
-        border: 1px solid #d7d5cb;
-        border-radius: 999px;
-        background: rgba(255, 254, 250, 0.96);
-        color: var(--ink);
-        font: 600 9.5px/1.2 var(--mono);
-        letter-spacing: 0.025em;
-        white-space: nowrap;
-        box-shadow: 0 10px 24px rgba(24, 35, 32, 0.10);
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        will-change: transform;
-        transition: border-color 0.35s ease;
-      }
-      .story-chip i {
-        width: 6.5px;
-        height: 6.5px;
-        border-radius: 50%;
-        background: var(--story-accent, var(--orange));
-        display: inline-block;
-        flex: none;
-      }
-
-      /* Tighter top spacing on desktop Projects so full phone + HUD fit immediately above fold */
-      .page-view[data-page="projects"] .work-section { padding-top: 28px }
-      .page-view[data-page="projects"] .section-heading { margin-bottom: 18px; padding-bottom: 14px }
-      .page-view[data-page="projects"] .projects-subhead { margin-bottom: 4px }
-
-      /* Interactive Mini Controls below Phone */
-      .story-phone-hud {
-        margin-top: 14px;
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 6px 12px;
-        border: 1px solid #d7d5cb;
-        border-radius: 999px;
-        background: rgba(255, 254, 250, 0.94);
-        backdrop-filter: blur(10px);
-        box-shadow: 0 10px 24px rgba(24, 35, 32, 0.09);
-        pointer-events: auto;
-      }
-      .story-hud-label {
-        font: 600 9.5px/1 var(--mono);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--ink);
-        white-space: nowrap;
-      }
-      .story-hud-dots {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-      }
-      .story-hud-dot {
-        width: 7px;
-        height: 7px;
-        padding: 0;
-        border: 0;
-        border-radius: 999px;
-        background: #c7cdc5;
-        cursor: pointer;
-        transition: width 0.22s ease, background 0.22s ease;
-      }
-      .story-hud-dot.is-active {
-        width: 20px;
-        background: var(--story-accent, var(--green));
-      }
-      .story-hud-arrow {
-        width: 22px;
-        height: 22px;
-        border: 1px solid #d7d5cb;
-        border-radius: 50%;
-        background: #fffefa;
-        color: var(--ink);
-        font-size: 11px;
-        line-height: 1;
-        display: grid;
-        place-items: center;
-        cursor: pointer;
-        transition: border-color 0.2s, background 0.2s, color 0.2s;
-      }
-      .story-hud-arrow:hover {
-        border-color: var(--ink);
-        background: var(--ink);
-        color: #fffefa;
-      }
-
-      /* Vertical Chapter Jump Rail */
+      .story-phone-viewport { border-radius: 26px }
+      .story-phone-notch { top: 8px; width: 58px; height: 14px }
+      .story-phone-bar { bottom: 6px; width: 70px; height: 3.5px }
+      .story-phone-hud { grid-area: hud; margin-top: 13px }
+      .story-halo { left: 50%; top: 50%; width: 332px; height: 332px; transform: translate(-50%, -50%) }
+      .story-phone-shadow { left: 50%; bottom: 36px; width: 186px; height: 22px; transform: translateX(-50%) }
       .story-rail {
         position: absolute;
         right: -28px;
         top: 50%;
         transform: translateY(-50%);
-        display: flex;
         flex-direction: column;
         gap: 8px;
-        pointer-events: auto;
-        z-index: 8;
       }
-      .story-rail-btn {
-        width: 26px;
-        height: 26px;
-        border: 1px solid #d7d5cb;
-        border-radius: 50%;
-        background: rgba(255, 254, 250, 0.9);
-        color: #6b766f;
-        font: 600 9px/1 var(--mono);
-        display: grid;
-        place-items: center;
-        cursor: pointer;
-        transition: all 0.2s ease;
-      }
-      .story-rail-btn:hover {
-        border-color: var(--ink);
-        color: var(--ink);
-      }
-      .story-rail-btn.is-active {
-        background: var(--ink);
-        border-color: var(--ink);
-        color: #fffefa;
-        transform: scale(1.12);
-      }
-
-      /* Transform the 7 desktop project rows into clean alternating story chapters */
-      .story-stage .work-list {
-        position: relative;
-        z-index: 2;
-        gap: 0;
-      }
+      .page-view[data-page="projects"] .work-section { padding-top: 28px }
+      .page-view[data-page="projects"] .section-heading { margin-bottom: 18px; padding-bottom: 14px }
+      .page-view[data-page="projects"] .projects-subhead { margin-bottom: 4px }
+      .story-stage .work-list { position: relative; z-index: 2; gap: 0 }
       .story-stage .project {
         min-height: 82vh;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1991,17 +1982,8 @@
         overflow: visible;
         padding-block: 48px;
       }
-      .story-stage .project:hover {
-        transform: none;
-        box-shadow: none;
-      }
-      /* Keep the visual column as a clean transparent stage for the gliding phone */
-      .story-stage .project .visual {
-        visibility: hidden;
-        pointer-events: none;
-        min-height: 420px;
-      }
-      /* Elevate each copy card into an editorial floating slab */
+      .story-stage .project:hover { transform: none; box-shadow: none }
+      .story-stage .project .visual { visibility: hidden; pointer-events: none; min-height: 420px }
       .story-stage .project .project-copy {
         position: relative;
         z-index: 7;
@@ -2019,15 +2001,123 @@
         border-color: var(--story-accent, #285f50);
         box-shadow: 0 24px 56px rgba(24, 35, 32, 0.11);
       }
-      .story-stage .project .project-top::before {
-        content: attr(data-chapter);
-        margin-right: 10px;
-        color: var(--orange);
-        font-weight: 700;
-      }
       @media (max-width: 1260px) {
         .story-rail { right: 4px }
       }
+    }
+
+    /* Mobile & Narrow Windows (< 960px): Same Sleek Phone + Live 3D Scroll Motion! */
+    @media (max-width: 959px) {
+      .story-stage { padding-top: 262px; padding-bottom: 16px }
+      .story-sticky-layer {
+        top: 66px;
+        height: auto;
+        width: calc(100% + 28px);
+        margin-inline: -14px;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 10px 14px 10px;
+        background: #fbfaf6;
+        border-bottom: 1px solid #e2dfd5;
+        box-shadow: 0 12px 26px rgba(24, 35, 32, 0.08);
+        overflow: hidden;
+      }
+      .story-phone-rig {
+        width: min(100%, 420px);
+        grid-template-columns: 98px minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        grid-template-areas:
+          "phone chips"
+          "phone hud";
+        column-gap: 12px;
+        row-gap: 10px;
+        align-items: center;
+        justify-items: start;
+        padding: 2px 2px 0;
+      }
+      .story-halo {
+        left: 52px;
+        top: 50%;
+        width: 158px;
+        height: 158px;
+        transform: translate(-50%, -50%);
+      }
+      .story-phone-shadow {
+        left: 52px;
+        bottom: -4px;
+        width: 82px;
+        height: 12px;
+        transform: translateX(-50%);
+      }
+      .story-phone-shell {
+        grid-area: phone;
+        width: 92px;
+        padding: 4px;
+        border-radius: 18px;
+        justify-self: center;
+      }
+      .story-phone-viewport { border-radius: 14px }
+      .story-phone-notch { top: 4px; width: 28px; height: 7px }
+      .story-phone-bar { bottom: 4px; width: 32px; height: 2px }
+      .story-chips-bar {
+        grid-area: chips;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        min-width: 0;
+      }
+      .story-chip {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        padding: 5px 9px;
+        font-size: 9px;
+      }
+      .story-phone-hud {
+        grid-area: hud;
+        padding: 4px 7px;
+        gap: 5px;
+        max-width: 100%;
+      }
+      .story-hud-label { font-size: 8px; letter-spacing: 0.03em }
+      .story-hud-arrow { width: 19px; height: 19px; font-size: 10px }
+      .story-hud-dots { gap: 4px }
+      .story-hud-dot { width: 5.5px; height: 5.5px }
+      .story-hud-dot.is-active { width: 13px }
+      .story-rail {
+        margin-top: 9px;
+        flex-direction: row;
+        justify-content: center;
+        gap: 6px;
+      }
+      .story-rail-btn { width: 22px; height: 22px; font-size: 8px }
+
+      /* Hide duplicate static old collages so the live sticky phone IS the visual! */
+      .story-stage .work-list { position: relative; z-index: 2; gap: 22px }
+      .story-stage .project {
+        grid-template-columns: 1fr;
+        border: 1px solid #ddddd4;
+        border-radius: 8px;
+        background: #fffefa;
+        box-shadow: 0 12px 28px rgba(24, 35, 32, 0.06);
+        transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+        scroll-margin-top: 332px;
+      }
+      .story-stage .project.is-story-active {
+        border-color: var(--story-accent, #285f50);
+        box-shadow: 0 18px 36px rgba(24, 35, 32, 0.11);
+      }
+      .story-stage .project .visual { display: none !important }
+      .story-stage .project .project-copy { padding: 18px 16px }
+      .page-view[data-page="projects"] .container { width: calc(100% - 28px) }
+      .page-view[data-page="projects"] .project-top { gap: 8px; flex-wrap: wrap }
+    }
+    @media (max-width: 380px) {
+      .story-phone-rig { grid-template-columns: 94px minmax(0, 1fr); column-gap: 10px }
+      .story-phone-shell { width: 90px }
+      .story-hud-dots { gap: 3px }
     }
     /* Mobile & contrast polish for v1 Projects */
     .project .visual.visual-roadik {
@@ -2036,11 +2126,6 @@
     .project .visual.visual-roadik .visual-label,
     .project .visual.visual-roadik .visual-index {
       color: #f4efe0;
-    }
-    @media (max-width: 760px) {
-      .page-view[data-page="projects"] .container { width: calc(100% - 28px) }
-      .page-view[data-page="projects"] .project-copy { padding: 18px 16px }
-      .page-view[data-page="projects"] .project-top { gap: 8px; flex-wrap: wrap }
     }
     @media (prefers-reduced-motion: reduce) {
       .story-slide, .story-halo, .story-stage .project .project-copy { transition: none !important }
@@ -2635,6 +2720,7 @@
     (function initProjectsPhoneStory(){
       const stage=document.getElementById("v1-phone-story");
       const rig=document.getElementById("story-phone-rig");
+      const phoneShell=rig?rig.querySelector(".story-phone-shell"):null;
       const chipA=document.getElementById("story-chip-a");
       const chipB=document.getElementById("story-chip-b");
       const hudLabel=document.getElementById("story-hud-label");
@@ -2759,8 +2845,9 @@
 
       function computeTargetProgress(){
         const vh=window.innerHeight;
-        const mid=vh*0.52;
-        const centers=chapters.map(el=>{const r=el.getBoundingClientRect();return r.top+r.height*0.5;});
+        const isDesktop=window.innerWidth>=960;
+        const mid=isDesktop?(vh*0.52):(320+(vh-320)*0.34);
+        const centers=chapters.map(el=>{const r=el.getBoundingClientRect();return r.top+r.height*(isDesktop?0.5:0.35);});
         if(centers[0]>=mid)return 0;
         const last=centers.length-1;
         if(centers[last]<=mid)return last;
@@ -2774,28 +2861,46 @@
       }
 
       function renderPose(p){
-        const stageWidth=stage.clientWidth||1100;
-        const maxShift=Math.min(285,Math.max(185,stageWidth*0.245));
+        const isDesktop=window.innerWidth>=960;
         const seg=Math.min(chapters.length-2,Math.max(0,Math.floor(p)));
         const frac=Math.max(0,Math.min(1,p-seg));
-        // Decisive S-curve cross so phone clears incoming card smoothly before meeting it
         const clamped=Math.max(0,Math.min(1,(frac-0.18)/0.64));
         const eased=clamped*clamped*(3-2*clamped);
         const startSide=(seg%2===0)?-1:1;
         const endSide=((seg+1)%2===0)?-1:1;
         const side=startSide+(endSide-startSide)*eased;
-        const midFlight=Math.sin(Math.PI*clamped); // 0 at rest, 1 mid-crossing
+        const midFlight=Math.sin(Math.PI*clamped);
 
-        const tx=side*maxShift;
-        const ty=reducedMotion?0:(-10*midFlight);
-        const rz=reducedMotion?0:(side*-3.2+(endSide-startSide)*2.2*midFlight);
-        const ry=reducedMotion?0:((endSide-startSide)*11*midFlight);
-        const sc=reducedMotion?1:(1-0.045*midFlight);
+        if(isDesktop){
+          const stageWidth=stage.clientWidth||1100;
+          const maxShift=Math.min(285,Math.max(185,stageWidth*0.245));
+          const tx=side*maxShift;
+          const ty=reducedMotion?0:(-10*midFlight);
+          const rz=reducedMotion?0:(side*-3.2+(endSide-startSide)*2.2*midFlight);
+          const ry=reducedMotion?0:((endSide-startSide)*11*midFlight);
+          const sc=reducedMotion?1:(1-0.045*midFlight);
 
-        rig.style.transform=`translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotateZ(${rz.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-        if(!reducedMotion){
-          chipA.style.transform=`translate3d(0, ${(-7*midFlight).toFixed(1)}px, 16px)`;
-          chipB.style.transform=`translate3d(0, ${(7*midFlight).toFixed(1)}px, 16px)`;
+          if(phoneShell)phoneShell.style.transform="";
+          rig.style.transform=`translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotateZ(${rz.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+          if(!reducedMotion){
+            chipA.style.transform=`translate3d(0, ${(-7*midFlight).toFixed(1)}px, 16px)`;
+            chipB.style.transform=`translate3d(0, ${(7*midFlight).toFixed(1)}px, 16px)`;
+          }
+        }else{
+          // Mobile & narrow window: keep rig centered, animate the titanium phone with crisp 3D tilt & micro-sway
+          rig.style.transform="none";
+          if(phoneShell){
+            const mx=reducedMotion?0:(side*6);
+            const my=reducedMotion?0:(-5*midFlight);
+            const mrz=reducedMotion?0:(side*-3.5);
+            const mry=reducedMotion?0:((endSide-startSide)*15*midFlight);
+            const msc=reducedMotion?1:(1-0.04*midFlight);
+            phoneShell.style.transform=`translate3d(${mx.toFixed(1)}px, ${my.toFixed(1)}px, 0) rotateZ(${mrz.toFixed(2)}deg) rotateY(${mry.toFixed(2)}deg) scale(${msc.toFixed(3)})`;
+          }
+          if(!reducedMotion){
+            chipA.style.transform=`translate3d(${(4*midFlight).toFixed(1)}px, ${(-4*midFlight).toFixed(1)}px, 0)`;
+            chipB.style.transform=`translate3d(${(-4*midFlight).toFixed(1)}px, ${(4*midFlight).toFixed(1)}px, 0)`;
+          }
         }
         const nearest=Math.max(0,Math.min(chapters.length-1,Math.round(p)));
         setActiveChapter(nearest);
@@ -2803,11 +2908,11 @@
 
       function tick(){
         const projectsPage=document.getElementById("projects");
-        if(!projectsPage||projectsPage.hidden||window.innerWidth<960){
+        if(!projectsPage||projectsPage.hidden){
           rafId=null;return;
         }
         targetProgress=computeTargetProgress();
-        currProgress=reducedMotion?targetProgress:(currProgress+(targetProgress-currProgress)*0.14);
+        currProgress=reducedMotion?targetProgress:(currProgress+(targetProgress-currProgress)*0.16);
         renderPose(currProgress);
         if(Math.abs(targetProgress-currProgress)>0.0015){
           rafId=requestAnimationFrame(tick);
