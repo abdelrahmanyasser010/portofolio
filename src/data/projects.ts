@@ -423,39 +423,10 @@ export const PROJECTS: Project[] = [
         ],
         screens: [
           {
-            id: 'tog-local-ui-1',
-            src: '/assets/work/tog-local-ui-1.webp',
-            alt: 'TOG Local updated offline POS terminal screen with held invoices',
-            caption: 'TOG Local (طوق المحلي) · 27-table SQLite POS with held invoice queue',
-            naturalWidth: 540,
-            naturalHeight: 1192,
-            fit: 'cover',
-            hotspots: [
-              {
-                id: 'togl-sqlite',
-                label: '27-Table SQLite Atomic Tx',
-                shortTag: 'SQLite Atomic Tx',
-                detail:
-                  'Normalized 27-table local SQLite database guaranteeing atomic sales, held invoices (تعليق 0/5), returns, and zero data loss without internet.',
-                x: 50,
-                y: 20,
-              },
-              {
-                id: 'togl-license',
-                label: 'Offline Licensing & Activation',
-                shortTag: 'License & Auth',
-                detail:
-                  'Local login flow paired with offline license purchase and device activation so stores operate independently of cloud servers.',
-                x: 50,
-                y: 52,
-              },
-            ],
-          },
-          {
             id: 'tog-local-ui-2',
             src: '/assets/work/tog-local-ui-2.webp',
             alt: 'TOG Local offline invoice checkout with 15% VAT breakdown',
-            caption: 'Atomic checkout invoice with live 15% VAT & ZATCA TLV QR',
+            caption: 'Atomic offline checkout invoice with live 15% VAT & ZATCA TLV QR',
             naturalWidth: 540,
             naturalHeight: 1192,
             fit: 'cover',
@@ -508,6 +479,35 @@ export const PROJECTS: Project[] = [
                   'Instant printable statements aggregating opening balances, receipts, payment vouchers, invoices, and returns from local SQLite tables.',
                 x: 50,
                 y: 46,
+              },
+            ],
+          },
+          {
+            id: 'tog-local-ui-1',
+            src: '/assets/work/tog-local-ui-1.webp',
+            alt: 'TOG Local updated offline POS terminal screen with held invoices',
+            caption: 'TOG Local (طوق المحلي) · 27-table SQLite POS with held invoice queue',
+            naturalWidth: 540,
+            naturalHeight: 1192,
+            fit: 'cover',
+            hotspots: [
+              {
+                id: 'togl-sqlite',
+                label: '27-Table SQLite Atomic Tx',
+                shortTag: 'SQLite Atomic Tx',
+                detail:
+                  'Normalized 27-table local SQLite database guaranteeing atomic sales, held invoices (تعليق 0/5), returns, and zero data loss without internet.',
+                x: 50,
+                y: 20,
+              },
+              {
+                id: 'togl-license',
+                label: 'Offline Licensing & Activation',
+                shortTag: 'License & Auth',
+                detail:
+                  'Local login flow paired with offline license purchase and device activation so stores operate independently of cloud servers.',
+                x: 50,
+                y: 52,
               },
             ],
           },

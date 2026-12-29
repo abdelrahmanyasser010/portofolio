@@ -1,5 +1,5 @@
-import { PortfolioApp } from '@/components/PortfolioApp';
+import { PhonePortfolioShell } from '@/components/phone/PhonePortfolioShell';
 
-export default function HomePage() {
-  return <PortfolioApp />;
+export default function Page() {
+  return <PhonePortfolioShell />;
 }
