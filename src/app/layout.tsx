@@ -39,7 +39,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ??
-      'https://abdelrahmanyasserportfolio-git-v3-tog3.vercel.app'
+      'https://abdelrahmanyasser.vercel.app'
   ),
   title: 'Abdelrahman Yasser | Flutter Software Engineer — Cairo',
   description:
