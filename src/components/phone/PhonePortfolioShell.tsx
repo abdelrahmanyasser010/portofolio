@@ -152,6 +152,8 @@ export function MobilePhoneOS() {
       ? `profile-${route.focusContact ? 'contact' : 'main'}`
       : route.view;
 
+  const isProjectView = route.view === 'project';
+
   return (
     <main className="flex h-[100dvh] w-full flex-col overflow-hidden bg-[#080B10] text-slate-100">
       <PhoneStatusBar
@@ -165,10 +167,14 @@ export function MobilePhoneOS() {
         onOpenProfile={() => navigate({ view: 'profile', focusContact: false })}
       />
 
-      {/* Scrollable Screen Body */}
+      {/* Screen Body (Full-height locked for Project View; scrollable for others) */}
       <div
         ref={scrollRef}
-        className="no-scrollbar relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden"
+        className={`no-scrollbar relative min-h-0 flex-1 ${
+          isProjectView
+            ? 'overflow-hidden'
+            : 'overflow-y-auto overflow-x-hidden'
+        }`}
       >
         <AnimatePresence
           mode="wait"
@@ -179,18 +185,18 @@ export function MobilePhoneOS() {
           <motion.div
             key={screenKey}
             initial={
-              route.view === 'project'
-                ? { opacity: 0, scale: 0.95 }
+              isProjectView
+                ? { opacity: 0, scale: 0.96 }
                 : { opacity: 0, y: 6 }
             }
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={
-              route.view === 'project'
-                ? { opacity: 0, scale: 0.97 }
+              isProjectView
+                ? { opacity: 0, scale: 0.98 }
                 : { opacity: 0, y: -4 }
             }
             transition={{ duration: 0.18, ease: 'easeOut' }}
-            className="min-h-full"
+            className={isProjectView ? 'h-full' : 'min-h-full'}
           >
             {route.view === 'home' && (
               <PhoneHomeScreen
@@ -231,43 +237,43 @@ export function MobilePhoneOS() {
         </AnimatePresence>
       </div>
 
-      {/* Fixed 4-Tab Bottom Phone Navigation Bar */}
-      <nav
-        aria-label="Phone Navigation"
-        className="shrink-0 border-t border-white/10 bg-[#0A0E16]/95 px-2 pb-1.5 pt-1 backdrop-blur-xl"
-        style={{ paddingBottom: 'max(0.375rem, env(safe-area-inset-bottom))' }}
-      >
-        <div className="grid grid-cols-4 gap-1">
-          {navTabs.map((tab) => {
-            const Icon = tab.icon;
-            const isActive =
-              route.view === tab.id ||
-              (tab.id === 'apps' && route.view === 'project');
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => {
-                  if (tab.id === 'profile') {
-                    navigate({ view: 'profile', focusContact: false });
-                  } else {
-                    navigate({ view: tab.id });
-                  }
-                }}
-                aria-current={isActive ? 'page' : undefined}
-                className={`flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1 text-[10.5px] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
-                  isActive
-                    ? 'bg-amber-500/18 text-amber-400'
-                    : 'text-slate-400 hover:bg-white/[0.04] hover:text-slate-200'
-                }`}
-              >
-                <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
-                <span className="truncate">{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </nav>
+      {/* Fixed 4-Tab Bottom Phone Navigation Bar (hidden in Project View to prevent stacked bars) */}
+      {!isProjectView && (
+        <nav
+          aria-label="Phone Navigation"
+          className="shrink-0 border-t border-white/10 bg-[#0A0E16]/95 px-2 pb-1.5 pt-1 backdrop-blur-xl"
+          style={{ paddingBottom: 'max(0.375rem, env(safe-area-inset-bottom))' }}
+        >
+          <div className="grid grid-cols-4 gap-1">
+            {navTabs.map((tab) => {
+              const Icon = tab.icon;
+              const isActive = route.view === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => {
+                    if (tab.id === 'profile') {
+                      navigate({ view: 'profile', focusContact: false });
+                    } else {
+                      navigate({ view: tab.id });
+                    }
+                  }}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1 text-[10.5px] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
+                    isActive
+                      ? 'bg-amber-500/18 text-amber-400'
+                      : 'text-slate-400 hover:bg-white/[0.04] hover:text-slate-200'
+                  }`}
+                >
+                  <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+                  <span className="truncate">{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+      )}
     </main>
   );
 }

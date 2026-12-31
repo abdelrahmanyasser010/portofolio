@@ -28,10 +28,14 @@ export function PhoneHomeScreen({
       {/* Compact Hero Identity Widget (10-second clarity without clicking) */}
       <section
         aria-label="Developer Overview"
-        className="relative overflow-hidden rounded-3xl border border-white/12 bg-gradient-to-br from-[#121824] via-[#0E131D] to-[#0A0E16] p-3.5 shadow-[0_14px_36px_rgba(0,0,0,0.45)]"
+        className="relative overflow-hidden rounded-3xl border border-amber-400/20 bg-gradient-to-br from-[#171310] via-[#101218] to-[#0A0D13] p-3.5 shadow-[0_14px_36px_rgba(0,0,0,0.5)]"
       >
         <div
-          className="pointer-events-none absolute -end-10 -top-10 h-32 w-32 rounded-full bg-amber-500/15 blur-2xl"
+          className="pointer-events-none absolute -end-10 -top-10 h-36 w-36 rounded-full bg-amber-500/[0.16] blur-2xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-400/30 to-transparent"
           aria-hidden="true"
         />
 
@@ -70,16 +74,16 @@ export function PhoneHomeScreen({
         </p>
 
         {/* Verified 3-Metric Strip */}
-        <div className="relative mt-3 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10">
+        <div className="relative mt-3 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-amber-400/15 bg-amber-400/[0.12]">
           {t.home.stats.map((stat) => (
-            <div key={stat.label} className="bg-[#0B1019] px-2 py-2 text-center">
+            <div key={stat.label} className="bg-[#0D0F14] px-2 py-2 text-center">
               <p
                 dir="ltr"
                 className="font-display text-sm font-extrabold leading-none text-amber-400"
               >
                 {stat.value}
               </p>
-              <p className="mt-1 truncate text-[10px] font-medium text-slate-300">
+              <p className="mt-1 truncate text-[10px] font-medium text-stone-300">
                 {stat.label}
               </p>
             </div>
