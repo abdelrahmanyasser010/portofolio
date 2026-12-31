@@ -61,6 +61,16 @@ export function PortfolioApp() {
       : undefined;
   const activeScreens = activeStageView ? activeStageView.screens : project.screens;
 
+  // Resolve selected hotspot against the current language's screens so toggling AR/EN updates live
+  const resolvedActiveHotspot = useMemo(() => {
+    if (!activeHotspot) return null;
+    for (const scr of activeScreens) {
+      const match = scr.hotspots.find((h) => h.id === activeHotspot.id);
+      if (match) return match;
+    }
+    return activeHotspot;
+  }, [activeHotspot, activeScreens]);
+
   // Read shareable project link (#app/roadik, #project=roadik, or ?project=roadik) on mount
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -405,7 +415,7 @@ export function PortfolioApp() {
                 }}
                 onOpenGrid={() => setGridModalOpen(true)}
                 onExpandDetails={() => setDetailsOpen(true)}
-                activeHotspot={activeHotspot}
+                activeHotspot={resolvedActiveHotspot}
                 onSelectHotspot={setActiveHotspot}
               />
             </div>
@@ -454,7 +464,7 @@ export function PortfolioApp() {
         open={detailsOpen}
         onOpenChange={setDetailsOpen}
         project={project}
-        activeHotspot={activeHotspot}
+        activeHotspot={resolvedActiveHotspot}
       />
 
       {/* Mobile 100dvh Immersive App Mode with Vaul Snap Sheet */}
@@ -479,7 +489,7 @@ export function PortfolioApp() {
             return !prev;
           });
         }}
-        activeHotspot={activeHotspot}
+        activeHotspot={resolvedActiveHotspot}
         onSelectHotspot={setActiveHotspot}
       />
     </div>

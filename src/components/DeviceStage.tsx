@@ -668,7 +668,12 @@ export function DeviceStage({
                                     >
                                       {idx + 1}
                                     </span>
-                                    <span className="pointer-events-none absolute left-1/2 top-full mt-0.5 hidden -translate-x-1/2 whitespace-nowrap rounded-md border border-white/15 bg-[#080B10]/95 px-2 py-0.5 font-mono text-[9px] font-medium text-white shadow-xl group-hover:block">
+                                    <span
+                                      dir="auto"
+                                      className={`pointer-events-none absolute left-1/2 top-full mt-0.5 hidden -translate-x-1/2 whitespace-nowrap rounded-md border border-white/15 bg-[#080B10]/95 px-2 py-0.5 text-[9.5px] font-medium text-white shadow-xl group-hover:block ${
+                                        lang === 'ar' ? 'font-sans' : 'font-mono'
+                                      }`}
+                                    >
                                       {spot.shortTag}
                                     </span>
                                   </button>
@@ -793,7 +798,9 @@ export function DeviceStage({
             <div className="flex flex-wrap items-center gap-2">
               <span
                 dir="auto"
-                className="font-mono text-[10.5px] font-semibold uppercase tracking-wider transition-colors duration-700"
+                className={`text-[10.5px] font-semibold tracking-wider transition-colors duration-700 ${
+                  lang === 'ar' ? 'font-sans' : 'font-mono uppercase'
+                }`}
                 style={{ color: project.brandColor }}
               >
                 {xRay && activeHotspot
@@ -882,7 +889,9 @@ export function DeviceStage({
                   key={spot.id}
                   type="button"
                   onClick={() => onSelectHotspot(selected ? null : spot)}
-                  className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-[10.5px] transition-all ${
+                  className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[10.5px] transition-all ${
+                    lang === 'ar' ? 'font-sans' : 'font-mono'
+                  } ${
                     selected
                       ? 'border-white/40 font-semibold'
                       : 'border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/25 hover:text-white'
@@ -893,8 +902,8 @@ export function DeviceStage({
                       : undefined
                   }
                 >
-                  <span>#{idx + 1}</span>
-                  <span>{spot.shortTag}</span>
+                  <span dir="ltr">#{idx + 1}</span>
+                  <span dir="auto">{spot.shortTag}</span>
                 </button>
               );
             })}

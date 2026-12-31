@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   Briefcase,
   Globe,
@@ -22,6 +22,8 @@ export function Navbar({ accentColor }: NavbarProps) {
   const { lang, toggleLang } = useLanguage();
   const t = UI_TEXT[lang];
   const [activeHref, setActiveHref] = useState('#stage');
+  const [hiddenAfterStage, setHiddenAfterStage] = useState(false);
+  const lastScrollYRef = useRef(0);
   const contrastText = getContrastTextColor(accentColor);
 
   const navItems = [
@@ -42,7 +44,8 @@ export function Navbar({ accentColor }: NavbarProps) {
   React.useEffect(() => {
     const ids = ['stage', 'projects', 'experience', 'skills', 'contact'];
     const handleScroll = () => {
-      const scrollY = window.scrollY + 180;
+      const currentY = window.scrollY;
+      const scrollY = currentY + 180;
       let current = 'stage';
       for (const id of ids) {
         const el = document.getElementById(id);
@@ -51,12 +54,27 @@ export function Navbar({ accentColor }: NavbarProps) {
         }
       }
       if (
-        window.innerHeight + window.scrollY >=
+        window.innerHeight + currentY >=
         document.documentElement.scrollHeight - 24
       ) {
         current = 'contact';
       }
       setActiveHref(`#${current}`);
+
+      // On desktop, auto-hide the floating navbar while scrolling down past #stage
+      // and smoothly reveal it on scroll-up or when returning to #stage.
+      const stageEl = document.getElementById('stage');
+      const hideAfter = stageEl
+        ? stageEl.offsetTop + stageEl.offsetHeight - 120
+        : 620;
+      if (currentY <= hideAfter) {
+        setHiddenAfterStage(false);
+      } else if (currentY > lastScrollYRef.current + 6) {
+        setHiddenAfterStage(true);
+      } else if (currentY < lastScrollYRef.current - 6) {
+        setHiddenAfterStage(false);
+      }
+      lastScrollYRef.current = currentY;
     };
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -65,7 +83,14 @@ export function Navbar({ accentColor }: NavbarProps) {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-40 px-3 pt-2 sm:px-6 sm:pt-2.5">
+      <header
+        onFocusCapture={() => setHiddenAfterStage(false)}
+        className={`fixed inset-x-0 top-0 z-40 px-3 pt-2 transition-all duration-300 ease-out sm:px-6 sm:pt-2.5 ${
+          hiddenAfterStage
+            ? 'md:pointer-events-none md:-translate-y-[120%] md:opacity-0'
+            : 'md:translate-y-0 md:opacity-100'
+        }`}
+      >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#0B0F17]/85 px-4 py-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:px-5">
           <a
             href="#stage"
