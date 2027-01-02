@@ -93,12 +93,12 @@ export const PROFILE = {
   pitch:
     'I build POS & ERP systems and mobile apps that keep working offline — and sync when the connection returns.',
   supportLine:
-    '13 shipped products across Android, iOS, Windows, and Web — including a POS ecosystem serving ~300 annual business subscribers.',
+    '14 shipped products across Android, iOS, Windows, and Web — including a POS ecosystem serving ~300 annual business subscribers.',
 };
 
 export const HERO_STATS = [
   { value: '3+', label: 'Years Experience' },
-  { value: '13', label: 'Shipped Products' },
+  { value: '14', label: 'Shipped Products' },
   { value: '4', label: 'Platforms' },
   { value: '~300', label: 'POS Subscribers' },
 ];
@@ -2134,6 +2134,151 @@ export const PROJECTS: Project[] = [
         label: 'Live Platform',
         url: 'https://zdraft.tech/',
         kind: 'web',
+      },
+    ],
+  },
+  {
+    id: 'canary',
+    name: 'Canary',
+    shortName: 'Canary',
+    monogram: 'CN',
+    tagline: 'Local Classifieds & Marketplace App (Egypt)',
+    category: 'Marketplace Mobile App',
+    type: 'mobile',
+    platforms: ['mobile'],
+    featured: false,
+    compactBadge: 'Google Play',
+    brandColor: '#1F9E8E',
+    glowClass: 'from-teal-500/20 via-emerald-500/10 to-transparent',
+    accentBgClass: 'bg-teal-500/15 text-teal-200 border-teal-400/25',
+    role: 'Flutter & Backend Engineer',
+    urlDisplay: 'com.canary.app',
+    iconImage: '/assets/icons/canary.webp',
+    metrics: [
+      { label: 'Store', value: 'Google Play (Live)' },
+      { label: 'Backend', value: 'Supabase RLS + Firebase' },
+      { label: 'Payments', value: 'Paymob HMAC' },
+    ],
+    summary:
+      'Arabic RTL local classifieds marketplace on Google Play for buying and selling cars, real estate, appliances, and local services across Egypt. Combines Flutter with Firebase Auth, FCM v1 push notifications, Paymob payments verified via HMAC-SHA512 webhooks, automated expired-ad cleanup, and a Supabase Postgres + RLS schema with signed media-upload Edge Functions.',
+    myContribution: [
+      'Built the Arabic RTL Flutter marketplace across categories, Egyptian governorates, saved favourites, moderation-first publishing, and real-time buyer/seller chat.',
+      'Implemented backend Cloud Functions for scheduled expired-ad cleanup, Paymob payment intention & HMAC-SHA512 webhook verification, and FCM push triggers.',
+      'Designed the Supabase Postgres schema with Row Level Security (RLS) across 8 tables and Firebase-JWT-verified Edge Functions for signed media uploads and push delivery.',
+    ],
+    architectureNotes: [
+      'Moderation-first ads workflow: listings default to pending approval, with public reads restricted to approved ads and automated 7-day expiry cleanup.',
+      'Dual-verified security layer: Edge Functions validate Firebase ID Tokens against Google JWKS before issuing short-lived signed upload URLs, and Paymob webhooks verify HMAC-SHA512 signatures with timing-safe comparison.',
+      '8-table Supabase Postgres schema enforcing Row Level Security (RLS) across users, ads, marketplace chats, messages, notifications, reports, analytics, and static config.',
+    ],
+    tech: [
+      'Flutter',
+      'Supabase Postgres (RLS)',
+      'Edge Functions',
+      'Firebase Auth & FCM',
+      'Paymob HMAC',
+      'Cloud Functions',
+    ],
+    screens: [
+      {
+        id: 'canary-ui-1',
+        src: '/assets/work/canary-ui-1.webp',
+        alt: 'Canary saved favourites screen with local Egyptian ads and 7-day auto-expiry note',
+        caption: 'Saved listings across Egyptian governorates with EGP pricing & 7-day auto-expiry',
+        naturalWidth: 600,
+        naturalHeight: 1067,
+        fit: 'contain',
+        viewportBg: '#FFFFFF',
+        hotspots: [
+          {
+            id: 'cn-expiry',
+            label: 'Automated Expired-Ad Cleanup',
+            shortTag: 'Scheduled Cleanup',
+            detail:
+              'Scheduled Cloud Function automatically cleans up expired approved listings after their active window to keep marketplace results fresh.',
+            x: 50,
+            y: 16,
+          },
+          {
+            id: 'cn-rls',
+            label: 'Moderation-First RLS Listings',
+            shortTag: 'Supabase RLS',
+            detail:
+              'Listings carry category, governorate, EGP price, and view tracking with Row Level Security isolating owner writes and public approved reads.',
+            x: 50,
+            y: 44,
+          },
+        ],
+      },
+      {
+        id: 'canary-ui-2',
+        src: '/assets/work/canary-ui-2.webp',
+        alt: 'Canary Arabic RTL sign-in screen with brand logo',
+        caption: 'Arabic RTL authentication powered by Firebase Auth',
+        naturalWidth: 600,
+        naturalHeight: 1067,
+        fit: 'contain',
+        viewportBg: '#FFFFFF',
+        hotspots: [
+          {
+            id: 'cn-auth',
+            label: 'Firebase Auth + JWKS Verification',
+            shortTag: 'Firebase JWT',
+            detail:
+              'Users sign in via Firebase Auth; Supabase Edge Functions verify the Firebase ID Token against Google JWKS before issuing signed media upload URLs.',
+            x: 50,
+            y: 52,
+          },
+        ],
+      },
+      {
+        id: 'canary-ui-3',
+        src: '/assets/work/canary-ui-3.webp',
+        alt: 'Canary more menu and notification mute controls',
+        caption: 'Account hub, privacy policies & push notification controls',
+        naturalWidth: 600,
+        naturalHeight: 1067,
+        fit: 'contain',
+        viewportBg: '#FFFFFF',
+        hotspots: [
+          {
+            id: 'cn-fcm',
+            label: 'FCM Push Delivery & Mute Toggle',
+            shortTag: 'FCM v1 Push',
+            detail:
+              'Push notifications triggered via Firebase Cloud Messaging and Supabase Edge Functions with per-user sound/mute preference controls.',
+            x: 50,
+            y: 72,
+          },
+        ],
+      },
+      {
+        id: 'canary-ui-4',
+        src: '/assets/work/canary-ui-4.webp',
+        alt: 'Canary user profile screen',
+        caption: 'User profile management & contact details',
+        naturalWidth: 600,
+        naturalHeight: 1067,
+        fit: 'contain',
+        viewportBg: '#FFFFFF',
+        hotspots: [
+          {
+            id: 'cn-profile',
+            label: 'Paymob HMAC-Verified Payments',
+            shortTag: 'Paymob Webhook',
+            detail:
+              'Ad-management balance recharges run through Paymob with server-side HMAC-SHA512 webhook signature verification and timing-safe comparison.',
+            x: 50,
+            y: 64,
+          },
+        ],
+      },
+    ],
+    links: [
+      {
+        label: 'Google Play',
+        url: 'https://play.google.com/store/apps/details?id=com.canary.app',
+        kind: 'play',
       },
     ],
   },

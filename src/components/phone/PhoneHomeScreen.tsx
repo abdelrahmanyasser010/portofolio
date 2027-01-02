@@ -91,7 +91,7 @@ export function PhoneHomeScreen({
         </div>
       </section>
 
-      {/* Home Screen 4x4 App Grid (13 Shipped Projects + Profile + Skills + Contact = 16 icons!) */}
+      {/* Home Screen 4x4 App Grid (14 Shipped Projects incl. Canary + Skills + Contact = 16 icons!) */}
       <section aria-label={t.home.gridTitle}>
         <div className="mb-2.5 flex items-center justify-between px-1">
           <h2 className="text-[11px] font-semibold uppercase tracking-wider text-slate-300">
@@ -135,27 +135,6 @@ export function PhoneHomeScreen({
               </span>
             </motion.button>
           ))}
-
-          {/* System App Icon 14: Profile (User Avatar) */}
-          <motion.button
-            type="button"
-            whileTap={{ scale: 0.91 }}
-            onClick={() => onOpenProfile(false)}
-            aria-label={t.home.systemApps.profile}
-            className="group flex flex-col items-center gap-1.5 rounded-2xl py-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-          >
-            <span className="relative flex h-[58px] w-[58px] items-center justify-center overflow-hidden rounded-[16px] border border-amber-400/40 bg-[#121824] shadow-[0_8px_20px_rgba(0,0,0,0.5)] transition-transform duration-200 group-hover:-translate-y-0.5">
-              <img
-                src="/assets/abdelrahman-yasser-studio-1x.webp"
-                alt="Abdelrahman Yasser Profile"
-                className="h-full w-full object-cover object-top"
-                draggable={false}
-              />
-            </span>
-            <span className="w-full truncate text-center text-[11px] font-medium leading-tight text-amber-300 group-hover:text-amber-200">
-              {t.home.systemApps.profile}
-            </span>
-          </motion.button>
 
           {/* System App Icon 15: Skills */}
           <motion.button

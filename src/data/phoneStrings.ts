@@ -14,7 +14,7 @@ export const PHONE_TEXT = {
         'I build POS & ERP systems and mobile apps that keep working offline — and sync when the connection returns.',
       stats: [
         { value: '3+', label: 'Years Exp' },
-        { value: '13', label: 'Shipped' },
+        { value: '14', label: 'Shipped' },
         { value: '~300', label: 'POS Clients' },
       ],
       gridTitle: 'Shipped Apps & Info',
@@ -42,8 +42,8 @@ export const PHONE_TEXT = {
     },
     apps: {
       title: 'All Shipped Apps',
-      subtitle: '13 real production apps across Android, iOS, Windows & Web',
-      all: 'All (13)',
+      subtitle: '14 real production apps across Android, iOS, Windows & Web',
+      all: 'All (14)',
       mobile: 'Mobile',
       desktop: 'Windows POS',
       web: 'Web',
@@ -77,7 +77,7 @@ export const PHONE_TEXT = {
       pitch:
         'I build POS & ERP systems and mobile apps that keep working offline — and sync when the connection returns.',
       support:
-        '13 shipped products across Android, iOS, Windows & Web — including a POS ecosystem serving ~300 annual business subscribers.',
+        '14 shipped products across Android, iOS, Windows & Web — including a POS ecosystem serving ~300 annual business subscribers.',
       downloadCv: 'Download CV',
       whatsapp: 'WhatsApp',
       phoneCue: 'Interactive Phone · Tap any app icon inside to explore',
@@ -105,7 +105,7 @@ export const PHONE_TEXT = {
         'أبني أنظمة POS وERP وتطبيقات موبايل تعمل بدون إنترنت — وتزامن بياناتها تلقائياً فور عودة الاتصال.',
       stats: [
         { value: '+3', label: 'سنوات خبرة' },
-        { value: '13', label: 'منتج منشور' },
+        { value: '14', label: 'منتج منشور' },
         { value: '~300', label: 'مشترك POS' },
       ],
       gridTitle: 'التطبيقات المنشورة والمعلومات',
@@ -133,8 +133,8 @@ export const PHONE_TEXT = {
     },
     apps: {
       title: 'كل التطبيقات المنشورة',
-      subtitle: '13 منتجاً فعلياً على Android وiOS وWindows والويب',
-      all: 'الكل (13)',
+      subtitle: '14 منتجاً فعلياً على Android وiOS وWindows والويب',
+      all: 'الكل (14)',
       mobile: 'موبايل',
       desktop: 'كاشير ويندوز',
       web: 'ويب',
@@ -168,7 +168,7 @@ export const PHONE_TEXT = {
       pitch:
         'أبني أنظمة POS وERP وتطبيقات موبايل تعمل بدون إنترنت — وتزامن بياناتها تلقائياً فور عودة الاتصال.',
       support:
-        '13 منتجاً فعلياً على Android وiOS وWindows والويب — منها منظومة طوق لنقاط البيع التي تخدم ~300 مشترك سنوياً.',
+        '14 منتجاً فعلياً على Android وiOS وWindows والويب — منها منظومة طوق لنقاط البيع التي تخدم ~300 مشترك سنوياً.',
       downloadCv: 'تحميل السيرة الذاتية',
       whatsapp: 'واتساب',
       phoneCue: 'تليفون تفاعلي · اضغط على أي تطبيق جوه الشاشة للتجربة',

@@ -43,14 +43,14 @@ export const metadata: Metadata = {
   ),
   title: 'Abdelrahman Yasser | Flutter Software Engineer — Cairo',
   description:
-    'Software Engineer in Cairo building POS & ERP systems and Flutter mobile apps that keep working offline and sync automatically. 13 shipped products across Android, iOS, Windows, and Web.',
+    'Software Engineer in Cairo building POS & ERP systems and Flutter mobile apps that keep working offline and sync automatically. 14 shipped products across Android, iOS, Windows, and Web.',
   icons: {
     icon: '/favicon.svg',
   },
   openGraph: {
     title: 'Abdelrahman Yasser | Flutter Software Engineer — Cairo',
     description:
-      'POS & ERP systems and mobile apps that keep working offline — 13 shipped products across Android, iOS, Windows & Web.',
+      'POS & ERP systems and mobile apps that keep working offline — 14 shipped products across Android, iOS, Windows & Web.',
     type: 'website',
     images: [
       {
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Abdelrahman Yasser | Flutter Software Engineer — Cairo',
     description:
-      'POS & ERP systems and mobile apps that keep working offline — 13 shipped products across Android, iOS, Windows & Web.',
+      'POS & ERP systems and mobile apps that keep working offline — 14 shipped products across Android, iOS, Windows & Web.',
     images: ['/assets/og-preview.png'],
   },
 };

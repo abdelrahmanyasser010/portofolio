@@ -23,7 +23,7 @@ export const UI_TEXT = {
       pitch:
         'I build POS & ERP systems and mobile apps that keep working offline — and sync when the connection returns.',
       supportLine:
-        '13 shipped products across Android, iOS, Windows, and Web — including a POS ecosystem serving ~300 annual business subscribers.',
+        '14 shipped products across Android, iOS, Windows, and Web — including a POS ecosystem serving ~300 annual business subscribers.',
       seeWork: 'See the work',
       downloadCv: 'Download CV',
       whatsapp: 'WhatsApp',
@@ -140,7 +140,7 @@ export const UI_TEXT = {
       pitch:
         'أبني أنظمة نقاط بيع (POS) وإدارة موارد (ERP) وتطبيقات موبايل تعمل بدون إنترنت — وتزامن بياناتها تلقائياً فور عودة الاتصال.',
       supportLine:
-        '13 منتجاً فعلياً على Android وiOS وWindows والويب — منها منظومة طوق لنقاط البيع التي تخدم ~300 نشاط تجاري مشترك سنوياً.',
+        '14 منتجاً فعلياً على Android وiOS وWindows والويب — منها منظومة طوق لنقاط البيع التي تخدم ~300 نشاط تجاري مشترك سنوياً.',
       seeWork: 'استعرض الأعمال',
       downloadCv: 'تحميل السيرة الذاتية',
       whatsapp: 'تواصل واتساب',
@@ -240,7 +240,7 @@ export const UI_TEXT = {
 
 export const HERO_STATS_AR = [
   { value: '+3', label: 'سنوات خبرة' },
-  { value: '13', label: 'منتجاً منشوراً' },
+  { value: '14', label: 'منتجاً منشوراً' },
   { value: '4', label: 'منصات (موبايل/ويندوز/ويب)' },
   { value: '~300', label: 'مشترك POS سنوياً' },
 ];
@@ -718,6 +718,37 @@ export const PROJECTS_AR: Record<string, ProjectArOverride> = {
       'zd-5': 'لوحة متابعة حالة العقود وطلبات المراجعة وتصدير PDF',
     },
   },
+  canary: {
+    name: 'كناري (Canary)',
+    shortName: 'كناري',
+    tagline: 'تطبيق إعلانات مبوبة وسوق محلي للبيع والشراء في مصر',
+    category: 'سوق إعلانات مبوبة',
+    compactBadge: 'Google Play',
+    role: 'مهندس Flutter وBackend',
+    metrics: [
+      { label: 'المتجر', value: 'منشور على Google Play' },
+      { label: 'الخلفية', value: 'Supabase RLS + Firebase' },
+      { label: 'المدفوعات', value: 'Paymob HMAC' },
+    ],
+    summary:
+      'منصة إعلانات مبوبة عربية RTL منشورة على Google Play لبيع وشراء السيارات والعقارات والأجهزة والخدمات داخل السوق المصري. يجمع التطبيق بين Flutter وFirebase Auth وإشعارات FCM v1، ومدفوعات Paymob المحمية بالتحقق من توقيع HMAC-SHA512، وتنظيف تلقائي للإعلانات المنتهية، وقاعدة Supabase Postgres مع Row Level Security وEdge Functions لرفع الصور بروابط موقّعة.',
+    myContribution: [
+      'بناء واجهة Flutter عربية RTL تشمل التصنيفات، محافظات مصر، المفضلة، نشر الإعلانات بنظام المراجعة، والدردشة المباشرة بين البائع والمشتري.',
+      'تطوير دوال السيرفر (Cloud Functions) للتنظيف المجدول للإعلانات المنتهية، وتكامل Paymob مع التحقق من توقيع HMAC-SHA512، وإشعارات FCM الفورية.',
+      'تصميم مخطط قاعدة Supabase Postgres بـ Row Level Security (RLS) على 8 جداول مع Edge Functions تتحقق من Firebase ID Token لإصدار روابط رفع صور مؤقتة وموقّعة.',
+    ],
+    architectureNotes: [
+      'نظام إعلانات بمراجعة مسبقة: تُنشأ الإعلانات بحالة انتظار الموافقة مع قصر القراءة العامة على الإعلانات المعتمدة وتنظيف مجدول تلقائي بعد 7 أيام.',
+      'حماية مزدوجة للرفع والمدفوعات: تتحقق Edge Functions من Firebase ID Token عبر Google JWKS قبل إصدار روابط رفع موقّعة، وتتحقق Webhooks الخاصة بـ Paymob من توقيع HMAC-SHA512 بمقارنة آمنة زمنياً.',
+      'قاعدة Supabase Postgres من 8 جداول تطبّق Row Level Security (RLS) عبر المستخدمين والإعلانات والمحادثات والإشعارات والبلاغات والتحليلات والإعدادات.',
+    ],
+    screenCaptions: {
+      'canary-ui-1': 'شاشة المفضلة والإعلانات المحلية بالمحافظات المصرية مع تنويه الحذف التلقائي بعد 7 أيام',
+      'canary-ui-2': 'شاشة تسجيل الدخول العربية RTL بهوية كناري عبر Firebase Auth',
+      'canary-ui-3': 'قائمة الحساب والخصوصية والتحكم في كتم صوت الإشعارات',
+      'canary-ui-4': 'شاشة الملف الشخصي وإدارة بيانات التواصل',
+    },
+  },
 };
 
 export const HOTSPOTS_AR: Record<
@@ -1113,6 +1144,36 @@ export const HOTSPOTS_AR: Record<
     shortTag: 'تصيير PDF عربي',
     detail:
       'تنسيق ثابت للخطوط العربية RTL والترويسة الرسمية داخل ملفات العقود المصدّرة بصيغة PDF.',
+  },
+  'cn-expiry': {
+    label: 'تنظيف تلقائي للإعلانات المنتهية',
+    shortTag: 'تنظيف مجدول',
+    detail:
+      'دالة سحابية مجدولة تحذف الإعلانات المعتمدة المنتهية صلاحيتها تلقائياً للحفاظ على حداثة عروض السوق.',
+  },
+  'cn-rls': {
+    label: 'إعلانات محمية بـ Supabase RLS',
+    shortTag: 'Supabase RLS',
+    detail:
+      'تعرض الإعلانات التصنيف والمحافظة والسعر بالجنيه وعدد المشاهدات مع عزل تعديل المالك وقصر القراءة العامة على الإعلانات المعتمدة.',
+  },
+  'cn-auth': {
+    label: 'مصادقة Firebase والتحقق عبر JWKS',
+    shortTag: 'Firebase JWT',
+    detail:
+      'يسجّل المستخدم الدخول عبر Firebase Auth، وتتحقق Edge Functions من الـ ID Token عبر Google JWKS قبل إصدار روابط رفع صور مؤقتة وموقّعة.',
+  },
+  'cn-fcm': {
+    label: 'إشعارات FCM والتحكم في الصوت',
+    shortTag: 'FCM v1 Push',
+    detail:
+      'إرسال إشعارات فورية عبر Firebase Cloud Messaging وSupabase Edge Functions مع خيار كتم صوت الإشعارات للمستخدم.',
+  },
+  'cn-profile': {
+    label: 'مدفوعات Paymob موثّقة بـ HMAC',
+    shortTag: 'Paymob Webhook',
+    detail:
+      'شحن رصيد إدارة الإعلانات عبر Paymob مع تحقق سيرفر-سايد من توقيع HMAC-SHA512 بمقارنة آمنة ضد هجمات التوقيت.',
   },
 };
 
